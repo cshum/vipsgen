@@ -5,7 +5,7 @@
 #include <vips/vector.h>
 
 #if VIPS_MAJOR_VERSION < 8 || (VIPS_MAJOR_VERSION == 8 && VIPS_MINOR_VERSION < 17)
-#error "this package is generated from libvips 8.17.3 and needs libvips 8.17 or later. For an older libvips, import the package generated for it, github.com/cshum/vipsgen/v2/vips8NN."
+#error "this package is generated from libvips 8.17.3 and needs libvips 8.17 or later. For an older libvips, import the package listed for it at https://github.com/cshum/vipsgen#pre-generated-packages"
 #endif
 
 // Prerequisites to build, get outputs and cleanup a vips operation
