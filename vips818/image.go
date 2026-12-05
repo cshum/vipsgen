@@ -10724,7 +10724,6 @@ func NewImageFromBuffer(buf []byte, options *LoadOptions) (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	// libvips decodes from its own copy of buf, so the image need not pin it.
 	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), nil), nil
 }
 
