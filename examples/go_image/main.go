@@ -31,12 +31,7 @@ func goImageToVips(src image.Image) (*vips.Image, error) {
 }
 
 // newVipsFromRawRGBA copies pix into libvips and restores the sRGB interpretation.
-//
-// NewImageFromMemoryCopy, not NewImageFromMemory: the image this returns outlives
-// pix, which on the slow path is a local slice. NewImageFromMemory does not copy, so
-// libvips would read pix after it was collected. Choose NewImageFromMemory only when
-// the caller keeps the slice alive and unchanged until every derived image is closed.
-//
+// The copy lets the returned image outlive pix, which on the slow path is a local slice.
 // The metadata-only Copy corrects the default VIPS_INTERPRETATION_MULTIBAND.
 func newVipsFromRawRGBA(pix []byte, w, h int) (*vips.Image, error) {
 	img, err := vips.NewImageFromMemoryCopy(pix, w, h, 4)
