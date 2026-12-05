@@ -4046,9 +4046,9 @@ func NewZone(width int, height int, options *ZoneOptions) (*Image, error) {
 
 // CICP2scRGBOptions optional arguments for vips_CICP2scRGB
 type CICP2scRGBOptions struct {
-	// ColourPrimaries CICP colour primaries (H.273 Table 2) (default CicpColourPrimariesBt709)
+	// ColourPrimaries CICP colour primaries (H.273 Table 2) (default CICPColourPrimariesBt709)
 	ColourPrimaries CICPColourPrimaries
-	// TransferCharacteristics CICP transfer characteristics (H.273 Table 3) (default CICPTransferCharacteristicsCicpTransferSrgb)
+	// TransferCharacteristics CICP transfer characteristics (H.273 Table 3) (default CICPTransferCharacteristicsSrgb)
 	TransferCharacteristics CICPTransferCharacteristics
 	// MatrixCoefficients CICP matrix coefficients (H.273 Table 4)
 	MatrixCoefficients CICPMatrixCoefficients
@@ -4057,8 +4057,8 @@ type CICP2scRGBOptions struct {
 // DefaultCICP2scRGBOptions creates default value for vips_CICP2scRGB optional arguments
 func DefaultCICP2scRGBOptions() *CICP2scRGBOptions {
 	return &CICP2scRGBOptions{
-		ColourPrimaries:         CicpColourPrimariesBt709,
-		TransferCharacteristics: CICPTransferCharacteristicsCicpTransferSrgb,
+		ColourPrimaries:         CICPColourPrimariesBt709,
+		TransferCharacteristics: CICPTransferCharacteristicsSrgb,
 	}
 }
 
@@ -9606,9 +9606,9 @@ func (r *Image) ScRGB2BW(options *ScRGB2BWOptions) error {
 
 // ScRGB2CICPOptions optional arguments for vips_scRGB2CICP
 type ScRGB2CICPOptions struct {
-	// ColourPrimaries CICP colour primaries (H.273 Table 2) (default CicpColourPrimariesBt709)
+	// ColourPrimaries CICP colour primaries (H.273 Table 2) (default CICPColourPrimariesBt709)
 	ColourPrimaries CICPColourPrimaries
-	// TransferCharacteristics CICP transfer characteristics (H.273 Table 3) (default CICPTransferCharacteristicsCicpTransferSrgb)
+	// TransferCharacteristics CICP transfer characteristics (H.273 Table 3) (default CICPTransferCharacteristicsSrgb)
 	TransferCharacteristics CICPTransferCharacteristics
 	// MatrixCoefficients CICP matrix coefficients (H.273 Table 4)
 	MatrixCoefficients CICPMatrixCoefficients
@@ -9619,8 +9619,8 @@ type ScRGB2CICPOptions struct {
 // DefaultScRGB2CICPOptions creates default value for vips_scRGB2CICP optional arguments
 func DefaultScRGB2CICPOptions() *ScRGB2CICPOptions {
 	return &ScRGB2CICPOptions{
-		ColourPrimaries:         CicpColourPrimariesBt709,
-		TransferCharacteristics: CICPTransferCharacteristicsCicpTransferSrgb,
+		ColourPrimaries:         CICPColourPrimariesBt709,
+		TransferCharacteristics: CICPTransferCharacteristicsSrgb,
 		Depth:                   8,
 	}
 }

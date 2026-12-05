@@ -41,7 +41,7 @@ func TestGeneratedOperations(t *testing.T) {
 			t.Skipf("this libvips has no CICP2scRGB")
 		}
 		img := coverageImage(t)
-		opts := &CICP2scRGBOptions{ColourPrimaries: CicpColourPrimariesBt709, TransferCharacteristics: CICPTransferCharacteristicsCicpTransferBt709, MatrixCoefficients: CICPMatrixCoefficientsCicpMatrixRgb}
+		opts := &CICP2scRGBOptions{ColourPrimaries: CICPColourPrimariesBt709, TransferCharacteristics: CICPTransferCharacteristicsBt709, MatrixCoefficients: CICPMatrixCoefficientsRgb}
 		err := img.CICP2scRGB(opts)
 		if err != nil {
 			firstErr := err
@@ -9612,7 +9612,7 @@ func TestGeneratedOperations(t *testing.T) {
 			t.Skipf("this libvips has no scRGB2CICP")
 		}
 		img := coverageImage(t)
-		opts := &ScRGB2CICPOptions{ColourPrimaries: CicpColourPrimariesBt709, TransferCharacteristics: CICPTransferCharacteristicsCicpTransferBt709, MatrixCoefficients: CICPMatrixCoefficientsCicpMatrixRgb, Depth: 8}
+		opts := &ScRGB2CICPOptions{ColourPrimaries: CICPColourPrimariesBt709, TransferCharacteristics: CICPTransferCharacteristicsBt709, MatrixCoefficients: CICPMatrixCoefficientsRgb, Depth: 8}
 		err := img.ScRGB2CICP(opts)
 		if err != nil {
 			firstErr := err

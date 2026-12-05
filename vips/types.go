@@ -150,18 +150,18 @@ type CICPColourPrimaries int
 
 // CICPColourPrimaries enum
 const (
-	CicpColourPrimariesBt709       CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_BT709
-	CicpColourPrimariesUnspecified CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_UNSPECIFIED
-	CicpColourPrimariesBt470m      CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_BT470M
-	CicpColourPrimariesBt470bg     CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_BT470BG
-	CicpColourPrimariesBt601       CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_BT601
-	CicpColourPrimariesSmpte240    CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_SMPTE240
-	CicpColourPrimariesGenericFilm CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_GENERIC_FILM
-	CicpColourPrimariesBt2020      CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_BT2020
-	CicpColourPrimariesSmpte428    CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_SMPTE428
-	CicpColourPrimariesSmpte431    CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_SMPTE431
-	CicpColourPrimariesSmpte432    CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_SMPTE432
-	CicpColourPrimariesEbu3213     CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_EBU3213
+	CICPColourPrimariesBt709       CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_BT709
+	CICPColourPrimariesUnspecified CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_UNSPECIFIED
+	CICPColourPrimariesBt470m      CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_BT470M
+	CICPColourPrimariesBt470bg     CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_BT470BG
+	CICPColourPrimariesBt601       CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_BT601
+	CICPColourPrimariesSmpte240    CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_SMPTE240
+	CICPColourPrimariesGenericFilm CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_GENERIC_FILM
+	CICPColourPrimariesBt2020      CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_BT2020
+	CICPColourPrimariesSmpte428    CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_SMPTE428
+	CICPColourPrimariesSmpte431    CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_SMPTE431
+	CICPColourPrimariesSmpte432    CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_SMPTE432
+	CICPColourPrimariesEbu3213     CICPColourPrimaries = C.VIPS_CICP_COLOUR_PRIMARIES_EBU3213
 )
 
 // CICPMatrixCoefficients represents VipsCICPMatrixCoefficients type
@@ -169,20 +169,20 @@ type CICPMatrixCoefficients int
 
 // CICPMatrixCoefficients enum
 const (
-	CICPMatrixCoefficientsCicpMatrixRgb         CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_RGB
-	CICPMatrixCoefficientsCicpMatrixBt709       CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_BT709
-	CICPMatrixCoefficientsCicpMatrixUnspecified CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_UNSPECIFIED
-	CICPMatrixCoefficientsCicpMatrixFcc         CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_FCC
-	CICPMatrixCoefficientsCicpMatrixBt470bg     CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_BT470BG
-	CICPMatrixCoefficientsCicpMatrixBt601       CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_BT601
-	CICPMatrixCoefficientsCicpMatrixSmpte240    CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_SMPTE240
-	CICPMatrixCoefficientsCicpMatrixYcgco       CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_YCGCO
-	CICPMatrixCoefficientsCicpMatrixBt2020Ncl   CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_BT2020_NCL
-	CICPMatrixCoefficientsCicpMatrixBt2020Cl    CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_BT2020_CL
-	CICPMatrixCoefficientsCicpMatrixSmpte2085   CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_SMPTE2085
-	CICPMatrixCoefficientsCicpMatrixChromaNcl   CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_CHROMA_NCL
-	CICPMatrixCoefficientsCicpMatrixChromaCl    CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_CHROMA_CL
-	CICPMatrixCoefficientsCicpMatrixIctcp       CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_ICTCP
+	CICPMatrixCoefficientsRgb         CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_RGB
+	CICPMatrixCoefficientsBt709       CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_BT709
+	CICPMatrixCoefficientsUnspecified CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_UNSPECIFIED
+	CICPMatrixCoefficientsFcc         CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_FCC
+	CICPMatrixCoefficientsBt470bg     CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_BT470BG
+	CICPMatrixCoefficientsBt601       CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_BT601
+	CICPMatrixCoefficientsSmpte240    CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_SMPTE240
+	CICPMatrixCoefficientsYcgco       CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_YCGCO
+	CICPMatrixCoefficientsBt2020Ncl   CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_BT2020_NCL
+	CICPMatrixCoefficientsBt2020Cl    CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_BT2020_CL
+	CICPMatrixCoefficientsSmpte2085   CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_SMPTE2085
+	CICPMatrixCoefficientsChromaNcl   CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_CHROMA_NCL
+	CICPMatrixCoefficientsChromaCl    CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_CHROMA_CL
+	CICPMatrixCoefficientsIctcp       CICPMatrixCoefficients = C.VIPS_CICP_MATRIX_ICTCP
 )
 
 // CICPTransferCharacteristics represents VipsCICPTransferCharacteristics type
@@ -190,23 +190,23 @@ type CICPTransferCharacteristics int
 
 // CICPTransferCharacteristics enum
 const (
-	CICPTransferCharacteristicsCicpTransferBt709        CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT709
-	CICPTransferCharacteristicsCicpTransferUnspecified  CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_UNSPECIFIED
-	CICPTransferCharacteristicsCicpTransferBt470m       CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT470M
-	CICPTransferCharacteristicsCicpTransferBt470bg      CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT470BG
-	CICPTransferCharacteristicsCicpTransferBt601        CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT601
-	CICPTransferCharacteristicsCicpTransferSmpte240     CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_SMPTE240
-	CICPTransferCharacteristicsCicpTransferLinear       CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_LINEAR
-	CICPTransferCharacteristicsCicpTransferLog100       CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_LOG_100
-	CICPTransferCharacteristicsCicpTransferLog100Sqrt10 CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_LOG_100_SQRT10
-	CICPTransferCharacteristicsCicpTransferIec61966     CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_IEC61966
-	CICPTransferCharacteristicsCicpTransferBt1361       CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT1361
-	CICPTransferCharacteristicsCicpTransferSrgb         CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_SRGB
-	CICPTransferCharacteristicsCicpTransferBt202010bit  CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT2020_10BIT
-	CICPTransferCharacteristicsCicpTransferBt202012bit  CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT2020_12BIT
-	CICPTransferCharacteristicsCicpTransferPq           CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_PQ
-	CICPTransferCharacteristicsCicpTransferSmpte428     CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_SMPTE428
-	CICPTransferCharacteristicsCicpTransferHlg          CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_HLG
+	CICPTransferCharacteristicsBt709        CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT709
+	CICPTransferCharacteristicsUnspecified  CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_UNSPECIFIED
+	CICPTransferCharacteristicsBt470m       CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT470M
+	CICPTransferCharacteristicsBt470bg      CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT470BG
+	CICPTransferCharacteristicsBt601        CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT601
+	CICPTransferCharacteristicsSmpte240     CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_SMPTE240
+	CICPTransferCharacteristicsLinear       CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_LINEAR
+	CICPTransferCharacteristicsLog100       CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_LOG_100
+	CICPTransferCharacteristicsLog100Sqrt10 CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_LOG_100_SQRT10
+	CICPTransferCharacteristicsIec61966     CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_IEC61966
+	CICPTransferCharacteristicsBt1361       CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT1361
+	CICPTransferCharacteristicsSrgb         CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_SRGB
+	CICPTransferCharacteristicsBt202010bit  CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT2020_10BIT
+	CICPTransferCharacteristicsBt202012bit  CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_BT2020_12BIT
+	CICPTransferCharacteristicsPq           CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_PQ
+	CICPTransferCharacteristicsSmpte428     CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_SMPTE428
+	CICPTransferCharacteristicsHlg          CICPTransferCharacteristics = C.VIPS_CICP_TRANSFER_HLG
 )
 
 // Coding represents VipsCoding type
