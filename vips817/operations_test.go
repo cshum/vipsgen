@@ -12669,3 +12669,15 @@ func coverageImage(t *testing.T) *Image {
 	t.Cleanup(srgb.Close)
 	return srgb
 }
+
+func coverageFloatImage(t *testing.T) *Image {
+	t.Helper()
+	img := coverageMonoImage(t)
+	if err := img.BandjoinConst([]float64{128, 128}); err != nil {
+		t.Fatalf("coverageFloatImage: bandjoin: %v", err)
+	}
+	if err := img.Cast(BandFormatFloat, nil); err != nil {
+		t.Fatalf("coverageFloatImage: cast: %v", err)
+	}
+	return img
+}

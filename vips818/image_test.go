@@ -2475,7 +2475,9 @@ func TestImage_Uhdr2scRGB(t *testing.T) {
 	defer img.Close()
 
 	width, height := img.Width(), img.PageHeight()
+
 	require.NoError(t, img.Uhdr2scRGB())
+
 	assert.Equal(t, width, img.Width())
 	assert.Equal(t, height, img.PageHeight())
 	assert.Equal(t, BandFormatFloat, img.BandFormat())
@@ -4923,8 +4925,10 @@ func TestMaskOperations(t *testing.T) {
 	})
 
 	t.Run("draw_mask", func(t *testing.T) {
-		mask := testMatrixParameter(t, "3 3\n255 255 255\n255 255 255\n255 255 255")
-		require.NoError(t, mask.Cast(BandFormatUchar, nil))
+		// libvips 8.19.0 segfaults drawing with a mask that is still a lazy image.
+		mask, err := NewImageFromMemory([]byte{255, 255, 255, 255, 255, 255, 255, 255, 255}, 3, 3, 1)
+		require.NoError(t, err)
+		defer mask.Close()
 		img := testMonoImage(t)
 		require.NoError(t, img.Cast(BandFormatUchar, nil))
 		require.NoError(t, img.DrawMask([]float64{255}, mask, 4, 4))
