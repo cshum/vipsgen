@@ -62,18 +62,57 @@ func formatIdentifier(name string) string {
 	return name
 }
 
-// formatEnumValueName converts a C enum name to a Go name
-func formatEnumValueName(typeName, valueName string) string {
+// enumValueGoNames names the Go constants for one enum's C values.
+func enumValueGoNames(typeName string, cNames []string) []string {
+	prefix := sharedValuePrefix(cNames)
+	names := make([]string, len(cNames))
+	for i, cName := range cNames {
+		names[i] = formatEnumValueName(typeName, cName, prefix)
+	}
+	return names
+}
+
+// sharedValuePrefix returns the prefix all values share, up to an underscore:
+// VIPS_CICP_MATRIX_ for VIPS_CICP_MATRIX_RGB and VIPS_CICP_MATRIX_BT709.
+func sharedValuePrefix(cNames []string) string {
+	if len(cNames) < 2 {
+		return ""
+	}
+	prefix := cNames[0]
+	for _, name := range cNames[1:] {
+		for !strings.HasPrefix(name, prefix) {
+			prefix = prefix[:len(prefix)-1]
+		}
+	}
+	return prefix[:strings.LastIndex(prefix, "_")+1]
+}
+
+// releasedEnumSpelling keeps released names as they shipped: PcsLab, not PCSLab.
+var releasedEnumSpelling = map[string]string{
+	"PCS": "Pcs",
+}
+
+// formatEnumValueName converts a C enum value name to a Go name.
+func formatEnumValueName(typeName, valueName, prefix string) string {
 	// Convert to CamelCase
 	camelValue := snakeToCamel(strings.ToLower(valueName))
 
-	// Check if the value already contains "Vips" + typeName or "VipsForeign" + typeName
+	// The value starts with the type name: respell it as the type does.
 	lowerCamelValue := strings.ToLower(camelValue)
 	lowerTypeName := strings.ToLower(typeName)
+	for _, lead := range []string{"vips", "vipsforeign"} {
+		if strings.HasPrefix(lowerCamelValue, lead+lowerTypeName) {
+			spelling, ok := releasedEnumSpelling[typeName]
+			if !ok {
+				spelling = typeName
+			}
+			return spelling + camelValue[len(lead)+len(typeName):]
+		}
+	}
 
-	if strings.HasPrefix(lowerCamelValue, "vips"+lowerTypeName) ||
-		strings.HasPrefix(lowerCamelValue, "vipsforeign"+lowerTypeName) {
-		return getGoEnumName(camelValue)
+	// Swap a shared prefix that isn't the type name, like VIPS_CICP_MATRIX_, for it.
+	if len(prefix) > len("VIPS_") && strings.HasPrefix(valueName, prefix) {
+		return typeName + snakeToCamel(strings.ToLower(strings.TrimPrefix(valueName, prefix)))
 	}
 
 	// BandFormatFormat fix

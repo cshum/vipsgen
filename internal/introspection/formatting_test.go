@@ -111,3 +111,41 @@ func TestHandleSpecialCases(t *testing.T) {
 		}
 	})
 }
+
+// TestEnumValueGoNames pins the new CICP names and the released ones that must not move.
+func TestEnumValueGoNames(t *testing.T) {
+	for _, c := range []struct {
+		typeName string
+		cNames   []string
+		want     []string
+	}{
+		{"CICPColourPrimaries",
+			[]string{"VIPS_CICP_COLOUR_PRIMARIES_BT709", "VIPS_CICP_COLOUR_PRIMARIES_GENERIC_FILM"},
+			[]string{"CICPColourPrimariesBt709", "CICPColourPrimariesGenericFilm"}},
+		{"CICPMatrixCoefficients",
+			[]string{"VIPS_CICP_MATRIX_RGB", "VIPS_CICP_MATRIX_BT2020_NCL"},
+			[]string{"CICPMatrixCoefficientsRgb", "CICPMatrixCoefficientsBt2020Ncl"}},
+		{"CICPTransferCharacteristics",
+			[]string{"VIPS_CICP_TRANSFER_PQ", "VIPS_CICP_TRANSFER_HLG"},
+			[]string{"CICPTransferCharacteristicsPq", "CICPTransferCharacteristicsHlg"}},
+		{"BandFormat",
+			[]string{"VIPS_FORMAT_UCHAR", "VIPS_FORMAT_DPCOMPLEX"},
+			[]string{"BandFormatUchar", "BandFormatDpcomplex"}},
+		{"PCS",
+			[]string{"VIPS_PCS_LAB", "VIPS_PCS_XYZ"},
+			[]string{"PcsLab", "PcsXyz"}},
+		{"Interpretation",
+			[]string{"VIPS_INTERPRETATION_sRGB", "VIPS_INTERPRETATION_B_W"},
+			[]string{"InterpretationSrgb", "InterpretationBW"}},
+		{"DzLayout",
+			[]string{"VIPS_FOREIGN_DZ_LAYOUT_DZ", "VIPS_FOREIGN_DZ_LAYOUT_IIIF3"},
+			[]string{"DzLayoutDz", "DzLayoutIiif3"}},
+	} {
+		got := enumValueGoNames(c.typeName, c.cNames)
+		for i := range got {
+			if got[i] != c.want[i] {
+				t.Errorf("%s %s: got %q, want %q", c.typeName, c.cNames[i], got[i], c.want[i])
+			}
+		}
+	}
+}

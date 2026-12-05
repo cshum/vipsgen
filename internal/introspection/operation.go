@@ -122,6 +122,10 @@ func (v *Introspection) DiscoverOperations() []Operation {
 		if err == nil {
 			// Categorize arguments
 			for _, arg := range args {
+				// A bare pointer is a C callback hook; there is no Go value to pass.
+				if arg.CType == "void*" && !arg.IsBuffer {
+					continue
+				}
 				if arg.IsInput {
 					if arg.IsRequired {
 						op.Arguments = append(op.Arguments, arg)

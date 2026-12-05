@@ -16,6 +16,11 @@ var coverageValuesExclude = map[string]string{
 	"fill_nearest": "leaves an allocation the leak gate counts",
 }
 
+// coverageFloatInput lists value operations that need a float, three-band input.
+var coverageFloatInput = map[string]bool{
+	"percent_lum": true,
+}
+
 // valuesCaseBody renders a subtest for an operation whose outputs are values
 // rather than an image: statistics, trim boxes, projections, and the operations
 // that return nothing at all. Each output is checked against what the test image
@@ -82,7 +87,11 @@ func valuesCaseBody(op introspection.Operation, co coverageOptions) (string, boo
 	}
 
 	var body strings.Builder
-	body.WriteString(declareImages(append([]string{"img"}, imageArgs...), "coverageImage", false, 2))
+	imgFn := "coverageImage"
+	if coverageFloatInput[op.Name] {
+		imgFn = "coverageFloatImage"
+	}
+	body.WriteString(declareImages(append([]string{"img"}, imageArgs...), imgFn, false, 2))
 	body.WriteString(co.Decl)
 
 	if skipReason != "" {

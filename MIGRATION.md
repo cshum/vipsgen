@@ -119,6 +119,16 @@ as an index. The generated code uses `cgo.Handle`, which does the same job in th
 package is gone. Nothing in this module imported it and pkg.go.dev recorded no importers. If you
 called it directly, `cgo.Handle` replaces it.
 
+## libvips 8.19 moved to a new import path
+
+The unsuffixed `vips` package binds the latest libvips, which is now 8.19.x. A project built
+against libvips 8.18 stops linking once `vips` is generated from 8.19, because the new bindings
+reference functions 8.18 does not export. Projects staying on 8.18 import
+`github.com/cshum/vipsgen/v2/vips818` — same package name, generated from 8.18.8.
+
+Two methods also change shape, because libvips changed them: `Uhdr2scRGB` is `UHDR2scRGB`, and
+`Project` takes a `*ProjectOptions` for the new combine argument.
+
 ## Further reading
 
 - [Discussion #105](https://github.com/cshum/vipsgen/discussions/105) — the proposal, written

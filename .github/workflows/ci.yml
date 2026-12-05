@@ -27,6 +27,9 @@ jobs:
           - vips_version: "8.17.3"
             output_dir: "vips817"
           - vips_version: "8.18.8"
+            output_dir: "vips818"
+            ultrahdr: "true"
+          - vips_version: "8.19.0"
             output_dir: "vips"
             ultrahdr: "true"
     env:
@@ -158,7 +161,7 @@ jobs:
       - name: Build examples
         if: matrix.output_dir == 'vips'
         run: |
-          # the examples import the 8.18 package, which this leg has just regenerated,
+          # the examples import the 8.19 package, which this leg has just regenerated,
           # so they only compile where that version is installed
           if [ -n "$(gofmt -l examples/)" ]; then gofmt -l examples/; exit 1; fi
           $(CGO_CFLAGS_ALLOW="-Xpreprocessor") go build ./examples/...
@@ -188,7 +191,7 @@ jobs:
       - name: Download generated bindings
         uses: actions/download-artifact@v5
         with:
-          # one artifact per package, named after its output dir: vips* restores vips/, vips816/, vips817/
+          # one artifact per package, named after its output dir: vips* restores vips/, vips818/, vips817/, vips816/
           pattern: vips*
           path: .
 

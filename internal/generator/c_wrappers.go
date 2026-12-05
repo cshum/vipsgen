@@ -142,6 +142,12 @@ func generateCFunctionDeclaration(op introspection.Operation) string {
 	return result.String()
 }
 
+// cWrapperPrelude holds C run before an operation's call. libvips 8.19.0 dropped
+// draw_mask's vips_image_wio_input(mask) (libvips 0d9c65c3), so a lazy mask segfaults.
+var cWrapperPrelude = map[string]string{
+	"draw_mask": "    if (vips_image_wio_input(mask)) return -1;\n",
+}
+
 // generateCFunctionImplementation generates C implementations for vips operations
 func generateCFunctionImplementation(op introspection.Operation) string {
 	var result strings.Builder
@@ -152,6 +158,7 @@ func generateCFunctionImplementation(op introspection.Operation) string {
 	} else {
 		result.WriteString(generateCFunctionSignature(op, true))
 		result.WriteString(" {\n")
+		result.WriteString(cWrapperPrelude[op.Name])
 
 		result.WriteString(fmt.Sprintf("    return vips_%s(", op.Name))
 		for i, arg := range op.Arguments {
