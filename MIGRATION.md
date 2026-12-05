@@ -20,17 +20,6 @@ what they do:
 
 The libvips [ChangeLog](https://github.com/libvips/libvips/blob/v8.19.0/ChangeLog) lists the rest.
 
-## Buffer loads copy their input
-
-Every package changes here. Loading from a `[]byte` (`NewImageFromBuffer`, the
-`New*loadBuffer` functions, `NewThumbnailBuffer`) hands libvips a copy, so the slice can be
-reused or dropped as soon as the call returns. Before, libvips could read the slice after Go
-had freed it. The copy costs memory equal to the input's size until the image closes.
-
-An empty buffer now returns an error from `NewImageFromBuffer` and `NewImageFromMemory`
-instead of panicking. `NewImageFromMemory` also rejects dimensions that need more bytes than
-the buffer holds or do not fit a C int.
-
 # Migrating from v1 to v2
 
 v2 changes how an optional argument is passed. Three breaking changes:
