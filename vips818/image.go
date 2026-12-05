@@ -15,13 +15,15 @@ import (
 )
 
 // Image contains a libvips image and manages its lifecycle.
+//
+// Methods that only read an Image are safe to call from several goroutines. A method
+// that changes it, such as an operation or a setter, must not run at the same time as
+// any other method on the same Image.
 type Image struct {
 	buf    []byte // NewImageFromMemory's pixels, which libvips reads without copying
 	image  *C.VipsImage
 	format ImageType
 	lock   sync.Mutex
-
-	pageHeight int // cached page height
 }
 
 // AnalyzeloadOptions optional arguments for vips_analyzeload
@@ -10815,6 +10817,9 @@ func checkRawImage(out *C.VipsImage, width, height, bands int) error {
 // WriteToMemory vips_image_write_to_memory writes the image to a raw pixel byte slice.
 // Use Width(), Height(), Bands(), and BandFormat() to interpret the returned buffer.
 func (r *Image) WriteToMemory() ([]byte, error) {
+	if r.image == nil {
+		return nil, ErrImageClosed
+	}
 	return vipsgenImageWriteToMemory(r.image)
 }
 
@@ -10838,10 +10843,10 @@ func (r *Image) setImage(image *C.VipsImage) {
 		clearImage(r.image)
 	}
 	r.image = image
-	r.pageHeight = 0
 }
 
-// Close closes the image and frees the memory. The image cannot be used afterwards.
+// Close closes the image and frees the memory. Afterwards operations return
+// ErrImageClosed and getters return zero values.
 func (r *Image) Close() {
 	if r == nil {
 		return
@@ -10863,96 +10868,153 @@ func (r *Image) Format() ImageType {
 
 // Width returns the width of this image.
 func (r *Image) Width() int {
+	if r.image == nil {
+		return 0
+	}
 	return int(r.image.Xsize)
 }
 
 // Height returns the height of this image.
 func (r *Image) Height() int {
+	if r.image == nil {
+		return 0
+	}
 	return int(r.image.Ysize)
 }
 
 // Bands returns the number of bands for this image.
 func (r *Image) Bands() int {
+	if r.image == nil {
+		return 0
+	}
 	return int(r.image.Bands)
 }
 
 // ResX returns the X resolution
 func (r *Image) ResX() float64 {
+	if r.image == nil {
+		return 0
+	}
 	return float64(r.image.Xres)
 }
 
 // ResY returns the Y resolution
 func (r *Image) ResY() float64 {
+	if r.image == nil {
+		return 0
+	}
 	return float64(r.image.Yres)
 }
 
 // OffsetX returns the X offset
 func (r *Image) OffsetX() int {
+	if r.image == nil {
+		return 0
+	}
 	return int(r.image.Xoffset)
 }
 
 // OffsetY returns the Y offset
 func (r *Image) OffsetY() int {
+	if r.image == nil {
+		return 0
+	}
 	return int(r.image.Yoffset)
 }
 
 // BandFormat returns the current band format
 func (r *Image) BandFormat() BandFormat {
+	if r.image == nil {
+		return 0
+	}
 	return BandFormat(int(r.image.BandFmt))
 }
 
 // Coding returns the image coding
 func (r *Image) Coding() Coding {
+	if r.image == nil {
+		return 0
+	}
 	return Coding(int(r.image.Coding))
 }
 
 // Interpretation returns the current interpretation of the color space of the image.
 func (r *Image) Interpretation() Interpretation {
+	if r.image == nil {
+		return 0
+	}
 	return Interpretation(int(r.image.Type))
 }
 
 // IsColorSpaceSupported returns a boolean whether the image's color space is supported by libvips.
 func (r *Image) IsColorSpaceSupported() bool {
+	if r.image == nil {
+		return false
+	}
 	return vipsIsColorSpaceSupported(r.image)
 }
 
 // HasAlpha returns if the image has an alpha layer.
 func (r *Image) HasAlpha() bool {
+	if r.image == nil {
+		return false
+	}
 	return vipsHasAlpha(r.image)
 }
 
 // HasICCProfile checks whether the image has an ICC profile embedded.
 func (r *Image) HasICCProfile() bool {
+	if r.image == nil {
+		return false
+	}
 	return vipsHasICCProfile(r.image)
 }
 
 // HasIPTC returns a boolean whether the image in question has IPTC data associated with it.
 func (r *Image) HasIPTC() bool {
+	if r.image == nil {
+		return false
+	}
 	return vipsHasIPTC(r.image)
 }
 
 // Orientation returns the orientation number as it appears in the Exif, if present
 func (r *Image) Orientation() int {
+	if r.image == nil {
+		return 0
+	}
 	return vipsGetMetaOrientation(r.image)
 }
 
 // GetFields vips_image_get_fields returns a list of all metadata field names in the image
 func (r *Image) GetFields() []string {
+	if r.image == nil {
+		return nil
+	}
 	return vipsImageGetFields(r.image)
 }
 
 // HasField vips_image_get_typeof checks if the image has a metadata field with the given name
 func (r *Image) HasField(name string) bool {
+	if r.image == nil {
+		return false
+	}
 	return vipsImageHasField(r.image, name)
 }
 
 // GetTypeof vips_image_get_typeof returns the GType of a metadata field, 0 if missing
 func (r *Image) GetTypeof(name string) uint64 {
+	if r.image == nil {
+		return 0
+	}
 	return vipsImageGetTypeof(r.image, name)
 }
 
 // GetImage vips_image_get_image returns an image metadata field
 func (r *Image) GetImage(name string) (*Image, error) {
+	if r.image == nil {
+		return nil, ErrImageClosed
+	}
 	img, err := vipsImageGetImageField(r.image, name)
 	if err != nil {
 		return nil, err
@@ -10962,27 +11024,42 @@ func (r *Image) GetImage(name string) (*Image, error) {
 
 // SetImage vips_image_set_image sets an image metadata field
 func (r *Image) SetImage(name string, img *Image) {
+	if r.image == nil || img == nil || img.image == nil {
+		return
+	}
 	vipsImageSetImageField(r.image, name, img.image)
 }
 
 // GetBlob vips_image_get_blob retrieves binary metadata from the image by field name
 func (r *Image) GetBlob(name string) ([]byte, error) {
+	if r.image == nil {
+		return nil, ErrImageClosed
+	}
 	return vipsImageGetBlob(r.image, name)
 }
 
 // SetBlob vips_image_set_blob_copy sets binary metadata, copying data.
 func (r *Image) SetBlob(name string, data []byte) {
+	if r.image == nil {
+		return
+	}
 	vipsImageSetBlob(r.image, name, data)
 }
 
 // RemoveField vips_image_remove removes a metadata field.
 func (r *Image) RemoveField(name string) {
+	if r.image == nil {
+		return
+	}
 	vipsImageRemoveField(r.image, name)
 }
 
 // Gainmap vips_image_get_gainmap returns the gain map image, attached or
 // decoded from "gainmap-data". The caller closes it.
 func (r *Image) Gainmap() (*Image, bool) {
+	if r.image == nil {
+		return nil, false
+	}
 	gainmap := vipsImageGetGainmap(r.image)
 	if gainmap == nil {
 		return nil, false
@@ -10998,61 +11075,97 @@ func (r *Image) SetGainmap(gainmap *Image) {
 
 // SetDouble vips_image_set_double sets a double-precision floating point metadata value
 func (r *Image) SetDouble(name string, f float64) {
+	if r.image == nil {
+		return
+	}
 	vipsImageSetDouble(r.image, name, f)
 }
 
 // GetDouble vips_image_get_double retrieves a double-precision floating point metadata value
 func (r *Image) GetDouble(name string) (float64, error) {
+	if r.image == nil {
+		return 0, ErrImageClosed
+	}
 	return vipsImageGetDouble(r.image, name)
 }
 
 // SetInt vips_image_set_int sets an integer metadata value
 func (r *Image) SetInt(name string, i int) {
+	if r.image == nil {
+		return
+	}
 	vipsImageSetInt(r.image, name, i)
 }
 
 // GetInt vips_image_get_int retrieves an integer metadata value
 func (r *Image) GetInt(name string) (int, error) {
+	if r.image == nil {
+		return 0, ErrImageClosed
+	}
 	return vipsImageGetInt(r.image, name)
 }
 
 // SetString vips_image_set_string sets a string metadata value
 func (r *Image) SetString(name string, str string) {
+	if r.image == nil {
+		return
+	}
 	vipsImageSetString(r.image, name, str)
 }
 
 // GetString vips_image_get_string retrieves a string metadata value
 func (r *Image) GetString(name string) (string, error) {
+	if r.image == nil {
+		return "", ErrImageClosed
+	}
 	return vipsImageGetString(r.image, name)
 }
 
 // GetAsString vips_image_get_as_string retrieves any metadata value converted to string format
 func (r *Image) GetAsString(name string) (string, error) {
+	if r.image == nil {
+		return "", ErrImageClosed
+	}
 	return vipsImageGetAsString(r.image, name)
 }
 
 // GetArrayDouble vips_image_get_array_double retrieves a double array metadata value
 func (r *Image) GetArrayDouble(name string) ([]float64, error) {
+	if r.image == nil {
+		return nil, ErrImageClosed
+	}
 	return vipsImageGetArrayDouble(r.image, name)
 }
 
 // SetArrayDouble vips_image_set_array_double sets a double array metadata value
 func (r *Image) SetArrayDouble(name string, values []float64) error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 	return vipsImageSetArrayDouble(r.image, name, values)
 }
 
 // SetArrayInt vips_image_set_array_int sets an integer array metadata value
 func (r *Image) SetArrayInt(name string, values []int) error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 	return vipsImageSetArrayInt(r.image, name, values)
 }
 
 // GetArrayInt vips_image_get_array_int retrieves an integer array metadata value
 func (r *Image) GetArrayInt(name string) ([]int, error) {
+	if r.image == nil {
+		return nil, ErrImageClosed
+	}
 	return vipsImageGetArrayInt(r.image, name)
 }
 
 // Exif extracts all EXIF metadata from the image and returns it as a map of field names to string values
 func (r *Image) Exif() map[string]string {
+	if r.image == nil {
+		return nil
+	}
 	fields := vipsImageGetFields(r.image)
 	exifData := map[string]string{}
 	for _, field := range fields {
@@ -11067,6 +11180,9 @@ func (r *Image) Exif() map[string]string {
 
 // SetOrientation sets the orientation in the EXIF header of the associated image.
 func (r *Image) SetOrientation(orientation int) error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 	out, err := vipsgenCopy(r.image)
 	if err != nil {
 		return err
@@ -11078,6 +11194,9 @@ func (r *Image) SetOrientation(orientation int) error {
 
 // RemoveOrientation removes the EXIF orientation information of the image.
 func (r *Image) RemoveOrientation() error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 	out, err := vipsgenCopy(r.image)
 	if err != nil {
 		return err
@@ -11090,6 +11209,9 @@ func (r *Image) RemoveOrientation() error {
 // Pages returns the number of pages in the Image
 // For animated images this corresponds to the number of frames
 func (r *Image) Pages() int {
+	if r.image == nil {
+		return 0
+	}
 
 	// libvips uses the same attribute (n_pages) to represent the number of pyramid layers in JP2K
 	// as we interpret the attribute as frames and JP2K does not support animation we override this with 1
@@ -11103,6 +11225,9 @@ func (r *Image) Pages() int {
 // SetPages sets the number of pages in the Image
 // For animated images this corresponds to the number of frames
 func (r *Image) SetPages(pages int) error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 	out, err := vipsgenCopy(r.image)
 	if err != nil {
 		return err
@@ -11114,50 +11239,70 @@ func (r *Image) SetPages(pages int) error {
 
 // PageHeight return the height of a single page
 func (r *Image) PageHeight() int {
-	if r.pageHeight == 0 {
-		r.pageHeight = vipsGetPageHeight(r.image)
+	if r.image == nil {
+		return 0
 	}
-	return r.pageHeight
+	return vipsGetPageHeight(r.image)
 }
 
 // SetPageHeight set the height of a page
 // For animated images this is used when "unrolling" back to frames
 func (r *Image) SetPageHeight(height int) error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 	vipsSetPageHeight(r.image, height)
-	r.pageHeight = height
 	return nil
 }
 
 // Background get the background of image.
 func (r *Image) Background() ([]float64, error) {
+	if r.image == nil {
+		return nil, ErrImageClosed
+	}
 	return vipsImageGetArrayDouble(r.image, "background")
 }
 
 // PageDelay gets the page delay array for animation
 func (r *Image) PageDelay() ([]int, error) {
+	if r.image == nil {
+		return nil, ErrImageClosed
+	}
 	return vipsImageGetArrayInt(r.image, "delay")
 }
 
 // Loop returns the loop count for animated images.
 // A value of 0 means infinite looping.
 func (r *Image) Loop() int {
+	if r.image == nil {
+		return 0
+	}
 	return vipsGetImageLoop(r.image)
 }
 
 // SetLoop sets the loop count for animated images.
 // A value of 0 means infinite looping.
 func (r *Image) SetLoop(loop int) {
+	if r.image == nil {
+		return
+	}
 	vipsSetImageLoop(r.image, loop)
 }
 
 // GetICCProfile retrieves the ICC profile data (if any) from the image.
 func (r *Image) GetICCProfile() ([]byte, bool) {
+	if r.image == nil {
+		return nil, false
+	}
 	return vipsGetICCProfile(r.image)
 }
 
 // RemoveICCProfile removes the ICC Profile information from the image.
 // Typically, browsers and other software assume images without profile to be in the sRGB color space.
 func (r *Image) RemoveICCProfile() error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 	out, err := vipsgenCopy(r.image)
 	if err != nil {
 		return err
@@ -11169,6 +11314,9 @@ func (r *Image) RemoveICCProfile() error {
 
 // RemoveExif removes all metadata from the image (except ICC profile)
 func (r *Image) RemoveExif() error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 	out, err := vipsgenRemoveExif(r.image)
 	if err != nil {
 		return err
@@ -11179,6 +11327,9 @@ func (r *Image) RemoveExif() error {
 
 // Modulate the colors
 func (r *Image) Modulate(brightness, saturation, hue float64) error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 	var err error
 	var multiplications []float64
 	var additions []float64
@@ -11209,6 +11360,9 @@ func (r *Image) Modulate(brightness, saturation, hue float64) error {
 
 // ModulateHSV modulates the image HSV values based on the supplier parameters.
 func (r *Image) ModulateHSV(brightness, saturation float64, hue int) error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 	var err error
 	var multiplications []float64
 	var additions []float64
@@ -11257,6 +11411,9 @@ func DefaultEmbedMultiPageOptions() *EmbedMultiPageOptions {
 // EmbedMultiPage embeds the image in a larger image with the specified dimensions
 // When the image has multiple pages (e.g. animated GIF), this embeds each frame
 func (r *Image) EmbedMultiPage(left, top, width, height int, options *EmbedMultiPageOptions) error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 	if options == nil {
 		options = DefaultEmbedMultiPageOptions()
 	}
@@ -11298,6 +11455,9 @@ func (r *Image) EmbedMultiPage(left, top, width, height int, options *EmbedMulti
 
 // ExtractAreaMultiPage extracts a region from the image, working correctly with multi-page (animated) images
 func (r *Image) ExtractAreaMultiPage(left, top, width, height int) error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 
 	if r.Height() == r.PageHeight() {
 		out, err := vipsgenExtractArea(r.image, left, top, width, height)
@@ -11318,6 +11478,9 @@ func (r *Image) ExtractAreaMultiPage(left, top, width, height int) error {
 
 // RotMultiPage rotates an image by a multiple of 90 degrees, working correctly with multi-page (animated) images
 func (r *Image) RotMultiPage(angle Angle) error {
+	if r.image == nil {
+		return ErrImageClosed
+	}
 
 	if r.Height() == r.PageHeight() {
 		out, err := vipsgenRot(r.image, angle)

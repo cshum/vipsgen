@@ -10,6 +10,9 @@ import (
 
 // vipsgenCMC2LCh vips_CMC2LCh transform LCh to CMC
 func vipsgenCMC2LCh(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_CMC2LCh(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -19,6 +22,9 @@ func vipsgenCMC2LCh(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenCMYK2XYZ vips_CMYK2XYZ transform CMYK to XYZ
 func vipsgenCMYK2XYZ(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_CMYK2XYZ(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -28,6 +34,9 @@ func vipsgenCMYK2XYZ(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenHSV2sRGB vips_HSV2sRGB transform HSV to sRGB
 func vipsgenHSV2sRGB(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_HSV2sRGB(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -37,6 +46,9 @@ func vipsgenHSV2sRGB(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLCh2CMC vips_LCh2CMC transform LCh to CMC
 func vipsgenLCh2CMC(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_LCh2CMC(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -46,6 +58,9 @@ func vipsgenLCh2CMC(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLCh2Lab vips_LCh2Lab transform LCh to Lab
 func vipsgenLCh2Lab(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_LCh2Lab(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -55,6 +70,9 @@ func vipsgenLCh2Lab(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLab2LCh vips_Lab2LCh transform Lab to LCh
 func vipsgenLab2LCh(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_Lab2LCh(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -64,6 +82,9 @@ func vipsgenLab2LCh(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLab2LabQ vips_Lab2LabQ transform float Lab to LabQ coding
 func vipsgenLab2LabQ(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_Lab2LabQ(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -73,6 +94,9 @@ func vipsgenLab2LabQ(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLab2LabS vips_Lab2LabS transform float Lab to signed short
 func vipsgenLab2LabS(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_Lab2LabS(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -82,6 +106,9 @@ func vipsgenLab2LabS(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLab2XYZ vips_Lab2XYZ transform CIELAB to XYZ
 func vipsgenLab2XYZ(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_Lab2XYZ(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -91,6 +118,9 @@ func vipsgenLab2XYZ(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLab2XYZWithOptions vips_Lab2XYZ transform CIELAB to XYZ with optional arguments
 func vipsgenLab2XYZWithOptions(in *C.VipsImage, temp []float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	ctemp, ctempLength, err := convertToDoubleArray(temp)
 	if err != nil {
@@ -107,6 +137,9 @@ func vipsgenLab2XYZWithOptions(in *C.VipsImage, temp []float64) (*C.VipsImage, e
 
 // vipsgenLabQ2Lab vips_LabQ2Lab unpack a LabQ image to float Lab
 func vipsgenLabQ2Lab(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_LabQ2Lab(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -116,6 +149,9 @@ func vipsgenLabQ2Lab(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLabQ2LabS vips_LabQ2LabS unpack a LabQ image to short Lab
 func vipsgenLabQ2LabS(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_LabQ2LabS(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -125,6 +161,9 @@ func vipsgenLabQ2LabS(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLabQ2sRGB vips_LabQ2sRGB convert a LabQ image to sRGB
 func vipsgenLabQ2sRGB(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_LabQ2sRGB(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -134,6 +173,9 @@ func vipsgenLabQ2sRGB(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLabS2Lab vips_LabS2Lab transform signed short Lab to float
 func vipsgenLabS2Lab(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_LabS2Lab(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -143,6 +185,9 @@ func vipsgenLabS2Lab(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLabS2LabQ vips_LabS2LabQ transform short Lab to LabQ coding
 func vipsgenLabS2LabQ(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_LabS2LabQ(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -152,6 +197,9 @@ func vipsgenLabS2LabQ(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenXYZ2CMYK vips_XYZ2CMYK transform XYZ to CMYK
 func vipsgenXYZ2CMYK(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_XYZ2CMYK(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -161,6 +209,9 @@ func vipsgenXYZ2CMYK(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenXYZ2Lab vips_XYZ2Lab transform XYZ to Lab
 func vipsgenXYZ2Lab(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_XYZ2Lab(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -170,6 +221,9 @@ func vipsgenXYZ2Lab(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenXYZ2LabWithOptions vips_XYZ2Lab transform XYZ to Lab with optional arguments
 func vipsgenXYZ2LabWithOptions(in *C.VipsImage, temp []float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	ctemp, ctempLength, err := convertToDoubleArray(temp)
 	if err != nil {
@@ -186,6 +240,9 @@ func vipsgenXYZ2LabWithOptions(in *C.VipsImage, temp []float64) (*C.VipsImage, e
 
 // vipsgenXYZ2Yxy vips_XYZ2Yxy transform XYZ to Yxy
 func vipsgenXYZ2Yxy(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_XYZ2Yxy(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -195,6 +252,9 @@ func vipsgenXYZ2Yxy(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenXYZ2scRGB vips_XYZ2scRGB transform XYZ to scRGB
 func vipsgenXYZ2scRGB(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_XYZ2scRGB(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -204,6 +264,9 @@ func vipsgenXYZ2scRGB(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenYxy2XYZ vips_Yxy2XYZ transform Yxy to XYZ
 func vipsgenYxy2XYZ(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_Yxy2XYZ(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -213,6 +276,9 @@ func vipsgenYxy2XYZ(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenAbs vips_abs absolute value of an image
 func vipsgenAbs(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_abs(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -222,6 +288,12 @@ func vipsgenAbs(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenAdd vips_add add two images
 func vipsgenAdd(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_add(left, right, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -231,6 +303,9 @@ func vipsgenAdd(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenAddalpha vips_addalpha append an alpha channel
 func vipsgenAddalpha(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_addalpha(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -240,6 +315,9 @@ func vipsgenAddalpha(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenAffine vips_affine affine transform of an image
 func vipsgenAffine(in *C.VipsImage, a float64, b float64, c float64, d float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_affine(in, &out, C.double(a), C.double(b), C.double(c), C.double(d)); err != 0 {
 		return nil, handleImageError(out)
@@ -249,6 +327,9 @@ func vipsgenAffine(in *C.VipsImage, a float64, b float64, c float64, d float64) 
 
 // vipsgenAffineWithOptions vips_affine affine transform of an image with optional arguments
 func vipsgenAffineWithOptions(in *C.VipsImage, a float64, b float64, c float64, d float64, interpolate *Interpolate, oarea []int, odx float64, ody float64, idx float64, idy float64, background []float64, premultiplied bool, extend *Extend) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	coarea, coareaLength, err := convertToIntArray(oarea)
 	if err != nil {
@@ -340,6 +421,9 @@ func vipsgenArrayjoinWithOptions(in []*C.VipsImage, across int, shim int, backgr
 
 // vipsgenAutorot vips_autorot autorotate image by exif tag
 func vipsgenAutorot(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_autorot(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -349,6 +433,9 @@ func vipsgenAutorot(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenAutorotWithOptions vips_autorot autorotate image by exif tag with optional arguments
 func vipsgenAutorotWithOptions(in *C.VipsImage, flip *bool) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	var cflipValue C.gboolean
 	var cflip *C.gboolean
@@ -366,6 +453,9 @@ func vipsgenAutorotWithOptions(in *C.VipsImage, flip *bool) (*C.VipsImage, error
 
 // vipsgenAvg vips_avg find image average
 func vipsgenAvg(in *C.VipsImage) (float64, error) {
+	if in == nil {
+		return 0, ErrImageClosed
+	}
 	var out float64
 	cout := new(C.double)
 	if err := C.vipsgen_avg(in, cout); err != 0 {
@@ -377,6 +467,9 @@ func vipsgenAvg(in *C.VipsImage) (float64, error) {
 
 // vipsgenBandbool vips_bandbool boolean operation across image bands
 func vipsgenBandbool(in *C.VipsImage, boolean OperationBoolean) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_bandbool(in, &out, C.VipsOperationBoolean(boolean)); err != 0 {
 		return nil, handleImageError(out)
@@ -386,6 +479,9 @@ func vipsgenBandbool(in *C.VipsImage, boolean OperationBoolean) (*C.VipsImage, e
 
 // vipsgenBandfold vips_bandfold fold up x axis into bands
 func vipsgenBandfold(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_bandfold(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -395,6 +491,9 @@ func vipsgenBandfold(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenBandfoldWithOptions vips_bandfold fold up x axis into bands with optional arguments
 func vipsgenBandfoldWithOptions(in *C.VipsImage, factor int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_bandfold_with_options(in, &out, C.gint(factor)); err != 0 {
 		return nil, handleImageError(out)
@@ -423,6 +522,9 @@ func vipsgenBandjoin(in []*C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenBandjoinConst vips_bandjoin_const append a constant band to an image
 func vipsgenBandjoinConst(in *C.VipsImage, c []float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if c == nil {
 		c = []float64{}
@@ -442,6 +544,9 @@ func vipsgenBandjoinConst(in *C.VipsImage, c []float64) (*C.VipsImage, error) {
 
 // vipsgenBandmean vips_bandmean band-wise average
 func vipsgenBandmean(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_bandmean(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -490,6 +595,9 @@ func vipsgenBandrankWithOptions(in []*C.VipsImage, index *int) (*C.VipsImage, er
 
 // vipsgenBandunfold vips_bandunfold unfold image bands into x axis
 func vipsgenBandunfold(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_bandunfold(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -499,6 +607,9 @@ func vipsgenBandunfold(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenBandunfoldWithOptions vips_bandunfold unfold image bands into x axis with optional arguments
 func vipsgenBandunfoldWithOptions(in *C.VipsImage, factor int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_bandunfold_with_options(in, &out, C.gint(factor)); err != 0 {
 		return nil, handleImageError(out)
@@ -526,6 +637,12 @@ func vipsgenBlackWithOptions(width int, height int, bands int) (*C.VipsImage, er
 
 // vipsgenBoolean vips_boolean boolean operation on two images
 func vipsgenBoolean(left *C.VipsImage, right *C.VipsImage, boolean OperationBoolean) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_boolean(left, right, &out, C.VipsOperationBoolean(boolean)); err != 0 {
 		return nil, handleImageError(out)
@@ -535,6 +652,9 @@ func vipsgenBoolean(left *C.VipsImage, right *C.VipsImage, boolean OperationBool
 
 // vipsgenBooleanConst vips_boolean_const boolean operations against a constant
 func vipsgenBooleanConst(in *C.VipsImage, boolean OperationBoolean, c []float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if c == nil {
 		c = []float64{}
@@ -554,6 +674,9 @@ func vipsgenBooleanConst(in *C.VipsImage, boolean OperationBoolean, c []float64)
 
 // vipsgenBuildlut vips_buildlut build a look-up table
 func vipsgenBuildlut(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_buildlut(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -563,6 +686,9 @@ func vipsgenBuildlut(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenByteswap vips_byteswap byteswap an image
 func vipsgenByteswap(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_byteswap(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -572,6 +698,9 @@ func vipsgenByteswap(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenCanny vips_canny Canny edge detector
 func vipsgenCanny(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_canny(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -581,6 +710,9 @@ func vipsgenCanny(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenCannyWithOptions vips_canny Canny edge detector with optional arguments
 func vipsgenCannyWithOptions(in *C.VipsImage, sigma float64, precision *Precision) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cprecision, precisionSet := optionInt(precision)
 	if err := C.vipsgen_canny_with_options(in, &out, C.double(sigma), C.VipsPrecision(cprecision), precisionSet); err != 0 {
@@ -591,6 +723,9 @@ func vipsgenCannyWithOptions(in *C.VipsImage, sigma float64, precision *Precisio
 
 // vipsgenCase vips_case use pixel values to pick cases from an array of images
 func vipsgenCase(index *C.VipsImage, cases []*C.VipsImage) (*C.VipsImage, error) {
+	if index == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if cases == nil {
 		cases = []*C.VipsImage{}
@@ -610,6 +745,9 @@ func vipsgenCase(index *C.VipsImage, cases []*C.VipsImage) (*C.VipsImage, error)
 
 // vipsgenCast vips_cast cast an image
 func vipsgenCast(in *C.VipsImage, format BandFormat) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_cast(in, &out, C.VipsBandFormat(format)); err != 0 {
 		return nil, handleImageError(out)
@@ -619,6 +757,9 @@ func vipsgenCast(in *C.VipsImage, format BandFormat) (*C.VipsImage, error) {
 
 // vipsgenCastWithOptions vips_cast cast an image with optional arguments
 func vipsgenCastWithOptions(in *C.VipsImage, format BandFormat, shift bool) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_cast_with_options(in, &out, C.VipsBandFormat(format), C.int(boolToInt(shift))); err != 0 {
 		return nil, handleImageError(out)
@@ -628,6 +769,9 @@ func vipsgenCastWithOptions(in *C.VipsImage, format BandFormat, shift bool) (*C.
 
 // vipsgenClamp vips_clamp clamp values of an image
 func vipsgenClamp(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_clamp(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -637,6 +781,9 @@ func vipsgenClamp(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenClampWithOptions vips_clamp clamp values of an image with optional arguments
 func vipsgenClampWithOptions(in *C.VipsImage, min float64, max *float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cmax, maxSet := optionFloat(max)
 	if err := C.vipsgen_clamp_with_options(in, &out, C.double(min), C.double(cmax), maxSet); err != 0 {
@@ -647,6 +794,9 @@ func vipsgenClampWithOptions(in *C.VipsImage, min float64, max *float64) (*C.Vip
 
 // vipsgenColourspace vips_colourspace convert to a new colorspace
 func vipsgenColourspace(in *C.VipsImage, space Interpretation) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_colourspace(in, &out, C.VipsInterpretation(space)); err != 0 {
 		return nil, handleImageError(out)
@@ -656,6 +806,9 @@ func vipsgenColourspace(in *C.VipsImage, space Interpretation) (*C.VipsImage, er
 
 // vipsgenColourspaceWithOptions vips_colourspace convert to a new colorspace with optional arguments
 func vipsgenColourspaceWithOptions(in *C.VipsImage, space Interpretation, sourceSpace *Interpretation) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	csourceSpace, sourceSpaceSet := optionInt(sourceSpace)
 	if err := C.vipsgen_colourspace_with_options(in, &out, C.VipsInterpretation(space), C.VipsInterpretation(csourceSpace), sourceSpaceSet); err != 0 {
@@ -666,6 +819,12 @@ func vipsgenColourspaceWithOptions(in *C.VipsImage, space Interpretation, source
 
 // vipsgenCompass vips_compass convolve with rotating mask
 func vipsgenCompass(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_compass(in, &out, mask); err != 0 {
 		return nil, handleImageError(out)
@@ -675,6 +834,12 @@ func vipsgenCompass(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenCompassWithOptions vips_compass convolve with rotating mask with optional arguments
 func vipsgenCompassWithOptions(in *C.VipsImage, mask *C.VipsImage, times int, angle *Angle45, combine Combine, precision *Precision, layers int, cluster int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cangle, angleSet := optionInt(angle)
 	cprecision, precisionSet := optionInt(precision)
@@ -686,6 +851,9 @@ func vipsgenCompassWithOptions(in *C.VipsImage, mask *C.VipsImage, times int, an
 
 // vipsgenComplex vips_complex perform a complex operation on an image
 func vipsgenComplex(in *C.VipsImage, cmplx OperationComplex) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_complex(in, &out, C.VipsOperationComplex(cmplx)); err != 0 {
 		return nil, handleImageError(out)
@@ -695,6 +863,12 @@ func vipsgenComplex(in *C.VipsImage, cmplx OperationComplex) (*C.VipsImage, erro
 
 // vipsgenComplex2 vips_complex2 complex binary operations on two images
 func vipsgenComplex2(left *C.VipsImage, right *C.VipsImage, cmplx OperationComplex2) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_complex2(left, right, &out, C.VipsOperationComplex2(cmplx)); err != 0 {
 		return nil, handleImageError(out)
@@ -704,6 +878,12 @@ func vipsgenComplex2(left *C.VipsImage, right *C.VipsImage, cmplx OperationCompl
 
 // vipsgenComplexform vips_complexform form a complex image from two real images
 func vipsgenComplexform(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_complexform(left, right, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -713,6 +893,9 @@ func vipsgenComplexform(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, er
 
 // vipsgenComplexget vips_complexget get a component from a complex image
 func vipsgenComplexget(in *C.VipsImage, get OperationComplexget) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_complexget(in, &out, C.VipsOperationComplexget(get)); err != 0 {
 		return nil, handleImageError(out)
@@ -795,6 +978,12 @@ func vipsgenCompositeWithOptions(in []*C.VipsImage, mode []BlendMode, x []int, y
 
 // vipsgenComposite2 vips_composite2 blend a pair of images with a blend mode
 func vipsgenComposite2(base *C.VipsImage, overlay *C.VipsImage, mode BlendMode) (*C.VipsImage, error) {
+	if base == nil {
+		return nil, ErrImageClosed
+	}
+	if overlay == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_composite2(base, overlay, &out, C.VipsBlendMode(mode)); err != 0 {
 		return nil, handleImageError(out)
@@ -804,6 +993,12 @@ func vipsgenComposite2(base *C.VipsImage, overlay *C.VipsImage, mode BlendMode) 
 
 // vipsgenComposite2WithOptions vips_composite2 blend a pair of images with a blend mode with optional arguments
 func vipsgenComposite2WithOptions(base *C.VipsImage, overlay *C.VipsImage, mode BlendMode, x int, y int, compositingSpace *Interpretation, premultiplied bool) (*C.VipsImage, error) {
+	if base == nil {
+		return nil, ErrImageClosed
+	}
+	if overlay == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	ccompositingSpace, compositingSpaceSet := optionInt(compositingSpace)
 	if err := C.vipsgen_composite2_with_options(base, overlay, &out, C.VipsBlendMode(mode), C.gint(x), C.gint(y), C.VipsInterpretation(ccompositingSpace), compositingSpaceSet, C.int(boolToInt(premultiplied))); err != 0 {
@@ -814,6 +1009,12 @@ func vipsgenComposite2WithOptions(base *C.VipsImage, overlay *C.VipsImage, mode 
 
 // vipsgenConv vips_conv convolution operation
 func vipsgenConv(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_conv(in, &out, mask); err != 0 {
 		return nil, handleImageError(out)
@@ -823,6 +1024,12 @@ func vipsgenConv(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenConvWithOptions vips_conv convolution operation with optional arguments
 func vipsgenConvWithOptions(in *C.VipsImage, mask *C.VipsImage, precision *Precision, layers int, cluster int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cprecision, precisionSet := optionInt(precision)
 	if err := C.vipsgen_conv_with_options(in, &out, mask, C.VipsPrecision(cprecision), precisionSet, C.gint(layers), C.gint(cluster)); err != 0 {
@@ -833,6 +1040,12 @@ func vipsgenConvWithOptions(in *C.VipsImage, mask *C.VipsImage, precision *Preci
 
 // vipsgenConva vips_conva approximate integer convolution
 func vipsgenConva(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_conva(in, &out, mask); err != 0 {
 		return nil, handleImageError(out)
@@ -842,6 +1055,12 @@ func vipsgenConva(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenConvaWithOptions vips_conva approximate integer convolution with optional arguments
 func vipsgenConvaWithOptions(in *C.VipsImage, mask *C.VipsImage, layers int, cluster int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_conva_with_options(in, &out, mask, C.gint(layers), C.gint(cluster)); err != 0 {
 		return nil, handleImageError(out)
@@ -851,6 +1070,12 @@ func vipsgenConvaWithOptions(in *C.VipsImage, mask *C.VipsImage, layers int, clu
 
 // vipsgenConvasep vips_convasep approximate separable integer convolution
 func vipsgenConvasep(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_convasep(in, &out, mask); err != 0 {
 		return nil, handleImageError(out)
@@ -860,6 +1085,12 @@ func vipsgenConvasep(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenConvasepWithOptions vips_convasep approximate separable integer convolution with optional arguments
 func vipsgenConvasepWithOptions(in *C.VipsImage, mask *C.VipsImage, layers int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_convasep_with_options(in, &out, mask, C.gint(layers)); err != 0 {
 		return nil, handleImageError(out)
@@ -869,6 +1100,12 @@ func vipsgenConvasepWithOptions(in *C.VipsImage, mask *C.VipsImage, layers int) 
 
 // vipsgenConvf vips_convf float convolution operation
 func vipsgenConvf(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_convf(in, &out, mask); err != 0 {
 		return nil, handleImageError(out)
@@ -878,6 +1115,12 @@ func vipsgenConvf(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenConvi vips_convi int convolution operation
 func vipsgenConvi(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_convi(in, &out, mask); err != 0 {
 		return nil, handleImageError(out)
@@ -887,6 +1130,12 @@ func vipsgenConvi(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenConvsep vips_convsep separable convolution operation
 func vipsgenConvsep(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_convsep(in, &out, mask); err != 0 {
 		return nil, handleImageError(out)
@@ -896,6 +1145,12 @@ func vipsgenConvsep(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenConvsepWithOptions vips_convsep separable convolution operation with optional arguments
 func vipsgenConvsepWithOptions(in *C.VipsImage, mask *C.VipsImage, precision *Precision, layers int, cluster int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cprecision, precisionSet := optionInt(precision)
 	if err := C.vipsgen_convsep_with_options(in, &out, mask, C.VipsPrecision(cprecision), precisionSet, C.gint(layers), C.gint(cluster)); err != 0 {
@@ -906,6 +1161,9 @@ func vipsgenConvsepWithOptions(in *C.VipsImage, mask *C.VipsImage, precision *Pr
 
 // vipsgenCopy vips_copy copy an image
 func vipsgenCopy(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_copy(in, &out); err != 0 {
 		return nil, handleVipsError()
@@ -915,6 +1173,9 @@ func vipsgenCopy(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenCopyWithOptions vips_copy copy an image with optional arguments
 func vipsgenCopyWithOptions(in *C.VipsImage, width int, height int, bands int, format BandFormat, coding Coding, interpretation Interpretation, xres float64, yres float64, xoffset int, yoffset int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_copy_with_options(in, &out, C.gint(width), C.gint(height), C.gint(bands), C.VipsBandFormat(format), C.VipsCoding(coding), C.VipsInterpretation(interpretation), C.double(xres), C.double(yres), C.gint(xoffset), C.gint(yoffset)); err != 0 {
 		return nil, handleVipsError()
@@ -924,6 +1185,9 @@ func vipsgenCopyWithOptions(in *C.VipsImage, width int, height int, bands int, f
 
 // vipsgenCountlines vips_countlines count lines in an image
 func vipsgenCountlines(in *C.VipsImage, direction Direction) (float64, error) {
+	if in == nil {
+		return 0, ErrImageClosed
+	}
 	var nolines float64
 	cnolines := new(C.double)
 	if err := C.vipsgen_countlines(in, cnolines, C.VipsDirection(direction)); err != 0 {
@@ -983,6 +1247,9 @@ func vipsgenCsvloadSourceWithOptions(source *C.VipsSourceCustom, skip int, lines
 
 // vipsgenCsvsave vips_csvsave save image to csv
 func vipsgenCsvsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_csvsave(in, cfilename); err != 0 {
@@ -993,6 +1260,9 @@ func vipsgenCsvsave(in *C.VipsImage, filename string) error {
 
 // vipsgenCsvsaveWithOptions vips_csvsave save image to csv with optional arguments
 func vipsgenCsvsaveWithOptions(in *C.VipsImage, filename string, separator *string, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -1015,6 +1285,9 @@ func vipsgenCsvsaveWithOptions(in *C.VipsImage, filename string, separator *stri
 
 // vipsgenCsvsaveTarget vips_csvsave_target save image to csv
 func vipsgenCsvsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_csvsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -1024,6 +1297,9 @@ func vipsgenCsvsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenCsvsaveTargetWithOptions vips_csvsave_target save image to csv with optional arguments
 func vipsgenCsvsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, separator *string, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -1044,6 +1320,12 @@ func vipsgenCsvsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 
 // vipsgenDE00 vips_dE00 calculate dE00
 func vipsgenDE00(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_dE00(left, right, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1053,6 +1335,12 @@ func vipsgenDE00(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenDE76 vips_dE76 calculate dE76
 func vipsgenDE76(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_dE76(left, right, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1062,6 +1350,12 @@ func vipsgenDE76(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenDECMC vips_dECMC calculate dECMC
 func vipsgenDECMC(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_dECMC(left, right, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1071,6 +1365,9 @@ func vipsgenDECMC(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenDeviate vips_deviate find image standard deviation
 func vipsgenDeviate(in *C.VipsImage) (float64, error) {
+	if in == nil {
+		return 0, ErrImageClosed
+	}
 	var out float64
 	cout := new(C.double)
 	if err := C.vipsgen_deviate(in, cout); err != 0 {
@@ -1082,6 +1379,12 @@ func vipsgenDeviate(in *C.VipsImage) (float64, error) {
 
 // vipsgenDivide vips_divide divide two images
 func vipsgenDivide(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_divide(left, right, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1091,6 +1394,9 @@ func vipsgenDivide(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) 
 
 // vipsgenDrawCircle vips_draw_circle draw a circle on an image
 func vipsgenDrawCircle(image *C.VipsImage, ink []float64, cx int, cy int, radius int) error {
+	if image == nil {
+		return ErrImageClosed
+	}
 	if ink == nil {
 		ink = []float64{}
 	}
@@ -1109,6 +1415,9 @@ func vipsgenDrawCircle(image *C.VipsImage, ink []float64, cx int, cy int, radius
 
 // vipsgenDrawCircleWithOptions vips_draw_circle draw a circle on an image with optional arguments
 func vipsgenDrawCircleWithOptions(image *C.VipsImage, ink []float64, cx int, cy int, radius int, fill bool) error {
+	if image == nil {
+		return ErrImageClosed
+	}
 	if ink == nil {
 		ink = []float64{}
 	}
@@ -1127,6 +1436,9 @@ func vipsgenDrawCircleWithOptions(image *C.VipsImage, ink []float64, cx int, cy 
 
 // vipsgenDrawFlood vips_draw_flood flood-fill an area
 func vipsgenDrawFlood(image *C.VipsImage, ink []float64, x int, y int) error {
+	if image == nil {
+		return ErrImageClosed
+	}
 	if ink == nil {
 		ink = []float64{}
 	}
@@ -1145,6 +1457,9 @@ func vipsgenDrawFlood(image *C.VipsImage, ink []float64, x int, y int) error {
 
 // vipsgenDrawFloodWithOptions vips_draw_flood flood-fill an area with optional arguments
 func vipsgenDrawFloodWithOptions(image *C.VipsImage, ink []float64, x int, y int, test *C.VipsImage, equal bool, left *int, top *int, width *int, height *int) error {
+	if image == nil {
+		return ErrImageClosed
+	}
 	if ink == nil {
 		ink = []float64{}
 	}
@@ -1195,6 +1510,12 @@ func vipsgenDrawFloodWithOptions(image *C.VipsImage, ink []float64, x int, y int
 
 // vipsgenDrawImage vips_draw_image paint an image into another image
 func vipsgenDrawImage(image *C.VipsImage, sub *C.VipsImage, x int, y int) error {
+	if image == nil {
+		return ErrImageClosed
+	}
+	if sub == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_draw_image(image, sub, C.gint(x), C.gint(y)); err != 0 {
 		return handleVipsError()
@@ -1204,6 +1525,12 @@ func vipsgenDrawImage(image *C.VipsImage, sub *C.VipsImage, x int, y int) error 
 
 // vipsgenDrawImageWithOptions vips_draw_image paint an image into another image with optional arguments
 func vipsgenDrawImageWithOptions(image *C.VipsImage, sub *C.VipsImage, x int, y int, mode CombineMode) error {
+	if image == nil {
+		return ErrImageClosed
+	}
+	if sub == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_draw_image_with_options(image, sub, C.gint(x), C.gint(y), C.VipsCombineMode(mode)); err != 0 {
 		return handleVipsError()
@@ -1213,6 +1540,9 @@ func vipsgenDrawImageWithOptions(image *C.VipsImage, sub *C.VipsImage, x int, y 
 
 // vipsgenDrawLine vips_draw_line draw a line on an image
 func vipsgenDrawLine(image *C.VipsImage, ink []float64, x1 int, y1 int, x2 int, y2 int) error {
+	if image == nil {
+		return ErrImageClosed
+	}
 	if ink == nil {
 		ink = []float64{}
 	}
@@ -1231,6 +1561,12 @@ func vipsgenDrawLine(image *C.VipsImage, ink []float64, x1 int, y1 int, x2 int, 
 
 // vipsgenDrawMask vips_draw_mask draw a mask on an image
 func vipsgenDrawMask(image *C.VipsImage, ink []float64, mask *C.VipsImage, x int, y int) error {
+	if image == nil {
+		return ErrImageClosed
+	}
+	if mask == nil {
+		return ErrImageClosed
+	}
 	if ink == nil {
 		ink = []float64{}
 	}
@@ -1249,6 +1585,9 @@ func vipsgenDrawMask(image *C.VipsImage, ink []float64, mask *C.VipsImage, x int
 
 // vipsgenDrawRect vips_draw_rect paint a rectangle on an image
 func vipsgenDrawRect(image *C.VipsImage, ink []float64, left int, top int, width int, height int) error {
+	if image == nil {
+		return ErrImageClosed
+	}
 	if ink == nil {
 		ink = []float64{}
 	}
@@ -1267,6 +1606,9 @@ func vipsgenDrawRect(image *C.VipsImage, ink []float64, left int, top int, width
 
 // vipsgenDrawRectWithOptions vips_draw_rect paint a rectangle on an image with optional arguments
 func vipsgenDrawRectWithOptions(image *C.VipsImage, ink []float64, left int, top int, width int, height int, fill bool) error {
+	if image == nil {
+		return ErrImageClosed
+	}
 	if ink == nil {
 		ink = []float64{}
 	}
@@ -1285,6 +1627,9 @@ func vipsgenDrawRectWithOptions(image *C.VipsImage, ink []float64, left int, top
 
 // vipsgenDrawSmudge vips_draw_smudge blur a rectangle on an image
 func vipsgenDrawSmudge(image *C.VipsImage, left int, top int, width int, height int) error {
+	if image == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_draw_smudge(image, C.gint(left), C.gint(top), C.gint(width), C.gint(height)); err != 0 {
 		return handleVipsError()
@@ -1294,6 +1639,9 @@ func vipsgenDrawSmudge(image *C.VipsImage, left int, top int, width int, height 
 
 // vipsgenDzsave vips_dzsave save image to deepzoom file
 func vipsgenDzsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_dzsave(in, cfilename); err != 0 {
@@ -1304,6 +1652,9 @@ func vipsgenDzsave(in *C.VipsImage, filename string) error {
 
 // vipsgenDzsaveWithOptions vips_dzsave save image to deepzoom file with optional arguments
 func vipsgenDzsaveWithOptions(in *C.VipsImage, filename string, imagename string, layout DzLayout, suffix string, overlap *int, tileSize int, centre bool, depth DzDepth, angle Angle, container DzContainer, compression int, regionShrink RegionShrink, skipBlanks *int, id *string, q int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -1332,6 +1683,9 @@ func vipsgenDzsaveWithOptions(in *C.VipsImage, filename string, imagename string
 
 // vipsgenDzsaveBuffer vips_dzsave_buffer save image to dz buffer
 func vipsgenDzsaveBuffer(in *C.VipsImage) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	if err := C.vipsgen_dzsave_buffer(in, &buf, &length); err != 0 {
@@ -1342,6 +1696,9 @@ func vipsgenDzsaveBuffer(in *C.VipsImage) ([]byte, error) {
 
 // vipsgenDzsaveBufferWithOptions vips_dzsave_buffer save image to dz buffer with optional arguments
 func vipsgenDzsaveBufferWithOptions(in *C.VipsImage, imagename string, layout DzLayout, suffix string, overlap *int, tileSize int, centre bool, depth DzDepth, angle Angle, container DzContainer, compression int, regionShrink RegionShrink, skipBlanks *int, id *string, q int, keep *Keep, background []float64, pageHeight int, profile string) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -1370,6 +1727,9 @@ func vipsgenDzsaveBufferWithOptions(in *C.VipsImage, imagename string, layout Dz
 
 // vipsgenDzsaveTarget vips_dzsave_target save image to deepzoom target
 func vipsgenDzsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_dzsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -1379,6 +1739,9 @@ func vipsgenDzsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenDzsaveTargetWithOptions vips_dzsave_target save image to deepzoom target with optional arguments
 func vipsgenDzsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, imagename string, layout DzLayout, suffix string, overlap *int, tileSize int, centre bool, depth DzDepth, angle Angle, container DzContainer, compression int, regionShrink RegionShrink, skipBlanks *int, id *string, q int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -1405,6 +1768,9 @@ func vipsgenDzsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom,
 
 // vipsgenEmbed vips_embed embed an image in a larger image
 func vipsgenEmbed(in *C.VipsImage, x int, y int, width int, height int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_embed(in, &out, C.gint(x), C.gint(y), C.gint(width), C.gint(height)); err != 0 {
 		return nil, handleImageError(out)
@@ -1414,6 +1780,9 @@ func vipsgenEmbed(in *C.VipsImage, x int, y int, width int, height int) (*C.Vips
 
 // vipsgenEmbedWithOptions vips_embed embed an image in a larger image with optional arguments
 func vipsgenEmbedWithOptions(in *C.VipsImage, x int, y int, width int, height int, extend Extend, background []float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
@@ -1430,6 +1799,9 @@ func vipsgenEmbedWithOptions(in *C.VipsImage, x int, y int, width int, height in
 
 // vipsgenExtractArea vips_extract_area extract an area from an image
 func vipsgenExtractArea(input *C.VipsImage, left int, top int, width int, height int) (*C.VipsImage, error) {
+	if input == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_extract_area(input, &out, C.gint(left), C.gint(top), C.gint(width), C.gint(height)); err != 0 {
 		return nil, handleImageError(out)
@@ -1439,6 +1811,9 @@ func vipsgenExtractArea(input *C.VipsImage, left int, top int, width int, height
 
 // vipsgenExtractBand vips_extract_band extract band from an image
 func vipsgenExtractBand(in *C.VipsImage, band int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_extract_band(in, &out, C.gint(band)); err != 0 {
 		return nil, handleImageError(out)
@@ -1448,6 +1823,9 @@ func vipsgenExtractBand(in *C.VipsImage, band int) (*C.VipsImage, error) {
 
 // vipsgenExtractBandWithOptions vips_extract_band extract band from an image with optional arguments
 func vipsgenExtractBandWithOptions(in *C.VipsImage, band int, n int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_extract_band_with_options(in, &out, C.gint(band), C.gint(n)); err != 0 {
 		return nil, handleImageError(out)
@@ -1476,6 +1854,9 @@ func vipsgenEyeWithOptions(width int, height int, uchar bool, factor *float64) (
 
 // vipsgenFalsecolour vips_falsecolour false-color an image
 func vipsgenFalsecolour(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_falsecolour(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1485,6 +1866,12 @@ func vipsgenFalsecolour(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenFastcor vips_fastcor fast correlation
 func vipsgenFastcor(in *C.VipsImage, ref *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if ref == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_fastcor(in, ref, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1494,6 +1881,9 @@ func vipsgenFastcor(in *C.VipsImage, ref *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenFillNearest vips_fill_nearest fill image zeros with nearest non-zero pixel
 func vipsgenFillNearest(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_fill_nearest(in, &out); err != 0 {
 		return nil, handleVipsError()
@@ -1503,6 +1893,9 @@ func vipsgenFillNearest(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenFindTrim vips_find_trim search an image for non-edge areas
 func vipsgenFindTrim(in *C.VipsImage) (int, int, int, int, error) {
+	if in == nil {
+		return 0, 0, 0, 0, ErrImageClosed
+	}
 	var left int
 	cleft := new(C.gint)
 	var top int
@@ -1523,6 +1916,9 @@ func vipsgenFindTrim(in *C.VipsImage) (int, int, int, int, error) {
 
 // vipsgenFindTrimWithOptions vips_find_trim search an image for non-edge areas with optional arguments
 func vipsgenFindTrimWithOptions(in *C.VipsImage, threshold *float64, background []float64, lineArt bool) (int, int, int, int, error) {
+	if in == nil {
+		return 0, 0, 0, 0, ErrImageClosed
+	}
 	var left int
 	cleft := new(C.gint)
 	var top int
@@ -1573,6 +1969,9 @@ func vipsgenFitsloadWithOptions(filename string, memory bool, access Access, fai
 
 // vipsgenFitssave vips_fitssave save image to fits file
 func vipsgenFitssave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_fitssave(in, cfilename); err != 0 {
@@ -1583,6 +1982,9 @@ func vipsgenFitssave(in *C.VipsImage, filename string) error {
 
 // vipsgenFitssaveWithOptions vips_fitssave save image to fits file with optional arguments
 func vipsgenFitssaveWithOptions(in *C.VipsImage, filename string, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -1603,6 +2005,9 @@ func vipsgenFitssaveWithOptions(in *C.VipsImage, filename string, keep *Keep, ba
 
 // vipsgenFlatten vips_flatten flatten alpha out of an image
 func vipsgenFlatten(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_flatten(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1612,6 +2017,9 @@ func vipsgenFlatten(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenFlattenWithOptions vips_flatten flatten alpha out of an image with optional arguments
 func vipsgenFlattenWithOptions(in *C.VipsImage, background []float64, maxAlpha *float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
@@ -1629,6 +2037,9 @@ func vipsgenFlattenWithOptions(in *C.VipsImage, background []float64, maxAlpha *
 
 // vipsgenFlip vips_flip flip an image
 func vipsgenFlip(in *C.VipsImage, direction Direction) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_flip(in, &out, C.VipsDirection(direction)); err != 0 {
 		return nil, handleImageError(out)
@@ -1638,6 +2049,9 @@ func vipsgenFlip(in *C.VipsImage, direction Direction) (*C.VipsImage, error) {
 
 // vipsgenFloat2rad vips_float2rad transform float RGB to Radiance coding
 func vipsgenFloat2rad(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_float2rad(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1656,6 +2070,12 @@ func vipsgenFractsurf(width int, height int, fractalDimension float64) (*C.VipsI
 
 // vipsgenFreqmult vips_freqmult frequency-domain filtering
 func vipsgenFreqmult(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_freqmult(in, mask, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1665,6 +2085,9 @@ func vipsgenFreqmult(in *C.VipsImage, mask *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenFwfft vips_fwfft forward FFT
 func vipsgenFwfft(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_fwfft(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1674,6 +2097,9 @@ func vipsgenFwfft(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenGamma vips_gamma gamma an image
 func vipsgenGamma(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_gamma(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1683,6 +2109,9 @@ func vipsgenGamma(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenGammaWithOptions vips_gamma gamma an image with optional arguments
 func vipsgenGammaWithOptions(in *C.VipsImage, exponent float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_gamma_with_options(in, &out, C.double(exponent)); err != 0 {
 		return nil, handleImageError(out)
@@ -1692,6 +2121,9 @@ func vipsgenGammaWithOptions(in *C.VipsImage, exponent float64) (*C.VipsImage, e
 
 // vipsgenGaussblur vips_gaussblur gaussian blur
 func vipsgenGaussblur(in *C.VipsImage, sigma float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_gaussblur(in, &out, C.double(sigma)); err != 0 {
 		return nil, handleImageError(out)
@@ -1701,6 +2133,9 @@ func vipsgenGaussblur(in *C.VipsImage, sigma float64) (*C.VipsImage, error) {
 
 // vipsgenGaussblurWithOptions vips_gaussblur gaussian blur with optional arguments
 func vipsgenGaussblurWithOptions(in *C.VipsImage, sigma float64, minAmpl float64, precision Precision) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_gaussblur_with_options(in, &out, C.double(sigma), C.double(minAmpl), C.VipsPrecision(precision)); err != 0 {
 		return nil, handleImageError(out)
@@ -1748,6 +2183,9 @@ func vipsgenGaussnoiseWithOptions(width int, height int, sigma *float64, mean *f
 
 // vipsgenGetpoint vips_getpoint read a point from an image
 func vipsgenGetpoint(in *C.VipsImage, x int, y int) ([]float64, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.double
 	var n int
 	cn := new(C.int)
@@ -1763,6 +2201,9 @@ func vipsgenGetpoint(in *C.VipsImage, x int, y int) ([]float64, error) {
 
 // vipsgenGetpointWithOptions vips_getpoint read a point from an image with optional arguments
 func vipsgenGetpointWithOptions(in *C.VipsImage, x int, y int, unpackComplex bool) ([]float64, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.double
 	var n int
 	cn := new(C.int)
@@ -1842,6 +2283,9 @@ func vipsgenGifloadSourceWithOptions(source *C.VipsSourceCustom, n int, page int
 
 // vipsgenGifsave vips_gifsave save as gif
 func vipsgenGifsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_gifsave(in, cfilename); err != 0 {
@@ -1852,6 +2296,9 @@ func vipsgenGifsave(in *C.VipsImage, filename string) error {
 
 // vipsgenGifsaveWithOptions vips_gifsave save as gif with optional arguments
 func vipsgenGifsaveWithOptions(in *C.VipsImage, filename string, dither *float64, effort int, bitdepth int, interframeMaxerror float64, reuse bool, interpaletteMaxerror *float64, interlace bool, keepDuplicateFrames bool, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -1874,6 +2321,9 @@ func vipsgenGifsaveWithOptions(in *C.VipsImage, filename string, dither *float64
 
 // vipsgenGifsaveBuffer vips_gifsave_buffer save as gif
 func vipsgenGifsaveBuffer(in *C.VipsImage) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	if err := C.vipsgen_gifsave_buffer(in, &buf, &length); err != 0 {
@@ -1884,6 +2334,9 @@ func vipsgenGifsaveBuffer(in *C.VipsImage) ([]byte, error) {
 
 // vipsgenGifsaveBufferWithOptions vips_gifsave_buffer save as gif with optional arguments
 func vipsgenGifsaveBufferWithOptions(in *C.VipsImage, dither *float64, effort int, bitdepth int, interframeMaxerror float64, reuse bool, interpaletteMaxerror *float64, interlace bool, keepDuplicateFrames bool, keep *Keep, background []float64, pageHeight int, profile string) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -1906,6 +2359,9 @@ func vipsgenGifsaveBufferWithOptions(in *C.VipsImage, dither *float64, effort in
 
 // vipsgenGifsaveTarget vips_gifsave_target save as gif
 func vipsgenGifsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_gifsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -1915,6 +2371,9 @@ func vipsgenGifsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenGifsaveTargetWithOptions vips_gifsave_target save as gif with optional arguments
 func vipsgenGifsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, dither *float64, effort int, bitdepth int, interframeMaxerror float64, reuse bool, interpaletteMaxerror *float64, interlace bool, keepDuplicateFrames bool, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -1935,6 +2394,9 @@ func vipsgenGifsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 
 // vipsgenGlobalbalance vips_globalbalance global balance an image mosaic
 func vipsgenGlobalbalance(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_globalbalance(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1944,6 +2406,9 @@ func vipsgenGlobalbalance(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenGlobalbalanceWithOptions vips_globalbalance global balance an image mosaic with optional arguments
 func vipsgenGlobalbalanceWithOptions(in *C.VipsImage, gamma float64, intOutput bool) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_globalbalance_with_options(in, &out, C.double(gamma), C.int(boolToInt(intOutput))); err != 0 {
 		return nil, handleImageError(out)
@@ -1953,6 +2418,9 @@ func vipsgenGlobalbalanceWithOptions(in *C.VipsImage, gamma float64, intOutput b
 
 // vipsgenGravity vips_gravity place an image within a larger image with a certain gravity
 func vipsgenGravity(in *C.VipsImage, direction CompassDirection, width int, height int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_gravity(in, &out, C.VipsCompassDirection(direction), C.gint(width), C.gint(height)); err != 0 {
 		return nil, handleImageError(out)
@@ -1962,6 +2430,9 @@ func vipsgenGravity(in *C.VipsImage, direction CompassDirection, width int, heig
 
 // vipsgenGravityWithOptions vips_gravity place an image within a larger image with a certain gravity with optional arguments
 func vipsgenGravityWithOptions(in *C.VipsImage, direction CompassDirection, width int, height int, extend Extend, background []float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
@@ -1996,6 +2467,9 @@ func vipsgenGreyWithOptions(width int, height int, uchar bool) (*C.VipsImage, er
 
 // vipsgenGrid vips_grid grid an image
 func vipsgenGrid(in *C.VipsImage, tileHeight int, across int, down int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_grid(in, &out, C.gint(tileHeight), C.gint(across), C.gint(down)); err != 0 {
 		return nil, handleImageError(out)
@@ -2069,6 +2543,9 @@ func vipsgenHeifloadSourceWithOptions(source *C.VipsSourceCustom, page int, n in
 
 // vipsgenHeifsave vips_heifsave save image in HEIF format
 func vipsgenHeifsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_heifsave(in, cfilename); err != 0 {
@@ -2079,6 +2556,9 @@ func vipsgenHeifsave(in *C.VipsImage, filename string) error {
 
 // vipsgenHeifsaveWithOptions vips_heifsave save image in HEIF format with optional arguments
 func vipsgenHeifsaveWithOptions(in *C.VipsImage, filename string, q int, bitdepth int, lossless bool, compression HeifCompression, effort *int, subsampleMode Subsample, encoder HeifEncoder, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -2100,6 +2580,9 @@ func vipsgenHeifsaveWithOptions(in *C.VipsImage, filename string, q int, bitdept
 
 // vipsgenHeifsaveBuffer vips_heifsave_buffer save image in HEIF format
 func vipsgenHeifsaveBuffer(in *C.VipsImage) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	if err := C.vipsgen_heifsave_buffer(in, &buf, &length); err != 0 {
@@ -2110,6 +2593,9 @@ func vipsgenHeifsaveBuffer(in *C.VipsImage) ([]byte, error) {
 
 // vipsgenHeifsaveBufferWithOptions vips_heifsave_buffer save image in HEIF format with optional arguments
 func vipsgenHeifsaveBufferWithOptions(in *C.VipsImage, q int, bitdepth int, lossless bool, compression HeifCompression, effort *int, subsampleMode Subsample, encoder HeifEncoder, keep *Keep, background []float64, pageHeight int, profile string) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -2131,6 +2617,9 @@ func vipsgenHeifsaveBufferWithOptions(in *C.VipsImage, q int, bitdepth int, loss
 
 // vipsgenHeifsaveTarget vips_heifsave_target save image in HEIF format
 func vipsgenHeifsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_heifsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -2140,6 +2629,9 @@ func vipsgenHeifsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenHeifsaveTargetWithOptions vips_heifsave_target save image in HEIF format with optional arguments
 func vipsgenHeifsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, q int, bitdepth int, lossless bool, compression HeifCompression, effort *int, subsampleMode Subsample, encoder HeifEncoder, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -2159,6 +2651,9 @@ func vipsgenHeifsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCusto
 
 // vipsgenHistCum vips_hist_cum form cumulative histogram
 func vipsgenHistCum(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hist_cum(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2168,6 +2663,9 @@ func vipsgenHistCum(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenHistEntropy vips_hist_entropy estimate image entropy
 func vipsgenHistEntropy(in *C.VipsImage) (float64, error) {
+	if in == nil {
+		return 0, ErrImageClosed
+	}
 	var out float64
 	cout := new(C.double)
 	if err := C.vipsgen_hist_entropy(in, cout); err != 0 {
@@ -2179,6 +2677,9 @@ func vipsgenHistEntropy(in *C.VipsImage) (float64, error) {
 
 // vipsgenHistEqual vips_hist_equal histogram equalisation
 func vipsgenHistEqual(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hist_equal(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2188,6 +2689,9 @@ func vipsgenHistEqual(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenHistEqualWithOptions vips_hist_equal histogram equalisation with optional arguments
 func vipsgenHistEqualWithOptions(in *C.VipsImage, band *int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cband, bandSet := optionInt(band)
 	if err := C.vipsgen_hist_equal_with_options(in, &out, C.gint(cband), bandSet); err != 0 {
@@ -2198,6 +2702,9 @@ func vipsgenHistEqualWithOptions(in *C.VipsImage, band *int) (*C.VipsImage, erro
 
 // vipsgenHistFind vips_hist_find find image histogram
 func vipsgenHistFind(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hist_find(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2207,6 +2714,9 @@ func vipsgenHistFind(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenHistFindWithOptions vips_hist_find find image histogram with optional arguments
 func vipsgenHistFindWithOptions(in *C.VipsImage, band *int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cband, bandSet := optionInt(band)
 	if err := C.vipsgen_hist_find_with_options(in, &out, C.gint(cband), bandSet); err != 0 {
@@ -2217,6 +2727,12 @@ func vipsgenHistFindWithOptions(in *C.VipsImage, band *int) (*C.VipsImage, error
 
 // vipsgenHistFindIndexed vips_hist_find_indexed find indexed image histogram
 func vipsgenHistFindIndexed(in *C.VipsImage, index *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if index == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hist_find_indexed(in, index, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2226,6 +2742,12 @@ func vipsgenHistFindIndexed(in *C.VipsImage, index *C.VipsImage) (*C.VipsImage, 
 
 // vipsgenHistFindIndexedWithOptions vips_hist_find_indexed find indexed image histogram with optional arguments
 func vipsgenHistFindIndexedWithOptions(in *C.VipsImage, index *C.VipsImage, combine *Combine) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if index == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	ccombine, combineSet := optionInt(combine)
 	if err := C.vipsgen_hist_find_indexed_with_options(in, index, &out, C.VipsCombine(ccombine), combineSet); err != 0 {
@@ -2236,6 +2758,9 @@ func vipsgenHistFindIndexedWithOptions(in *C.VipsImage, index *C.VipsImage, comb
 
 // vipsgenHistFindNdim vips_hist_find_ndim find n-dimensional image histogram
 func vipsgenHistFindNdim(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hist_find_ndim(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2245,6 +2770,9 @@ func vipsgenHistFindNdim(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenHistFindNdimWithOptions vips_hist_find_ndim find n-dimensional image histogram with optional arguments
 func vipsgenHistFindNdimWithOptions(in *C.VipsImage, bins int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hist_find_ndim_with_options(in, &out, C.gint(bins)); err != 0 {
 		return nil, handleImageError(out)
@@ -2254,6 +2782,9 @@ func vipsgenHistFindNdimWithOptions(in *C.VipsImage, bins int) (*C.VipsImage, er
 
 // vipsgenHistIsmonotonic vips_hist_ismonotonic test for monotonicity
 func vipsgenHistIsmonotonic(in *C.VipsImage) (bool, error) {
+	if in == nil {
+		return false, ErrImageClosed
+	}
 	var monotonic bool
 	cmonotonic := new(C.gboolean)
 	if err := C.vipsgen_hist_ismonotonic(in, cmonotonic); err != 0 {
@@ -2265,6 +2796,9 @@ func vipsgenHistIsmonotonic(in *C.VipsImage) (bool, error) {
 
 // vipsgenHistLocal vips_hist_local local histogram equalisation
 func vipsgenHistLocal(in *C.VipsImage, width int, height int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hist_local(in, &out, C.gint(width), C.gint(height)); err != 0 {
 		return nil, handleImageError(out)
@@ -2274,6 +2808,9 @@ func vipsgenHistLocal(in *C.VipsImage, width int, height int) (*C.VipsImage, err
 
 // vipsgenHistLocalWithOptions vips_hist_local local histogram equalisation with optional arguments
 func vipsgenHistLocalWithOptions(in *C.VipsImage, width int, height int, maxSlope int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hist_local_with_options(in, &out, C.gint(width), C.gint(height), C.gint(maxSlope)); err != 0 {
 		return nil, handleImageError(out)
@@ -2283,6 +2820,12 @@ func vipsgenHistLocalWithOptions(in *C.VipsImage, width int, height int, maxSlop
 
 // vipsgenHistMatch vips_hist_match match two histograms
 func vipsgenHistMatch(in *C.VipsImage, ref *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if ref == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hist_match(in, ref, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2292,6 +2835,9 @@ func vipsgenHistMatch(in *C.VipsImage, ref *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenHistNorm vips_hist_norm normalise histogram
 func vipsgenHistNorm(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hist_norm(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2301,6 +2847,9 @@ func vipsgenHistNorm(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenHistPlot vips_hist_plot plot histogram
 func vipsgenHistPlot(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hist_plot(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2310,6 +2859,9 @@ func vipsgenHistPlot(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenHoughCircle vips_hough_circle find hough circle transform
 func vipsgenHoughCircle(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hough_circle(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2319,6 +2871,9 @@ func vipsgenHoughCircle(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenHoughCircleWithOptions vips_hough_circle find hough circle transform with optional arguments
 func vipsgenHoughCircleWithOptions(in *C.VipsImage, scale int, minRadius int, maxRadius int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hough_circle_with_options(in, &out, C.gint(scale), C.gint(minRadius), C.gint(maxRadius)); err != 0 {
 		return nil, handleImageError(out)
@@ -2328,6 +2883,9 @@ func vipsgenHoughCircleWithOptions(in *C.VipsImage, scale int, minRadius int, ma
 
 // vipsgenHoughLine vips_hough_line find hough line transform
 func vipsgenHoughLine(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hough_line(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2337,6 +2895,9 @@ func vipsgenHoughLine(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenHoughLineWithOptions vips_hough_line find hough line transform with optional arguments
 func vipsgenHoughLineWithOptions(in *C.VipsImage, width int, height int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_hough_line_with_options(in, &out, C.gint(width), C.gint(height)); err != 0 {
 		return nil, handleImageError(out)
@@ -2346,6 +2907,9 @@ func vipsgenHoughLineWithOptions(in *C.VipsImage, width int, height int) (*C.Vip
 
 // vipsgenIccExport vips_icc_export output to device with ICC profile
 func vipsgenIccExport(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_icc_export(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2355,6 +2919,9 @@ func vipsgenIccExport(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenIccExportWithOptions vips_icc_export output to device with ICC profile with optional arguments
 func vipsgenIccExportWithOptions(in *C.VipsImage, pcs PCS, intent *Intent, blackPointCompensation bool, outputProfile string, depth int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cintent, intentSet := optionInt(intent)
 	coutputProfile := C.CString(outputProfile)
@@ -2367,6 +2934,9 @@ func vipsgenIccExportWithOptions(in *C.VipsImage, pcs PCS, intent *Intent, black
 
 // vipsgenIccImport vips_icc_import import from device with ICC profile
 func vipsgenIccImport(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_icc_import(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2376,6 +2946,9 @@ func vipsgenIccImport(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenIccImportWithOptions vips_icc_import import from device with ICC profile with optional arguments
 func vipsgenIccImportWithOptions(in *C.VipsImage, pcs PCS, intent *Intent, blackPointCompensation bool, embedded bool, inputProfile string) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cintent, intentSet := optionInt(intent)
 	cinputProfile := C.CString(inputProfile)
@@ -2388,6 +2961,9 @@ func vipsgenIccImportWithOptions(in *C.VipsImage, pcs PCS, intent *Intent, black
 
 // vipsgenIccTransform vips_icc_transform transform between devices with ICC profiles
 func vipsgenIccTransform(in *C.VipsImage, outputProfile string) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	coutputProfile := C.CString(outputProfile)
 	defer freeCString(coutputProfile)
@@ -2399,6 +2975,9 @@ func vipsgenIccTransform(in *C.VipsImage, outputProfile string) (*C.VipsImage, e
 
 // vipsgenIccTransformWithOptions vips_icc_transform transform between devices with ICC profiles with optional arguments
 func vipsgenIccTransformWithOptions(in *C.VipsImage, outputProfile string, pcs PCS, intent *Intent, blackPointCompensation bool, embedded bool, inputProfile string, depth int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	coutputProfile := C.CString(outputProfile)
 	defer freeCString(coutputProfile)
@@ -2431,6 +3010,15 @@ func vipsgenIdentityWithOptions(bands int, ushort bool, size int) (*C.VipsImage,
 
 // vipsgenIfthenelse vips_ifthenelse ifthenelse an image
 func vipsgenIfthenelse(cond *C.VipsImage, in1 *C.VipsImage, in2 *C.VipsImage) (*C.VipsImage, error) {
+	if cond == nil {
+		return nil, ErrImageClosed
+	}
+	if in1 == nil {
+		return nil, ErrImageClosed
+	}
+	if in2 == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_ifthenelse(cond, in1, in2, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2440,6 +3028,15 @@ func vipsgenIfthenelse(cond *C.VipsImage, in1 *C.VipsImage, in2 *C.VipsImage) (*
 
 // vipsgenIfthenelseWithOptions vips_ifthenelse ifthenelse an image with optional arguments
 func vipsgenIfthenelseWithOptions(cond *C.VipsImage, in1 *C.VipsImage, in2 *C.VipsImage, blend bool) (*C.VipsImage, error) {
+	if cond == nil {
+		return nil, ErrImageClosed
+	}
+	if in1 == nil {
+		return nil, ErrImageClosed
+	}
+	if in2 == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_ifthenelse_with_options(cond, in1, in2, &out, C.int(boolToInt(blend))); err != 0 {
 		return nil, handleImageError(out)
@@ -2449,6 +3046,12 @@ func vipsgenIfthenelseWithOptions(cond *C.VipsImage, in1 *C.VipsImage, in2 *C.Vi
 
 // vipsgenInsert vips_insert insert image @sub into @main at @x, @y
 func vipsgenInsert(main *C.VipsImage, sub *C.VipsImage, x int, y int) (*C.VipsImage, error) {
+	if main == nil {
+		return nil, ErrImageClosed
+	}
+	if sub == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_insert(main, sub, &out, C.gint(x), C.gint(y)); err != 0 {
 		return nil, handleImageError(out)
@@ -2458,6 +3061,12 @@ func vipsgenInsert(main *C.VipsImage, sub *C.VipsImage, x int, y int) (*C.VipsIm
 
 // vipsgenInsertWithOptions vips_insert insert image @sub into @main at @x, @y with optional arguments
 func vipsgenInsertWithOptions(main *C.VipsImage, sub *C.VipsImage, x int, y int, expand bool, background []float64) (*C.VipsImage, error) {
+	if main == nil {
+		return nil, ErrImageClosed
+	}
+	if sub == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
@@ -2474,6 +3083,9 @@ func vipsgenInsertWithOptions(main *C.VipsImage, sub *C.VipsImage, x int, y int,
 
 // vipsgenInvert vips_invert invert an image
 func vipsgenInvert(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_invert(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2483,6 +3095,9 @@ func vipsgenInvert(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenInvertlut vips_invertlut build an inverted look-up table
 func vipsgenInvertlut(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_invertlut(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2492,6 +3107,9 @@ func vipsgenInvertlut(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenInvertlutWithOptions vips_invertlut build an inverted look-up table with optional arguments
 func vipsgenInvertlutWithOptions(in *C.VipsImage, size int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_invertlut_with_options(in, &out, C.gint(size)); err != 0 {
 		return nil, handleImageError(out)
@@ -2501,6 +3119,9 @@ func vipsgenInvertlutWithOptions(in *C.VipsImage, size int) (*C.VipsImage, error
 
 // vipsgenInvfft vips_invfft inverse FFT
 func vipsgenInvfft(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_invfft(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2510,6 +3131,9 @@ func vipsgenInvfft(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenInvfftWithOptions vips_invfft inverse FFT with optional arguments
 func vipsgenInvfftWithOptions(in *C.VipsImage, real bool) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_invfft_with_options(in, &out, C.int(boolToInt(real))); err != 0 {
 		return nil, handleImageError(out)
@@ -2519,6 +3143,12 @@ func vipsgenInvfftWithOptions(in *C.VipsImage, real bool) (*C.VipsImage, error) 
 
 // vipsgenJoin vips_join join a pair of images
 func vipsgenJoin(in1 *C.VipsImage, in2 *C.VipsImage, direction Direction) (*C.VipsImage, error) {
+	if in1 == nil {
+		return nil, ErrImageClosed
+	}
+	if in2 == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_join(in1, in2, &out, C.VipsDirection(direction)); err != 0 {
 		return nil, handleImageError(out)
@@ -2528,6 +3158,12 @@ func vipsgenJoin(in1 *C.VipsImage, in2 *C.VipsImage, direction Direction) (*C.Vi
 
 // vipsgenJoinWithOptions vips_join join a pair of images with optional arguments
 func vipsgenJoinWithOptions(in1 *C.VipsImage, in2 *C.VipsImage, direction Direction, expand bool, shim int, background []float64, align Align) (*C.VipsImage, error) {
+	if in1 == nil {
+		return nil, ErrImageClosed
+	}
+	if in2 == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
@@ -2608,6 +3244,9 @@ func vipsgenJp2kloadSourceWithOptions(source *C.VipsSourceCustom, page int, ones
 
 // vipsgenJp2ksave vips_jp2ksave save image in JPEG2000 format
 func vipsgenJp2ksave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_jp2ksave(in, cfilename); err != 0 {
@@ -2618,6 +3257,9 @@ func vipsgenJp2ksave(in *C.VipsImage, filename string) error {
 
 // vipsgenJp2ksaveWithOptions vips_jp2ksave save image in JPEG2000 format with optional arguments
 func vipsgenJp2ksaveWithOptions(in *C.VipsImage, filename string, tileWidth int, tileHeight int, lossless bool, q int, subsampleMode *Subsample, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -2639,6 +3281,9 @@ func vipsgenJp2ksaveWithOptions(in *C.VipsImage, filename string, tileWidth int,
 
 // vipsgenJp2ksaveBuffer vips_jp2ksave_buffer save image in JPEG2000 format
 func vipsgenJp2ksaveBuffer(in *C.VipsImage) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	if err := C.vipsgen_jp2ksave_buffer(in, &buf, &length); err != 0 {
@@ -2649,6 +3294,9 @@ func vipsgenJp2ksaveBuffer(in *C.VipsImage) ([]byte, error) {
 
 // vipsgenJp2ksaveBufferWithOptions vips_jp2ksave_buffer save image in JPEG2000 format with optional arguments
 func vipsgenJp2ksaveBufferWithOptions(in *C.VipsImage, tileWidth int, tileHeight int, lossless bool, q int, subsampleMode *Subsample, keep *Keep, background []float64, pageHeight int, profile string) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -2670,6 +3318,9 @@ func vipsgenJp2ksaveBufferWithOptions(in *C.VipsImage, tileWidth int, tileHeight
 
 // vipsgenJp2ksaveTarget vips_jp2ksave_target save image in JPEG2000 format
 func vipsgenJp2ksaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_jp2ksave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -2679,6 +3330,9 @@ func vipsgenJp2ksaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenJp2ksaveTargetWithOptions vips_jp2ksave_target save image in JPEG2000 format with optional arguments
 func vipsgenJp2ksaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, tileWidth int, tileHeight int, lossless bool, q int, subsampleMode *Subsample, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -2762,6 +3416,9 @@ func vipsgenJpegloadSourceWithOptions(source *C.VipsSourceCustom, shrink int, au
 
 // vipsgenJpegsave vips_jpegsave save image to jpeg file
 func vipsgenJpegsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_jpegsave(in, cfilename); err != 0 {
@@ -2772,6 +3429,9 @@ func vipsgenJpegsave(in *C.VipsImage, filename string) error {
 
 // vipsgenJpegsaveWithOptions vips_jpegsave save image to jpeg file with optional arguments
 func vipsgenJpegsaveWithOptions(in *C.VipsImage, filename string, q int, optimizeCoding bool, interlace bool, trellisQuant bool, overshootDeringing bool, optimizeScans bool, quantTable int, subsampleMode Subsample, restartInterval int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -2792,6 +3452,9 @@ func vipsgenJpegsaveWithOptions(in *C.VipsImage, filename string, q int, optimiz
 
 // vipsgenJpegsaveBuffer vips_jpegsave_buffer save image to jpeg buffer
 func vipsgenJpegsaveBuffer(in *C.VipsImage) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	if err := C.vipsgen_jpegsave_buffer(in, &buf, &length); err != 0 {
@@ -2802,6 +3465,9 @@ func vipsgenJpegsaveBuffer(in *C.VipsImage) ([]byte, error) {
 
 // vipsgenJpegsaveBufferWithOptions vips_jpegsave_buffer save image to jpeg buffer with optional arguments
 func vipsgenJpegsaveBufferWithOptions(in *C.VipsImage, q int, optimizeCoding bool, interlace bool, trellisQuant bool, overshootDeringing bool, optimizeScans bool, quantTable int, subsampleMode Subsample, restartInterval int, keep *Keep, background []float64, pageHeight int, profile string) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -2822,6 +3488,9 @@ func vipsgenJpegsaveBufferWithOptions(in *C.VipsImage, q int, optimizeCoding boo
 
 // vipsgenJpegsaveTarget vips_jpegsave_target save image to jpeg target
 func vipsgenJpegsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_jpegsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -2831,6 +3500,9 @@ func vipsgenJpegsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenJpegsaveTargetWithOptions vips_jpegsave_target save image to jpeg target with optional arguments
 func vipsgenJpegsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, q int, optimizeCoding bool, interlace bool, trellisQuant bool, overshootDeringing bool, optimizeScans bool, quantTable int, subsampleMode Subsample, restartInterval int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -2913,6 +3585,9 @@ func vipsgenJxlloadSourceWithOptions(source *C.VipsSourceCustom, page int, n int
 
 // vipsgenJxlsave vips_jxlsave save image in JPEG-XL format
 func vipsgenJxlsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_jxlsave(in, cfilename); err != 0 {
@@ -2923,6 +3598,9 @@ func vipsgenJxlsave(in *C.VipsImage, filename string) error {
 
 // vipsgenJxlsaveWithOptions vips_jxlsave save image in JPEG-XL format with optional arguments
 func vipsgenJxlsaveWithOptions(in *C.VipsImage, filename string, tier int, distance *float64, effort int, lossless bool, q *int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -2945,6 +3623,9 @@ func vipsgenJxlsaveWithOptions(in *C.VipsImage, filename string, tier int, dista
 
 // vipsgenJxlsaveBuffer vips_jxlsave_buffer save image in JPEG-XL format
 func vipsgenJxlsaveBuffer(in *C.VipsImage) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	if err := C.vipsgen_jxlsave_buffer(in, &buf, &length); err != 0 {
@@ -2955,6 +3636,9 @@ func vipsgenJxlsaveBuffer(in *C.VipsImage) ([]byte, error) {
 
 // vipsgenJxlsaveBufferWithOptions vips_jxlsave_buffer save image in JPEG-XL format with optional arguments
 func vipsgenJxlsaveBufferWithOptions(in *C.VipsImage, tier int, distance *float64, effort int, lossless bool, q *int, keep *Keep, background []float64, pageHeight int, profile string) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -2977,6 +3661,9 @@ func vipsgenJxlsaveBufferWithOptions(in *C.VipsImage, tier int, distance *float6
 
 // vipsgenJxlsaveTarget vips_jxlsave_target save image in JPEG-XL format
 func vipsgenJxlsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_jxlsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -2986,6 +3673,9 @@ func vipsgenJxlsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenJxlsaveTargetWithOptions vips_jxlsave_target save image in JPEG-XL format with optional arguments
 func vipsgenJxlsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, tier int, distance *float64, effort int, lossless bool, q *int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -3006,6 +3696,9 @@ func vipsgenJxlsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 
 // vipsgenLabelregions vips_labelregions label regions in an image
 func vipsgenLabelregions(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_labelregions(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -3015,6 +3708,9 @@ func vipsgenLabelregions(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLabelregionsWithOptions vips_labelregions label regions in an image with optional arguments
 func vipsgenLabelregionsWithOptions(in *C.VipsImage, segments *int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	var csegmentsValue C.gint
 	var csegments *C.gint
@@ -3032,6 +3728,9 @@ func vipsgenLabelregionsWithOptions(in *C.VipsImage, segments *int) (*C.VipsImag
 
 // vipsgenLinear vips_linear calculate (a * in + b)
 func vipsgenLinear(in *C.VipsImage, a []float64, b []float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if a == nil {
 		a = []float64{}
@@ -3061,6 +3760,9 @@ func vipsgenLinear(in *C.VipsImage, a []float64, b []float64) (*C.VipsImage, err
 
 // vipsgenLinearWithOptions vips_linear calculate (a * in + b) with optional arguments
 func vipsgenLinearWithOptions(in *C.VipsImage, a []float64, b []float64, uchar bool) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if a == nil {
 		a = []float64{}
@@ -3090,6 +3792,9 @@ func vipsgenLinearWithOptions(in *C.VipsImage, a []float64, b []float64, uchar b
 
 // vipsgenLinecache vips_linecache cache an image as a set of lines
 func vipsgenLinecache(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_linecache(in, &out); err != 0 {
 		return nil, handleVipsError()
@@ -3099,6 +3804,9 @@ func vipsgenLinecache(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenLinecacheWithOptions vips_linecache cache an image as a set of lines with optional arguments
 func vipsgenLinecacheWithOptions(in *C.VipsImage, tileHeight int, access Access, threaded bool, persistent bool) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_linecache_with_options(in, &out, C.gint(tileHeight), C.VipsAccess(access), C.int(boolToInt(threaded)), C.int(boolToInt(persistent))); err != 0 {
 		return nil, handleVipsError()
@@ -3176,6 +3884,9 @@ func vipsgenMagickloadBufferWithOptions(buf []byte, density string, page int, n 
 
 // vipsgenMagicksave vips_magicksave save file with ImageMagick
 func vipsgenMagicksave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_magicksave(in, cfilename); err != 0 {
@@ -3186,6 +3897,9 @@ func vipsgenMagicksave(in *C.VipsImage, filename string) error {
 
 // vipsgenMagicksaveWithOptions vips_magicksave save file with ImageMagick with optional arguments
 func vipsgenMagicksaveWithOptions(in *C.VipsImage, filename string, format string, quality int, optimizeGifFrames bool, optimizeGifTransparency bool, bitdepth int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -3208,6 +3922,9 @@ func vipsgenMagicksaveWithOptions(in *C.VipsImage, filename string, format strin
 
 // vipsgenMagicksaveBuffer vips_magicksave_buffer save image to magick buffer
 func vipsgenMagicksaveBuffer(in *C.VipsImage) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	if err := C.vipsgen_magicksave_buffer(in, &buf, &length); err != 0 {
@@ -3218,6 +3935,9 @@ func vipsgenMagicksaveBuffer(in *C.VipsImage) ([]byte, error) {
 
 // vipsgenMagicksaveBufferWithOptions vips_magicksave_buffer save image to magick buffer with optional arguments
 func vipsgenMagicksaveBufferWithOptions(in *C.VipsImage, format string, quality int, optimizeGifFrames bool, optimizeGifTransparency bool, bitdepth int, keep *Keep, background []float64, pageHeight int, profile string) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -3240,6 +3960,12 @@ func vipsgenMagicksaveBufferWithOptions(in *C.VipsImage, format string, quality 
 
 // vipsgenMapim vips_mapim resample with a map image
 func vipsgenMapim(in *C.VipsImage, index *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if index == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_mapim(in, &out, index); err != 0 {
 		return nil, handleImageError(out)
@@ -3249,6 +3975,12 @@ func vipsgenMapim(in *C.VipsImage, index *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenMapimWithOptions vips_mapim resample with a map image with optional arguments
 func vipsgenMapimWithOptions(in *C.VipsImage, index *C.VipsImage, interpolate *Interpolate, background []float64, premultiplied bool, extend *Extend) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if index == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
@@ -3266,6 +3998,12 @@ func vipsgenMapimWithOptions(in *C.VipsImage, index *C.VipsImage, interpolate *I
 
 // vipsgenMaplut vips_maplut map an image though a lut
 func vipsgenMaplut(in *C.VipsImage, lut *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if lut == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_maplut(in, &out, lut); err != 0 {
 		return nil, handleImageError(out)
@@ -3275,6 +4013,12 @@ func vipsgenMaplut(in *C.VipsImage, lut *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenMaplutWithOptions vips_maplut map an image though a lut with optional arguments
 func vipsgenMaplutWithOptions(in *C.VipsImage, lut *C.VipsImage, band *int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if lut == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cband, bandSet := optionInt(band)
 	if err := C.vipsgen_maplut_with_options(in, &out, lut, C.gint(cband), bandSet); err != 0 {
@@ -3465,6 +4209,12 @@ func vipsgenMaskIdealRingWithOptions(width int, height int, frequencyCutoff floa
 
 // vipsgenMatch vips_match first-order match of two images
 func vipsgenMatch(ref *C.VipsImage, sec *C.VipsImage, xr1 int, yr1 int, xs1 int, ys1 int, xr2 int, yr2 int, xs2 int, ys2 int) (*C.VipsImage, error) {
+	if ref == nil {
+		return nil, ErrImageClosed
+	}
+	if sec == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_match(ref, sec, &out, C.gint(xr1), C.gint(yr1), C.gint(xs1), C.gint(ys1), C.gint(xr2), C.gint(yr2), C.gint(xs2), C.gint(ys2)); err != 0 {
 		return nil, handleImageError(out)
@@ -3474,6 +4224,12 @@ func vipsgenMatch(ref *C.VipsImage, sec *C.VipsImage, xr1 int, yr1 int, xs1 int,
 
 // vipsgenMatchWithOptions vips_match first-order match of two images with optional arguments
 func vipsgenMatchWithOptions(ref *C.VipsImage, sec *C.VipsImage, xr1 int, yr1 int, xs1 int, ys1 int, xr2 int, yr2 int, xs2 int, ys2 int, hwindow *int, harea *int, search bool, interpolate *Interpolate) (*C.VipsImage, error) {
+	if ref == nil {
+		return nil, ErrImageClosed
+	}
+	if sec == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	chwindow, hwindowSet := optionInt(hwindow)
 	charea, hareaSet := optionInt(harea)
@@ -3485,6 +4241,9 @@ func vipsgenMatchWithOptions(ref *C.VipsImage, sec *C.VipsImage, xr1 int, yr1 in
 
 // vipsgenMath vips_math apply a math operation to an image
 func vipsgenMath(in *C.VipsImage, math OperationMath) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_math(in, &out, C.VipsOperationMath(math)); err != 0 {
 		return nil, handleImageError(out)
@@ -3494,6 +4253,12 @@ func vipsgenMath(in *C.VipsImage, math OperationMath) (*C.VipsImage, error) {
 
 // vipsgenMath2 vips_math2 binary math operations
 func vipsgenMath2(left *C.VipsImage, right *C.VipsImage, math2 OperationMath2) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_math2(left, right, &out, C.VipsOperationMath2(math2)); err != 0 {
 		return nil, handleImageError(out)
@@ -3503,6 +4268,9 @@ func vipsgenMath2(left *C.VipsImage, right *C.VipsImage, math2 OperationMath2) (
 
 // vipsgenMath2Const vips_math2_const binary math operations with a constant
 func vipsgenMath2Const(in *C.VipsImage, math2 OperationMath2, c []float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if c == nil {
 		c = []float64{}
@@ -3544,6 +4312,9 @@ func vipsgenMatloadWithOptions(filename string, memory bool, access Access, fail
 
 // vipsgenMatrixinvert vips_matrixinvert invert a matrix
 func vipsgenMatrixinvert(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_matrixinvert(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -3593,6 +4364,12 @@ func vipsgenMatrixloadSourceWithOptions(source *C.VipsSourceCustom, memory bool,
 
 // vipsgenMatrixmultiply vips_matrixmultiply multiply two matrices
 func vipsgenMatrixmultiply(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_matrixmultiply(left, right, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -3602,6 +4379,9 @@ func vipsgenMatrixmultiply(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage,
 
 // vipsgenMatrixprint vips_matrixprint print matrix
 func vipsgenMatrixprint(in *C.VipsImage) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_matrixprint(in); err != 0 {
 		return handleVipsError()
@@ -3611,6 +4391,9 @@ func vipsgenMatrixprint(in *C.VipsImage) error {
 
 // vipsgenMatrixprintWithOptions vips_matrixprint print matrix with optional arguments
 func vipsgenMatrixprintWithOptions(in *C.VipsImage, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -3629,6 +4412,9 @@ func vipsgenMatrixprintWithOptions(in *C.VipsImage, keep *Keep, background []flo
 
 // vipsgenMatrixsave vips_matrixsave save image to matrix
 func vipsgenMatrixsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_matrixsave(in, cfilename); err != 0 {
@@ -3639,6 +4425,9 @@ func vipsgenMatrixsave(in *C.VipsImage, filename string) error {
 
 // vipsgenMatrixsaveWithOptions vips_matrixsave save image to matrix with optional arguments
 func vipsgenMatrixsaveWithOptions(in *C.VipsImage, filename string, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -3659,6 +4448,9 @@ func vipsgenMatrixsaveWithOptions(in *C.VipsImage, filename string, keep *Keep, 
 
 // vipsgenMatrixsaveTarget vips_matrixsave_target save image to matrix
 func vipsgenMatrixsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_matrixsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -3668,6 +4460,9 @@ func vipsgenMatrixsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error 
 
 // vipsgenMatrixsaveTargetWithOptions vips_matrixsave_target save image to matrix with optional arguments
 func vipsgenMatrixsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -3686,6 +4481,9 @@ func vipsgenMatrixsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCus
 
 // vipsgenMax vips_max find image maximum
 func vipsgenMax(in *C.VipsImage) (float64, error) {
+	if in == nil {
+		return 0, ErrImageClosed
+	}
 	var out float64
 	cout := new(C.double)
 	if err := C.vipsgen_max(in, cout); err != 0 {
@@ -3697,6 +4495,9 @@ func vipsgenMax(in *C.VipsImage) (float64, error) {
 
 // vipsgenMaxWithOptions vips_max find image maximum with optional arguments
 func vipsgenMaxWithOptions(in *C.VipsImage, size int, x *int, y *int) (float64, error) {
+	if in == nil {
+		return 0, ErrImageClosed
+	}
 	var out float64
 	cout := new(C.double)
 	var cxValue C.gint
@@ -3724,6 +4525,12 @@ func vipsgenMaxWithOptions(in *C.VipsImage, size int, x *int, y *int) (float64, 
 
 // vipsgenMaxpair vips_maxpair maximum of a pair of images
 func vipsgenMaxpair(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_maxpair(left, right, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -3733,6 +4540,9 @@ func vipsgenMaxpair(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error)
 
 // vipsgenMeasure vips_measure measure a set of patches on a color chart
 func vipsgenMeasure(in *C.VipsImage, h int, v int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_measure(in, &out, C.gint(h), C.gint(v)); err != 0 {
 		return nil, handleImageError(out)
@@ -3742,6 +4552,9 @@ func vipsgenMeasure(in *C.VipsImage, h int, v int) (*C.VipsImage, error) {
 
 // vipsgenMeasureWithOptions vips_measure measure a set of patches on a color chart with optional arguments
 func vipsgenMeasureWithOptions(in *C.VipsImage, h int, v int, left int, top int, width int, height int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_measure_with_options(in, &out, C.gint(h), C.gint(v), C.gint(left), C.gint(top), C.gint(width), C.gint(height)); err != 0 {
 		return nil, handleImageError(out)
@@ -3751,6 +4564,12 @@ func vipsgenMeasureWithOptions(in *C.VipsImage, h int, v int, left int, top int,
 
 // vipsgenMerge vips_merge merge two images
 func vipsgenMerge(ref *C.VipsImage, sec *C.VipsImage, direction Direction, dx int, dy int) (*C.VipsImage, error) {
+	if ref == nil {
+		return nil, ErrImageClosed
+	}
+	if sec == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_merge(ref, sec, &out, C.VipsDirection(direction), C.gint(dx), C.gint(dy)); err != 0 {
 		return nil, handleImageError(out)
@@ -3760,6 +4579,12 @@ func vipsgenMerge(ref *C.VipsImage, sec *C.VipsImage, direction Direction, dx in
 
 // vipsgenMergeWithOptions vips_merge merge two images with optional arguments
 func vipsgenMergeWithOptions(ref *C.VipsImage, sec *C.VipsImage, direction Direction, dx int, dy int, mblend *int) (*C.VipsImage, error) {
+	if ref == nil {
+		return nil, ErrImageClosed
+	}
+	if sec == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cmblend, mblendSet := optionInt(mblend)
 	if err := C.vipsgen_merge_with_options(ref, sec, &out, C.VipsDirection(direction), C.gint(dx), C.gint(dy), C.gint(cmblend), mblendSet); err != 0 {
@@ -3770,6 +4595,9 @@ func vipsgenMergeWithOptions(ref *C.VipsImage, sec *C.VipsImage, direction Direc
 
 // vipsgenMin vips_min find image minimum
 func vipsgenMin(in *C.VipsImage) (float64, error) {
+	if in == nil {
+		return 0, ErrImageClosed
+	}
 	var out float64
 	cout := new(C.double)
 	if err := C.vipsgen_min(in, cout); err != 0 {
@@ -3781,6 +4609,9 @@ func vipsgenMin(in *C.VipsImage) (float64, error) {
 
 // vipsgenMinWithOptions vips_min find image minimum with optional arguments
 func vipsgenMinWithOptions(in *C.VipsImage, size int, x *int, y *int) (float64, error) {
+	if in == nil {
+		return 0, ErrImageClosed
+	}
 	var out float64
 	cout := new(C.double)
 	var cxValue C.gint
@@ -3808,6 +4639,12 @@ func vipsgenMinWithOptions(in *C.VipsImage, size int, x *int, y *int) (float64, 
 
 // vipsgenMinpair vips_minpair minimum of a pair of images
 func vipsgenMinpair(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_minpair(left, right, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -3817,6 +4654,12 @@ func vipsgenMinpair(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error)
 
 // vipsgenMorph vips_morph morphology operation
 func vipsgenMorph(in *C.VipsImage, mask *C.VipsImage, morph OperationMorphology) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if mask == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_morph(in, &out, mask, C.VipsOperationMorphology(morph)); err != 0 {
 		return nil, handleImageError(out)
@@ -3826,6 +4669,12 @@ func vipsgenMorph(in *C.VipsImage, mask *C.VipsImage, morph OperationMorphology)
 
 // vipsgenMosaic vips_mosaic mosaic two images
 func vipsgenMosaic(ref *C.VipsImage, sec *C.VipsImage, direction Direction, xref int, yref int, xsec int, ysec int) (*C.VipsImage, error) {
+	if ref == nil {
+		return nil, ErrImageClosed
+	}
+	if sec == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_mosaic(ref, sec, &out, C.VipsDirection(direction), C.gint(xref), C.gint(yref), C.gint(xsec), C.gint(ysec)); err != 0 {
 		return nil, handleImageError(out)
@@ -3835,6 +4684,12 @@ func vipsgenMosaic(ref *C.VipsImage, sec *C.VipsImage, direction Direction, xref
 
 // vipsgenMosaicWithOptions vips_mosaic mosaic two images with optional arguments
 func vipsgenMosaicWithOptions(ref *C.VipsImage, sec *C.VipsImage, direction Direction, xref int, yref int, xsec int, ysec int, hwindow *int, harea *int, mblend *int, bandno int, dx0 *int, dy0 *int, scale1 *float64, angle1 *float64, dy1 *float64, dx1 *float64) (*C.VipsImage, error) {
+	if ref == nil {
+		return nil, ErrImageClosed
+	}
+	if sec == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	chwindow, hwindowSet := optionInt(hwindow)
 	charea, hareaSet := optionInt(harea)
@@ -3895,6 +4750,12 @@ func vipsgenMosaicWithOptions(ref *C.VipsImage, sec *C.VipsImage, direction Dire
 
 // vipsgenMosaic1 vips_mosaic1 first-order mosaic of two images
 func vipsgenMosaic1(ref *C.VipsImage, sec *C.VipsImage, direction Direction, xr1 int, yr1 int, xs1 int, ys1 int, xr2 int, yr2 int, xs2 int, ys2 int) (*C.VipsImage, error) {
+	if ref == nil {
+		return nil, ErrImageClosed
+	}
+	if sec == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_mosaic1(ref, sec, &out, C.VipsDirection(direction), C.gint(xr1), C.gint(yr1), C.gint(xs1), C.gint(ys1), C.gint(xr2), C.gint(yr2), C.gint(xs2), C.gint(ys2)); err != 0 {
 		return nil, handleImageError(out)
@@ -3904,6 +4765,12 @@ func vipsgenMosaic1(ref *C.VipsImage, sec *C.VipsImage, direction Direction, xr1
 
 // vipsgenMosaic1WithOptions vips_mosaic1 first-order mosaic of two images with optional arguments
 func vipsgenMosaic1WithOptions(ref *C.VipsImage, sec *C.VipsImage, direction Direction, xr1 int, yr1 int, xs1 int, ys1 int, xr2 int, yr2 int, xs2 int, ys2 int, hwindow *int, harea *int, search bool, interpolate *Interpolate, mblend *int) (*C.VipsImage, error) {
+	if ref == nil {
+		return nil, ErrImageClosed
+	}
+	if sec == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	chwindow, hwindowSet := optionInt(hwindow)
 	charea, hareaSet := optionInt(harea)
@@ -3916,6 +4783,9 @@ func vipsgenMosaic1WithOptions(ref *C.VipsImage, sec *C.VipsImage, direction Dir
 
 // vipsgenMsb vips_msb pick most-significant byte from an image
 func vipsgenMsb(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_msb(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -3925,6 +4795,9 @@ func vipsgenMsb(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenMsbWithOptions vips_msb pick most-significant byte from an image with optional arguments
 func vipsgenMsbWithOptions(in *C.VipsImage, band *int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cband, bandSet := optionInt(band)
 	if err := C.vipsgen_msb_with_options(in, &out, C.gint(cband), bandSet); err != 0 {
@@ -3935,6 +4808,12 @@ func vipsgenMsbWithOptions(in *C.VipsImage, band *int) (*C.VipsImage, error) {
 
 // vipsgenMultiply vips_multiply multiply two images
 func vipsgenMultiply(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_multiply(left, right, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -3984,6 +4863,9 @@ func vipsgenNiftiloadSourceWithOptions(source *C.VipsSourceCustom, memory bool, 
 
 // vipsgenNiftisave vips_niftisave save image to nifti file
 func vipsgenNiftisave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_niftisave(in, cfilename); err != 0 {
@@ -3994,6 +4876,9 @@ func vipsgenNiftisave(in *C.VipsImage, filename string) error {
 
 // vipsgenNiftisaveWithOptions vips_niftisave save image to nifti file with optional arguments
 func vipsgenNiftisaveWithOptions(in *C.VipsImage, filename string, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -4174,6 +5059,9 @@ func vipsgenPdfloadSourceWithOptions(source *C.VipsSourceCustom, page int, n int
 
 // vipsgenPercent vips_percent find threshold for percent of pixels
 func vipsgenPercent(in *C.VipsImage, percent float64) (int, error) {
+	if in == nil {
+		return 0, ErrImageClosed
+	}
 	var threshold int
 	cthreshold := new(C.gint)
 	if err := C.vipsgen_percent(in, C.double(percent), cthreshold); err != 0 {
@@ -4203,6 +5091,12 @@ func vipsgenPerlinWithOptions(width int, height int, cellSize int, uchar bool, s
 
 // vipsgenPhasecor vips_phasecor calculate phase correlation
 func vipsgenPhasecor(in *C.VipsImage, in2 *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if in2 == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_phasecor(in, in2, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -4276,6 +5170,9 @@ func vipsgenPngloadSourceWithOptions(source *C.VipsSourceCustom, unlimited bool,
 
 // vipsgenPngsave vips_pngsave save image to png file
 func vipsgenPngsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_pngsave(in, cfilename); err != 0 {
@@ -4286,6 +5183,9 @@ func vipsgenPngsave(in *C.VipsImage, filename string) error {
 
 // vipsgenPngsaveWithOptions vips_pngsave save image to png file with optional arguments
 func vipsgenPngsaveWithOptions(in *C.VipsImage, filename string, compression *int, interlace bool, filter PngFilter, palette bool, q *int, dither *float64, bitdepth int, effort int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -4309,6 +5209,9 @@ func vipsgenPngsaveWithOptions(in *C.VipsImage, filename string, compression *in
 
 // vipsgenPngsaveBuffer vips_pngsave_buffer save image to png buffer
 func vipsgenPngsaveBuffer(in *C.VipsImage) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	if err := C.vipsgen_pngsave_buffer(in, &buf, &length); err != 0 {
@@ -4319,6 +5222,9 @@ func vipsgenPngsaveBuffer(in *C.VipsImage) ([]byte, error) {
 
 // vipsgenPngsaveBufferWithOptions vips_pngsave_buffer save image to png buffer with optional arguments
 func vipsgenPngsaveBufferWithOptions(in *C.VipsImage, compression *int, interlace bool, filter PngFilter, palette bool, q *int, dither *float64, bitdepth int, effort int, keep *Keep, background []float64, pageHeight int, profile string) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -4342,6 +5248,9 @@ func vipsgenPngsaveBufferWithOptions(in *C.VipsImage, compression *int, interlac
 
 // vipsgenPngsaveTarget vips_pngsave_target save image to target as PNG
 func vipsgenPngsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_pngsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -4351,6 +5260,9 @@ func vipsgenPngsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenPngsaveTargetWithOptions vips_pngsave_target save image to target as PNG with optional arguments
 func vipsgenPngsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, compression *int, interlace bool, filter PngFilter, palette bool, q *int, dither *float64, bitdepth int, effort int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -4436,6 +5348,9 @@ func vipsgenPpmloadSourceWithOptions(source *C.VipsSourceCustom, memory bool, ac
 
 // vipsgenPpmsave vips_ppmsave save image to ppm file
 func vipsgenPpmsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_ppmsave(in, cfilename); err != 0 {
@@ -4446,6 +5361,9 @@ func vipsgenPpmsave(in *C.VipsImage, filename string) error {
 
 // vipsgenPpmsaveWithOptions vips_ppmsave save image to ppm file with optional arguments
 func vipsgenPpmsaveWithOptions(in *C.VipsImage, filename string, format *PpmFormat, ascii bool, bitdepth int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -4467,6 +5385,9 @@ func vipsgenPpmsaveWithOptions(in *C.VipsImage, filename string, format *PpmForm
 
 // vipsgenPpmsaveTarget vips_ppmsave_target save to ppm
 func vipsgenPpmsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_ppmsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -4476,6 +5397,9 @@ func vipsgenPpmsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenPpmsaveTargetWithOptions vips_ppmsave_target save to ppm with optional arguments
 func vipsgenPpmsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, format *PpmFormat, ascii bool, bitdepth int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -4495,6 +5419,9 @@ func vipsgenPpmsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 
 // vipsgenPremultiply vips_premultiply premultiply image alpha
 func vipsgenPremultiply(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_premultiply(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -4504,6 +5431,9 @@ func vipsgenPremultiply(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenPremultiplyWithOptions vips_premultiply premultiply image alpha with optional arguments
 func vipsgenPremultiplyWithOptions(in *C.VipsImage, maxAlpha *float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cmaxAlpha, maxAlphaSet := optionFloat(maxAlpha)
 	if err := C.vipsgen_premultiply_with_options(in, &out, C.double(cmaxAlpha), maxAlphaSet); err != 0 {
@@ -4514,6 +5444,9 @@ func vipsgenPremultiplyWithOptions(in *C.VipsImage, maxAlpha *float64) (*C.VipsI
 
 // vipsgenPrewitt vips_prewitt Prewitt edge detector
 func vipsgenPrewitt(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_prewitt(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -4523,6 +5456,9 @@ func vipsgenPrewitt(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenProfile vips_profile find image profiles
 func vipsgenProfile(in *C.VipsImage) (*C.VipsImage, *C.VipsImage, error) {
+	if in == nil {
+		return nil, nil, ErrImageClosed
+	}
 	var columns *C.VipsImage
 	var rows *C.VipsImage
 	if err := C.vipsgen_profile(in, &columns, &rows); err != 0 {
@@ -4544,6 +5480,9 @@ func vipsgenProfileLoad(name string) ([]byte, error) {
 
 // vipsgenProject vips_project find image projections
 func vipsgenProject(in *C.VipsImage) (*C.VipsImage, *C.VipsImage, error) {
+	if in == nil {
+		return nil, nil, ErrImageClosed
+	}
 	var columns *C.VipsImage
 	var rows *C.VipsImage
 	if err := C.vipsgen_project(in, &columns, &rows); err != 0 {
@@ -4554,6 +5493,12 @@ func vipsgenProject(in *C.VipsImage) (*C.VipsImage, *C.VipsImage, error) {
 
 // vipsgenQuadratic vips_quadratic resample an image with a quadratic transform
 func vipsgenQuadratic(in *C.VipsImage, coeff *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if coeff == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_quadratic(in, &out, coeff); err != 0 {
 		return nil, handleImageError(out)
@@ -4563,6 +5508,12 @@ func vipsgenQuadratic(in *C.VipsImage, coeff *C.VipsImage) (*C.VipsImage, error)
 
 // vipsgenQuadraticWithOptions vips_quadratic resample an image with a quadratic transform with optional arguments
 func vipsgenQuadraticWithOptions(in *C.VipsImage, coeff *C.VipsImage, interpolate *Interpolate) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if coeff == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_quadratic_with_options(in, &out, coeff, vipsInterpolateToC(interpolate)); err != 0 {
 		return nil, handleImageError(out)
@@ -4572,6 +5523,9 @@ func vipsgenQuadraticWithOptions(in *C.VipsImage, coeff *C.VipsImage, interpolat
 
 // vipsgenRad2float vips_rad2float unpack Radiance coding to float RGB
 func vipsgenRad2float(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_rad2float(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -4645,6 +5599,9 @@ func vipsgenRadloadSourceWithOptions(source *C.VipsSourceCustom, memory bool, ac
 
 // vipsgenRadsave vips_radsave save image to Radiance file
 func vipsgenRadsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_radsave(in, cfilename); err != 0 {
@@ -4655,6 +5612,9 @@ func vipsgenRadsave(in *C.VipsImage, filename string) error {
 
 // vipsgenRadsaveWithOptions vips_radsave save image to Radiance file with optional arguments
 func vipsgenRadsaveWithOptions(in *C.VipsImage, filename string, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -4675,6 +5635,9 @@ func vipsgenRadsaveWithOptions(in *C.VipsImage, filename string, keep *Keep, bac
 
 // vipsgenRadsaveBuffer vips_radsave_buffer save image to Radiance buffer
 func vipsgenRadsaveBuffer(in *C.VipsImage) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	if err := C.vipsgen_radsave_buffer(in, &buf, &length); err != 0 {
@@ -4685,6 +5648,9 @@ func vipsgenRadsaveBuffer(in *C.VipsImage) ([]byte, error) {
 
 // vipsgenRadsaveBufferWithOptions vips_radsave_buffer save image to Radiance buffer with optional arguments
 func vipsgenRadsaveBufferWithOptions(in *C.VipsImage, keep *Keep, background []float64, pageHeight int, profile string) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -4705,6 +5671,9 @@ func vipsgenRadsaveBufferWithOptions(in *C.VipsImage, keep *Keep, background []f
 
 // vipsgenRadsaveTarget vips_radsave_target save image to Radiance target
 func vipsgenRadsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_radsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -4714,6 +5683,9 @@ func vipsgenRadsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenRadsaveTargetWithOptions vips_radsave_target save image to Radiance target with optional arguments
 func vipsgenRadsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -4732,6 +5704,9 @@ func vipsgenRadsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 
 // vipsgenRank vips_rank rank filter
 func vipsgenRank(in *C.VipsImage, width int, height int, index int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_rank(in, &out, C.gint(width), C.gint(height), C.gint(index)); err != 0 {
 		return nil, handleImageError(out)
@@ -4763,6 +5738,9 @@ func vipsgenRawloadWithOptions(filename string, width int, height int, bands int
 
 // vipsgenRawsave vips_rawsave save image to raw file
 func vipsgenRawsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_rawsave(in, cfilename); err != 0 {
@@ -4773,6 +5751,9 @@ func vipsgenRawsave(in *C.VipsImage, filename string) error {
 
 // vipsgenRawsaveWithOptions vips_rawsave save image to raw file with optional arguments
 func vipsgenRawsaveWithOptions(in *C.VipsImage, filename string, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -4793,6 +5774,9 @@ func vipsgenRawsaveWithOptions(in *C.VipsImage, filename string, keep *Keep, bac
 
 // vipsgenRawsaveBuffer vips_rawsave_buffer write raw image to buffer
 func vipsgenRawsaveBuffer(in *C.VipsImage) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	if err := C.vipsgen_rawsave_buffer(in, &buf, &length); err != 0 {
@@ -4803,6 +5787,9 @@ func vipsgenRawsaveBuffer(in *C.VipsImage) ([]byte, error) {
 
 // vipsgenRawsaveBufferWithOptions vips_rawsave_buffer write raw image to buffer with optional arguments
 func vipsgenRawsaveBufferWithOptions(in *C.VipsImage, keep *Keep, background []float64, pageHeight int, profile string) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -4823,6 +5810,9 @@ func vipsgenRawsaveBufferWithOptions(in *C.VipsImage, keep *Keep, background []f
 
 // vipsgenRawsaveTarget vips_rawsave_target write raw image to target
 func vipsgenRawsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_rawsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -4832,6 +5822,9 @@ func vipsgenRawsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenRawsaveTargetWithOptions vips_rawsave_target write raw image to target with optional arguments
 func vipsgenRawsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -4850,6 +5843,12 @@ func vipsgenRawsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 
 // vipsgenRecomb vips_recomb linear recombination with matrix
 func vipsgenRecomb(in *C.VipsImage, m *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if m == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_recomb(in, &out, m); err != 0 {
 		return nil, handleImageError(out)
@@ -4859,6 +5858,9 @@ func vipsgenRecomb(in *C.VipsImage, m *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenReduce vips_reduce reduce an image
 func vipsgenReduce(in *C.VipsImage, hshrink float64, vshrink float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_reduce(in, &out, C.double(hshrink), C.double(vshrink)); err != 0 {
 		return nil, handleImageError(out)
@@ -4868,6 +5870,9 @@ func vipsgenReduce(in *C.VipsImage, hshrink float64, vshrink float64) (*C.VipsIm
 
 // vipsgenReduceWithOptions vips_reduce reduce an image with optional arguments
 func vipsgenReduceWithOptions(in *C.VipsImage, hshrink float64, vshrink float64, kernel *Kernel, gap float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	ckernel, kernelSet := optionInt(kernel)
 	if err := C.vipsgen_reduce_with_options(in, &out, C.double(hshrink), C.double(vshrink), C.VipsKernel(ckernel), kernelSet, C.double(gap)); err != 0 {
@@ -4878,6 +5883,9 @@ func vipsgenReduceWithOptions(in *C.VipsImage, hshrink float64, vshrink float64,
 
 // vipsgenReduceh vips_reduceh shrink an image horizontally
 func vipsgenReduceh(in *C.VipsImage, hshrink float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_reduceh(in, &out, C.double(hshrink)); err != 0 {
 		return nil, handleImageError(out)
@@ -4887,6 +5895,9 @@ func vipsgenReduceh(in *C.VipsImage, hshrink float64) (*C.VipsImage, error) {
 
 // vipsgenReducehWithOptions vips_reduceh shrink an image horizontally with optional arguments
 func vipsgenReducehWithOptions(in *C.VipsImage, hshrink float64, kernel *Kernel, gap float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	ckernel, kernelSet := optionInt(kernel)
 	if err := C.vipsgen_reduceh_with_options(in, &out, C.double(hshrink), C.VipsKernel(ckernel), kernelSet, C.double(gap)); err != 0 {
@@ -4897,6 +5908,9 @@ func vipsgenReducehWithOptions(in *C.VipsImage, hshrink float64, kernel *Kernel,
 
 // vipsgenReducev vips_reducev shrink an image vertically
 func vipsgenReducev(in *C.VipsImage, vshrink float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_reducev(in, &out, C.double(vshrink)); err != 0 {
 		return nil, handleImageError(out)
@@ -4906,6 +5920,9 @@ func vipsgenReducev(in *C.VipsImage, vshrink float64) (*C.VipsImage, error) {
 
 // vipsgenReducevWithOptions vips_reducev shrink an image vertically with optional arguments
 func vipsgenReducevWithOptions(in *C.VipsImage, vshrink float64, kernel *Kernel, gap float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	ckernel, kernelSet := optionInt(kernel)
 	if err := C.vipsgen_reducev_with_options(in, &out, C.double(vshrink), C.VipsKernel(ckernel), kernelSet, C.double(gap)); err != 0 {
@@ -4916,6 +5933,12 @@ func vipsgenReducevWithOptions(in *C.VipsImage, vshrink float64, kernel *Kernel,
 
 // vipsgenRelational vips_relational relational operation on two images
 func vipsgenRelational(left *C.VipsImage, right *C.VipsImage, relational OperationRelational) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_relational(left, right, &out, C.VipsOperationRelational(relational)); err != 0 {
 		return nil, handleImageError(out)
@@ -4925,6 +5948,9 @@ func vipsgenRelational(left *C.VipsImage, right *C.VipsImage, relational Operati
 
 // vipsgenRelationalConst vips_relational_const relational operations against a constant
 func vipsgenRelationalConst(in *C.VipsImage, relational OperationRelational, c []float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if c == nil {
 		c = []float64{}
@@ -4944,6 +5970,12 @@ func vipsgenRelationalConst(in *C.VipsImage, relational OperationRelational, c [
 
 // vipsgenRemainder vips_remainder remainder after integer division of two images
 func vipsgenRemainder(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_remainder(left, right, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -4953,6 +5985,9 @@ func vipsgenRemainder(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, erro
 
 // vipsgenRemainderConst vips_remainder_const remainder after integer division of an image and a constant
 func vipsgenRemainderConst(in *C.VipsImage, c []float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if c == nil {
 		c = []float64{}
@@ -4972,6 +6007,9 @@ func vipsgenRemainderConst(in *C.VipsImage, c []float64) (*C.VipsImage, error) {
 
 // vipsgenRemosaic vips_remosaic rebuild an mosaiced image
 func vipsgenRemosaic(in *C.VipsImage, oldStr string, newStr string) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	coldStr := C.CString(oldStr)
 	defer freeCString(coldStr)
@@ -4985,6 +6023,9 @@ func vipsgenRemosaic(in *C.VipsImage, oldStr string, newStr string) (*C.VipsImag
 
 // vipsgenReplicate vips_replicate replicate an image
 func vipsgenReplicate(in *C.VipsImage, across int, down int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_replicate(in, &out, C.gint(across), C.gint(down)); err != 0 {
 		return nil, handleImageError(out)
@@ -4994,6 +6035,9 @@ func vipsgenReplicate(in *C.VipsImage, across int, down int) (*C.VipsImage, erro
 
 // vipsgenResize vips_resize resize an image
 func vipsgenResize(in *C.VipsImage, scale float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_resize(in, &out, C.double(scale)); err != 0 {
 		return nil, handleImageError(out)
@@ -5003,6 +6047,9 @@ func vipsgenResize(in *C.VipsImage, scale float64) (*C.VipsImage, error) {
 
 // vipsgenResizeWithOptions vips_resize resize an image with optional arguments
 func vipsgenResizeWithOptions(in *C.VipsImage, scale float64, kernel *Kernel, gap *float64, vscale float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	ckernel, kernelSet := optionInt(kernel)
 	cgap, gapSet := optionFloat(gap)
@@ -5014,6 +6061,9 @@ func vipsgenResizeWithOptions(in *C.VipsImage, scale float64, kernel *Kernel, ga
 
 // vipsgenRot vips_rot rotate an image
 func vipsgenRot(in *C.VipsImage, angle Angle) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_rot(in, &out, C.VipsAngle(angle)); err != 0 {
 		return nil, handleImageError(out)
@@ -5023,6 +6073,9 @@ func vipsgenRot(in *C.VipsImage, angle Angle) (*C.VipsImage, error) {
 
 // vipsgenRot45 vips_rot45 rotate an image
 func vipsgenRot45(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_rot45(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5032,6 +6085,9 @@ func vipsgenRot45(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenRot45WithOptions vips_rot45 rotate an image with optional arguments
 func vipsgenRot45WithOptions(in *C.VipsImage, angle *Angle45) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cangle, angleSet := optionInt(angle)
 	if err := C.vipsgen_rot45_with_options(in, &out, C.VipsAngle45(cangle), angleSet); err != 0 {
@@ -5042,6 +6098,9 @@ func vipsgenRot45WithOptions(in *C.VipsImage, angle *Angle45) (*C.VipsImage, err
 
 // vipsgenRotate vips_rotate rotate an image by a number of degrees
 func vipsgenRotate(in *C.VipsImage, angle float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_rotate(in, &out, C.double(angle)); err != 0 {
 		return nil, handleImageError(out)
@@ -5051,6 +6110,9 @@ func vipsgenRotate(in *C.VipsImage, angle float64) (*C.VipsImage, error) {
 
 // vipsgenRotateWithOptions vips_rotate rotate an image by a number of degrees with optional arguments
 func vipsgenRotateWithOptions(in *C.VipsImage, angle float64, interpolate *Interpolate, background []float64, odx float64, ody float64, idx float64, idy float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
@@ -5067,6 +6129,9 @@ func vipsgenRotateWithOptions(in *C.VipsImage, angle float64, interpolate *Inter
 
 // vipsgenRound vips_round perform a round function on an image
 func vipsgenRound(in *C.VipsImage, round OperationRound) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_round(in, &out, C.VipsOperationRound(round)); err != 0 {
 		return nil, handleImageError(out)
@@ -5076,6 +6141,9 @@ func vipsgenRound(in *C.VipsImage, round OperationRound) (*C.VipsImage, error) {
 
 // vipsgenSRGB2HSV vips_sRGB2HSV transform sRGB to HSV
 func vipsgenSRGB2HSV(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_sRGB2HSV(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5085,6 +6153,9 @@ func vipsgenSRGB2HSV(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenSRGB2scRGB vips_sRGB2scRGB convert an sRGB image to scRGB
 func vipsgenSRGB2scRGB(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_sRGB2scRGB(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5094,6 +6165,9 @@ func vipsgenSRGB2scRGB(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenScRGB2BW vips_scRGB2BW convert scRGB to BW
 func vipsgenScRGB2BW(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_scRGB2BW(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5103,6 +6177,9 @@ func vipsgenScRGB2BW(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenScRGB2BWWithOptions vips_scRGB2BW convert scRGB to BW with optional arguments
 func vipsgenScRGB2BWWithOptions(in *C.VipsImage, depth int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_scRGB2BW_with_options(in, &out, C.gint(depth)); err != 0 {
 		return nil, handleImageError(out)
@@ -5112,6 +6189,9 @@ func vipsgenScRGB2BWWithOptions(in *C.VipsImage, depth int) (*C.VipsImage, error
 
 // vipsgenScRGB2XYZ vips_scRGB2XYZ transform scRGB to XYZ
 func vipsgenScRGB2XYZ(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_scRGB2XYZ(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5121,6 +6201,9 @@ func vipsgenScRGB2XYZ(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenScRGB2sRGB vips_scRGB2sRGB convert scRGB to sRGB
 func vipsgenScRGB2sRGB(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_scRGB2sRGB(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5130,6 +6213,9 @@ func vipsgenScRGB2sRGB(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenScRGB2sRGBWithOptions vips_scRGB2sRGB convert scRGB to sRGB with optional arguments
 func vipsgenScRGB2sRGBWithOptions(in *C.VipsImage, depth int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_scRGB2sRGB_with_options(in, &out, C.gint(depth)); err != 0 {
 		return nil, handleImageError(out)
@@ -5139,6 +6225,9 @@ func vipsgenScRGB2sRGBWithOptions(in *C.VipsImage, depth int) (*C.VipsImage, err
 
 // vipsgenScale vips_scale scale an image to uchar
 func vipsgenScale(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_scale(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5148,6 +6237,9 @@ func vipsgenScale(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenScaleWithOptions vips_scale scale an image to uchar with optional arguments
 func vipsgenScaleWithOptions(in *C.VipsImage, exp float64, log bool) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_scale_with_options(in, &out, C.double(exp), C.int(boolToInt(log))); err != 0 {
 		return nil, handleImageError(out)
@@ -5157,6 +6249,9 @@ func vipsgenScaleWithOptions(in *C.VipsImage, exp float64, log bool) (*C.VipsIma
 
 // vipsgenScharr vips_scharr Scharr edge detector
 func vipsgenScharr(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_scharr(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5206,6 +6301,9 @@ func vipsgenSdfWithOptions(width int, height int, shape SdfShape, r *float64, a 
 
 // vipsgenSequential vips_sequential check sequential access
 func vipsgenSequential(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_sequential(in, &out); err != 0 {
 		return nil, handleVipsError()
@@ -5215,6 +6313,9 @@ func vipsgenSequential(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenSequentialWithOptions vips_sequential check sequential access with optional arguments
 func vipsgenSequentialWithOptions(in *C.VipsImage, tileHeight int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_sequential_with_options(in, &out, C.gint(tileHeight)); err != 0 {
 		return nil, handleVipsError()
@@ -5224,6 +6325,9 @@ func vipsgenSequentialWithOptions(in *C.VipsImage, tileHeight int) (*C.VipsImage
 
 // vipsgenSharpen vips_sharpen unsharp masking for print
 func vipsgenSharpen(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_sharpen(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5233,6 +6337,9 @@ func vipsgenSharpen(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenSharpenWithOptions vips_sharpen unsharp masking for print with optional arguments
 func vipsgenSharpenWithOptions(in *C.VipsImage, sigma float64, x1 *float64, y2 *float64, y3 *float64, m1 float64, m2 *float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cx1, x1Set := optionFloat(x1)
 	cy2, y2Set := optionFloat(y2)
@@ -5246,6 +6353,9 @@ func vipsgenSharpenWithOptions(in *C.VipsImage, sigma float64, x1 *float64, y2 *
 
 // vipsgenShrink vips_shrink shrink an image
 func vipsgenShrink(in *C.VipsImage, hshrink float64, vshrink float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_shrink(in, &out, C.double(hshrink), C.double(vshrink)); err != 0 {
 		return nil, handleImageError(out)
@@ -5255,6 +6365,9 @@ func vipsgenShrink(in *C.VipsImage, hshrink float64, vshrink float64) (*C.VipsIm
 
 // vipsgenShrinkWithOptions vips_shrink shrink an image with optional arguments
 func vipsgenShrinkWithOptions(in *C.VipsImage, hshrink float64, vshrink float64, ceil bool) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_shrink_with_options(in, &out, C.double(hshrink), C.double(vshrink), C.int(boolToInt(ceil))); err != 0 {
 		return nil, handleImageError(out)
@@ -5264,6 +6377,9 @@ func vipsgenShrinkWithOptions(in *C.VipsImage, hshrink float64, vshrink float64,
 
 // vipsgenShrinkh vips_shrinkh shrink an image horizontally
 func vipsgenShrinkh(in *C.VipsImage, hshrink int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_shrinkh(in, &out, C.gint(hshrink)); err != 0 {
 		return nil, handleImageError(out)
@@ -5273,6 +6389,9 @@ func vipsgenShrinkh(in *C.VipsImage, hshrink int) (*C.VipsImage, error) {
 
 // vipsgenShrinkhWithOptions vips_shrinkh shrink an image horizontally with optional arguments
 func vipsgenShrinkhWithOptions(in *C.VipsImage, hshrink int, ceil bool) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_shrinkh_with_options(in, &out, C.gint(hshrink), C.int(boolToInt(ceil))); err != 0 {
 		return nil, handleImageError(out)
@@ -5282,6 +6401,9 @@ func vipsgenShrinkhWithOptions(in *C.VipsImage, hshrink int, ceil bool) (*C.Vips
 
 // vipsgenShrinkv vips_shrinkv shrink an image vertically
 func vipsgenShrinkv(in *C.VipsImage, vshrink int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_shrinkv(in, &out, C.gint(vshrink)); err != 0 {
 		return nil, handleImageError(out)
@@ -5291,6 +6413,9 @@ func vipsgenShrinkv(in *C.VipsImage, vshrink int) (*C.VipsImage, error) {
 
 // vipsgenShrinkvWithOptions vips_shrinkv shrink an image vertically with optional arguments
 func vipsgenShrinkvWithOptions(in *C.VipsImage, vshrink int, ceil bool) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_shrinkv_with_options(in, &out, C.gint(vshrink), C.int(boolToInt(ceil))); err != 0 {
 		return nil, handleImageError(out)
@@ -5300,6 +6425,9 @@ func vipsgenShrinkvWithOptions(in *C.VipsImage, vshrink int, ceil bool) (*C.Vips
 
 // vipsgenSign vips_sign unit vector of pixel
 func vipsgenSign(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_sign(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5309,6 +6437,9 @@ func vipsgenSign(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenSimilarity vips_similarity similarity transform of an image
 func vipsgenSimilarity(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_similarity(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5318,6 +6449,9 @@ func vipsgenSimilarity(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenSimilarityWithOptions vips_similarity similarity transform of an image with optional arguments
 func vipsgenSimilarityWithOptions(in *C.VipsImage, scale float64, angle float64, interpolate *Interpolate, background []float64, odx float64, ody float64, idx float64, idy float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
@@ -5354,6 +6488,9 @@ func vipsgenSinesWithOptions(width int, height int, uchar bool, hfreq *float64, 
 
 // vipsgenSmartcrop vips_smartcrop extract an area from an image
 func vipsgenSmartcrop(input *C.VipsImage, width int, height int) (*C.VipsImage, error) {
+	if input == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_smartcrop(input, &out, C.gint(width), C.gint(height)); err != 0 {
 		return nil, handleImageError(out)
@@ -5363,6 +6500,9 @@ func vipsgenSmartcrop(input *C.VipsImage, width int, height int) (*C.VipsImage, 
 
 // vipsgenSmartcropWithOptions vips_smartcrop extract an area from an image with optional arguments
 func vipsgenSmartcropWithOptions(input *C.VipsImage, width int, height int, interesting *Interesting, premultiplied bool, attentionX *int, attentionY *int) (*C.VipsImage, error) {
+	if input == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cinteresting, interestingSet := optionInt(interesting)
 	var cattentionXValue C.gint
@@ -5389,6 +6529,9 @@ func vipsgenSmartcropWithOptions(input *C.VipsImage, width int, height int, inte
 
 // vipsgenSobel vips_sobel Sobel edge detector
 func vipsgenSobel(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_sobel(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5398,6 +6541,12 @@ func vipsgenSobel(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenSpcor vips_spcor spatial correlation
 func vipsgenSpcor(in *C.VipsImage, ref *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
+	if ref == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_spcor(in, ref, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5407,6 +6556,9 @@ func vipsgenSpcor(in *C.VipsImage, ref *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenSpectrum vips_spectrum make displayable power spectrum
 func vipsgenSpectrum(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_spectrum(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5416,6 +6568,9 @@ func vipsgenSpectrum(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenStats vips_stats find many image stats
 func vipsgenStats(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_stats(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5425,6 +6580,9 @@ func vipsgenStats(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenStdif vips_stdif statistical difference
 func vipsgenStdif(in *C.VipsImage, width int, height int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_stdif(in, &out, C.gint(width), C.gint(height)); err != 0 {
 		return nil, handleImageError(out)
@@ -5434,6 +6592,9 @@ func vipsgenStdif(in *C.VipsImage, width int, height int) (*C.VipsImage, error) 
 
 // vipsgenStdifWithOptions vips_stdif statistical difference with optional arguments
 func vipsgenStdifWithOptions(in *C.VipsImage, width int, height int, s0 *float64, b *float64, m0 *float64, a *float64) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cs0, s0Set := optionFloat(s0)
 	cb, bSet := optionFloat(b)
@@ -5447,6 +6608,9 @@ func vipsgenStdifWithOptions(in *C.VipsImage, width int, height int, s0 *float64
 
 // vipsgenSubsample vips_subsample subsample an image
 func vipsgenSubsample(input *C.VipsImage, xfac int, yfac int) (*C.VipsImage, error) {
+	if input == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_subsample(input, &out, C.gint(xfac), C.gint(yfac)); err != 0 {
 		return nil, handleImageError(out)
@@ -5456,6 +6620,9 @@ func vipsgenSubsample(input *C.VipsImage, xfac int, yfac int) (*C.VipsImage, err
 
 // vipsgenSubsampleWithOptions vips_subsample subsample an image with optional arguments
 func vipsgenSubsampleWithOptions(input *C.VipsImage, xfac int, yfac int, point bool) (*C.VipsImage, error) {
+	if input == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_subsample_with_options(input, &out, C.gint(xfac), C.gint(yfac), C.int(boolToInt(point))); err != 0 {
 		return nil, handleImageError(out)
@@ -5465,6 +6632,12 @@ func vipsgenSubsampleWithOptions(input *C.VipsImage, xfac int, yfac int, point b
 
 // vipsgenSubtract vips_subtract subtract two images
 func vipsgenSubtract(left *C.VipsImage, right *C.VipsImage) (*C.VipsImage, error) {
+	if left == nil {
+		return nil, ErrImageClosed
+	}
+	if right == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_subtract(left, right, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5707,6 +6880,9 @@ func vipsgenThumbnailBufferWithOptions(buf []byte, width int, optionString strin
 
 // vipsgenThumbnailImage vips_thumbnail_image generate thumbnail from image
 func vipsgenThumbnailImage(in *C.VipsImage, width int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_thumbnail_image(in, &out, C.gint(width)); err != 0 {
 		return nil, handleImageError(out)
@@ -5716,6 +6892,9 @@ func vipsgenThumbnailImage(in *C.VipsImage, width int) (*C.VipsImage, error) {
 
 // vipsgenThumbnailImageWithOptions vips_thumbnail_image generate thumbnail from image with optional arguments
 func vipsgenThumbnailImageWithOptions(in *C.VipsImage, width int, height int, size Size, noRotate bool, crop Interesting, linear bool, inputProfile string, outputProfile string, intent *Intent, failOn FailOn) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cintent, intentSet := optionInt(intent)
 	cinputProfile := C.CString(inputProfile)
@@ -5819,6 +6998,9 @@ func vipsgenTiffloadSourceWithOptions(source *C.VipsSourceCustom, page int, n in
 
 // vipsgenTiffsave vips_tiffsave save image to tiff file
 func vipsgenTiffsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_tiffsave(in, cfilename); err != 0 {
@@ -5829,6 +7011,9 @@ func vipsgenTiffsave(in *C.VipsImage, filename string) error {
 
 // vipsgenTiffsaveWithOptions vips_tiffsave save image to tiff file with optional arguments
 func vipsgenTiffsaveWithOptions(in *C.VipsImage, filename string, compression TiffCompression, q int, predictor TiffPredictor, tile bool, tileWidth int, tileHeight int, pyramid bool, miniswhite bool, bitdepth int, resunit TiffResunit, xres float64, yres float64, bigtiff bool, properties bool, regionShrink RegionShrink, level int, lossless bool, depth *DzDepth, subifd bool, premultiply bool, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -5850,6 +7035,9 @@ func vipsgenTiffsaveWithOptions(in *C.VipsImage, filename string, compression Ti
 
 // vipsgenTiffsaveBuffer vips_tiffsave_buffer save image to tiff buffer
 func vipsgenTiffsaveBuffer(in *C.VipsImage) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	if err := C.vipsgen_tiffsave_buffer(in, &buf, &length); err != 0 {
@@ -5860,6 +7048,9 @@ func vipsgenTiffsaveBuffer(in *C.VipsImage) ([]byte, error) {
 
 // vipsgenTiffsaveBufferWithOptions vips_tiffsave_buffer save image to tiff buffer with optional arguments
 func vipsgenTiffsaveBufferWithOptions(in *C.VipsImage, compression TiffCompression, q int, predictor TiffPredictor, tile bool, tileWidth int, tileHeight int, pyramid bool, miniswhite bool, bitdepth int, resunit TiffResunit, xres float64, yres float64, bigtiff bool, properties bool, regionShrink RegionShrink, level int, lossless bool, depth *DzDepth, subifd bool, premultiply bool, keep *Keep, background []float64, pageHeight int, profile string) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -5881,6 +7072,9 @@ func vipsgenTiffsaveBufferWithOptions(in *C.VipsImage, compression TiffCompressi
 
 // vipsgenTiffsaveTarget vips_tiffsave_target save image to tiff target
 func vipsgenTiffsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_tiffsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -5890,6 +7084,9 @@ func vipsgenTiffsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenTiffsaveTargetWithOptions vips_tiffsave_target save image to tiff target with optional arguments
 func vipsgenTiffsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, compression TiffCompression, q int, predictor TiffPredictor, tile bool, tileWidth int, tileHeight int, pyramid bool, miniswhite bool, bitdepth int, resunit TiffResunit, xres float64, yres float64, bigtiff bool, properties bool, regionShrink RegionShrink, level int, lossless bool, depth *DzDepth, subifd bool, premultiply bool, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -5909,6 +7106,9 @@ func vipsgenTiffsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCusto
 
 // vipsgenTilecache vips_tilecache cache an image as a set of tiles
 func vipsgenTilecache(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_tilecache(in, &out); err != 0 {
 		return nil, handleVipsError()
@@ -5918,6 +7118,9 @@ func vipsgenTilecache(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenTilecacheWithOptions vips_tilecache cache an image as a set of tiles with optional arguments
 func vipsgenTilecacheWithOptions(in *C.VipsImage, tileWidth int, tileHeight int, maxTiles *int, access Access, threaded bool, persistent bool) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cmaxTiles, maxTilesSet := optionInt(maxTiles)
 	if err := C.vipsgen_tilecache_with_options(in, &out, C.gint(tileWidth), C.gint(tileHeight), C.gint(cmaxTiles), maxTilesSet, C.VipsAccess(access), C.int(boolToInt(threaded)), C.int(boolToInt(persistent))); err != 0 {
@@ -5950,6 +7153,9 @@ func vipsgenTonelutWithOptions(inMax int, outMax int, lb float64, lw *float64, p
 
 // vipsgenTranspose3d vips_transpose3d transpose3d an image
 func vipsgenTranspose3d(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_transpose3d(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5959,6 +7165,9 @@ func vipsgenTranspose3d(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenTranspose3dWithOptions vips_transpose3d transpose3d an image with optional arguments
 func vipsgenTranspose3dWithOptions(in *C.VipsImage, pageHeight int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_transpose3d_with_options(in, &out, C.gint(pageHeight)); err != 0 {
 		return nil, handleImageError(out)
@@ -5968,6 +7177,9 @@ func vipsgenTranspose3dWithOptions(in *C.VipsImage, pageHeight int) (*C.VipsImag
 
 // vipsgenUnpremultiply vips_unpremultiply unpremultiply image alpha
 func vipsgenUnpremultiply(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_unpremultiply(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5977,6 +7189,9 @@ func vipsgenUnpremultiply(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenUnpremultiplyWithOptions vips_unpremultiply unpremultiply image alpha with optional arguments
 func vipsgenUnpremultiplyWithOptions(in *C.VipsImage, maxAlpha *float64, alphaBand *int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	cmaxAlpha, maxAlphaSet := optionFloat(maxAlpha)
 	calphaBand, alphaBandSet := optionInt(alphaBand)
@@ -6028,6 +7243,9 @@ func vipsgenVipsloadSourceWithOptions(source *C.VipsSourceCustom, memory bool, a
 
 // vipsgenVipssave vips_vipssave save image to file in vips format
 func vipsgenVipssave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_vipssave(in, cfilename); err != 0 {
@@ -6038,6 +7256,9 @@ func vipsgenVipssave(in *C.VipsImage, filename string) error {
 
 // vipsgenVipssaveWithOptions vips_vipssave save image to file in vips format with optional arguments
 func vipsgenVipssaveWithOptions(in *C.VipsImage, filename string, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -6058,6 +7279,9 @@ func vipsgenVipssaveWithOptions(in *C.VipsImage, filename string, keep *Keep, ba
 
 // vipsgenVipssaveTarget vips_vipssave_target save image to target in vips format
 func vipsgenVipssaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_vipssave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -6067,6 +7291,9 @@ func vipsgenVipssaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenVipssaveTargetWithOptions vips_vipssave_target save image to target in vips format with optional arguments
 func vipsgenVipssaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -6149,6 +7376,9 @@ func vipsgenWebploadSourceWithOptions(source *C.VipsSourceCustom, page int, n in
 
 // vipsgenWebpsave vips_webpsave save as WebP
 func vipsgenWebpsave(in *C.VipsImage, filename string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	if err := C.vipsgen_webpsave(in, cfilename); err != 0 {
@@ -6159,6 +7389,9 @@ func vipsgenWebpsave(in *C.VipsImage, filename string) error {
 
 // vipsgenWebpsaveWithOptions vips_webpsave save as WebP with optional arguments
 func vipsgenWebpsaveWithOptions(in *C.VipsImage, filename string, q *int, lossless bool, preset WebpPreset, smartSubsample bool, nearLossless bool, alphaQ *int, minSize bool, kmin *int, kmax *int, effort *int, targetSize int, mixed bool, smartDeblock bool, passes int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -6184,6 +7417,9 @@ func vipsgenWebpsaveWithOptions(in *C.VipsImage, filename string, q *int, lossle
 
 // vipsgenWebpsaveBuffer vips_webpsave_buffer save as WebP
 func vipsgenWebpsaveBuffer(in *C.VipsImage) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	if err := C.vipsgen_webpsave_buffer(in, &buf, &length); err != 0 {
@@ -6194,6 +7430,9 @@ func vipsgenWebpsaveBuffer(in *C.VipsImage) ([]byte, error) {
 
 // vipsgenWebpsaveBufferWithOptions vips_webpsave_buffer save as WebP with optional arguments
 func vipsgenWebpsaveBufferWithOptions(in *C.VipsImage, q *int, lossless bool, preset WebpPreset, smartSubsample bool, nearLossless bool, alphaQ *int, minSize bool, kmin *int, kmax *int, effort *int, targetSize int, mixed bool, smartDeblock bool, passes int, keep *Keep, background []float64, pageHeight int, profile string) ([]byte, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var buf unsafe.Pointer
 	var length C.size_t
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
@@ -6219,6 +7458,9 @@ func vipsgenWebpsaveBufferWithOptions(in *C.VipsImage, q *int, lossless bool, pr
 
 // vipsgenWebpsaveTarget vips_webpsave_target save as WebP
 func vipsgenWebpsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 
 	if err := C.vipsgen_webpsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -6228,6 +7470,9 @@ func vipsgenWebpsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 
 // vipsgenWebpsaveTargetWithOptions vips_webpsave_target save as WebP with optional arguments
 func vipsgenWebpsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, q *int, lossless bool, preset WebpPreset, smartSubsample bool, nearLossless bool, alphaQ *int, minSize bool, kmin *int, kmax *int, effort *int, targetSize int, mixed bool, smartDeblock bool, passes int, keep *Keep, background []float64, pageHeight int, profile string) error {
+	if in == nil {
+		return ErrImageClosed
+	}
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -6269,6 +7514,9 @@ func vipsgenWorleyWithOptions(width int, height int, cellSize int, seed int) (*C
 
 // vipsgenWrap vips_wrap wrap image origin
 func vipsgenWrap(in *C.VipsImage) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_wrap(in, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -6278,6 +7526,9 @@ func vipsgenWrap(in *C.VipsImage) (*C.VipsImage, error) {
 
 // vipsgenWrapWithOptions vips_wrap wrap image origin with optional arguments
 func vipsgenWrapWithOptions(in *C.VipsImage, x int, y int) (*C.VipsImage, error) {
+	if in == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_wrap_with_options(in, &out, C.gint(x), C.gint(y)); err != 0 {
 		return nil, handleImageError(out)
@@ -6323,6 +7574,9 @@ func vipsgenZoneWithOptions(width int, height int, uchar bool) (*C.VipsImage, er
 
 // vipsgenZoom vips_zoom zoom an image
 func vipsgenZoom(input *C.VipsImage, xfac int, yfac int) (*C.VipsImage, error) {
+	if input == nil {
+		return nil, ErrImageClosed
+	}
 	var out *C.VipsImage
 	if err := C.vipsgen_zoom(input, &out, C.gint(xfac), C.gint(yfac)); err != 0 {
 		return nil, handleImageError(out)

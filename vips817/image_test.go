@@ -346,6 +346,34 @@ func TestImage_BufferOutlivesCaller(t *testing.T) {
 	}
 }
 
+func TestImage_UseAfterClose(t *testing.T) {
+	img, err := NewBlack(4, 4, nil)
+	require.NoError(t, err)
+	other, err := NewBlack(4, 4, nil)
+	require.NoError(t, err)
+	defer other.Close()
+	img.Close()
+	img.Close()
+
+	assert.ErrorIs(t, img.Resize(0.5, nil), ErrImageClosed)
+	_, err = img.Avg()
+	assert.ErrorIs(t, err, ErrImageClosed)
+	_, err = img.PngsaveBuffer(nil)
+	assert.ErrorIs(t, err, ErrImageClosed)
+	_, err = img.GetDouble("xres")
+	assert.ErrorIs(t, err, ErrImageClosed)
+	assert.ErrorIs(t, img.RotMultiPage(AngleD90), ErrImageClosed)
+	assert.Zero(t, img.Width())
+	assert.Zero(t, img.PageHeight())
+	assert.Nil(t, img.GetFields())
+	img.SetInt("x", 1)
+
+	assert.ErrorIs(t, other.Add(img), ErrImageClosed)
+	_, err = NewBandjoin([]*Image{other, img})
+	assert.ErrorIs(t, err, ErrImageClosed)
+	assert.Equal(t, 4, other.Width())
+}
+
 func TestImage_EmptyBuffer(t *testing.T) {
 	_, err := NewImageFromBuffer(nil, nil)
 	assert.Error(t, err)
