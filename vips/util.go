@@ -35,9 +35,11 @@ var (
 )
 
 type Config struct {
-	ConcurrencyLevel     int
-	MaxCacheFiles        int
-	MaxCacheMem          int
+	ConcurrencyLevel int
+	MaxCacheFiles    int
+	MaxCacheMem      int
+	// MaxCacheSize caps the operation cache, off when 0. A cached buffer load keeps its
+	// copy of the input until evicted, outside the MaxCacheMem limit.
 	MaxCacheSize         int
 	ReportLeaks          bool
 	CacheTrace           bool
