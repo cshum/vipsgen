@@ -125,14 +125,6 @@ func generateGoFunctionBody(op introspection.Operation, withOptions bool) string
 	result.WriteString(generateReturnTypes(op))
 	result.WriteString(") {\n\t")
 
-	// A closed Image passes a nil VipsImage, which libvips would dereference.
-	for _, arg := range op.Arguments {
-		if !arg.IsOutput && arg.GoType == "*C.VipsImage" {
-			result.WriteString(fmt.Sprintf("if %s == nil {\n\t\t%s\n\t}\n\t",
-				arg.GoName, generateErrorReturnWith(op, "ErrImageClosed")))
-		}
-	}
-
 	// Variable declarations
 	result.WriteString(generateVarDeclarations(op, withOptions))
 	result.WriteString("\n\t")
@@ -178,17 +170,16 @@ func generateErrorReturn(HasOneImageOutput, hasBufferOutput bool, outputs []intr
 
 // Helper function to determine error return based on function type
 func generateErrorReturnForUtilityCall(op introspection.Operation) string {
-	return generateErrorReturnWith(op, "err")
-}
-
-// generateErrorReturnWith formats a return of errExpr with zero values for the outputs.
-func generateErrorReturnWith(op introspection.Operation, errExpr string) string {
-	if op.HasOneImageOutput || op.HasBufferOutput {
-		return "return nil, " + errExpr
+	// Determine the appropriate error return based on output type
+	if op.HasOneImageOutput {
+		return "return nil, err"
+	} else if op.HasBufferOutput {
+		return "return nil, err"
 	} else if len(op.RequiredOutputs) > 0 {
-		return generateOutputErrorReturn(op.RequiredOutputs, errExpr)
+		return generateOutputErrorReturn(op.RequiredOutputs, "err")
+	} else {
+		return "return err"
 	}
-	return "return " + errExpr
 }
 
 // Helper function to generate safe default values for array types

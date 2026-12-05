@@ -6,7 +6,6 @@ package vips
 // #include "util.h"
 import "C"
 import (
-	"errors"
 	"fmt"
 	"math"
 	"runtime"
@@ -26,9 +25,6 @@ const MinorVersion = int(C.VIPS_MINOR_VERSION)
 // MicroVersion is the libvips micro component of the version string (z in x.y.z)
 // Also known as patch version
 const MicroVersion = int(C.VIPS_MICRO_VERSION)
-
-// ErrImageClosed is returned by an operation on an Image after its Close.
-var ErrImageClosed = errors.New("vips: image is closed")
 
 var (
 	lock          sync.Mutex
@@ -335,9 +331,7 @@ func copyCBytes(ptr unsafe.Pointer, length uint64) ([]byte, error) {
 func convertImagesToVipsImages(images []*Image) []*C.VipsImage {
 	vipsImages := make([]*C.VipsImage, len(images))
 	for i, img := range images {
-		if img != nil {
-			vipsImages[i] = img.image
-		}
+		vipsImages[i] = img.image
 	}
 	return vipsImages
 }
@@ -476,10 +470,6 @@ func convertToImageArray(images []*C.VipsImage) (**C.VipsImage, C.int, error) {
 
 	// Convert each Image to a C VipsImage pointer and store in array
 	for i, img := range images {
-		if img == nil {
-			C.free(unsafe.Pointer(cArray))
-			return nil, 0, ErrImageClosed
-		}
 		ptr := unsafe.Pointer(uintptr(unsafe.Pointer(cArray)) + uintptr(i)*unsafe.Sizeof((*C.VipsImage)(nil)))
 		*(**C.VipsImage)(ptr) = img
 	}
