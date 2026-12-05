@@ -117,7 +117,8 @@ vipsgen provides pre-generated bindings for the following libvips versions. All 
 
 | Import Path | libvips Version |
 |-------------|----------------|
-| `github.com/cshum/vipsgen/v2/vips` | 8.18.x |
+| `github.com/cshum/vipsgen/v2/vips` | 8.19.x |
+| `github.com/cshum/vipsgen/v2/vips818` | 8.18.x |
 | `github.com/cshum/vipsgen/v2/vips817` | 8.17.x |
 | `github.com/cshum/vipsgen/v2/vips816` | 8.16.x |
 
@@ -126,8 +127,11 @@ vipsgen provides pre-generated bindings for the following libvips versions. All 
 Check your libvips version with `vips --version`, then use the corresponding import:
 
 ```go
-// For libvips 8.18.x (latest - recommended)
+// For libvips 8.19.x (latest - recommended)
 import "github.com/cshum/vipsgen/v2/vips"
+
+// For libvips 8.18.x
+import "github.com/cshum/vipsgen/v2/vips818"
 
 // For libvips 8.17.x
 import "github.com/cshum/vipsgen/v2/vips817"

@@ -27,6 +27,8 @@ jobs:
           - vips_version: "8.17.3"
             output_dir: "vips817"
           - vips_version: "8.18.8"
+            output_dir: "vips818"
+          - vips_version: "8.19.0"
             output_dir: "vips"
             ultrahdr: "true"
     env:
@@ -188,7 +190,7 @@ jobs:
       - name: Download generated bindings
         uses: actions/download-artifact@v5
         with:
-          # one artifact per package, named after its output dir: vips* restores vips/, vips816/, vips817/
+          # one artifact per package, named after its output dir: vips* restores vips/, vips818/, vips817/, vips816/
           pattern: vips*
           path: .
 

@@ -5,7 +5,7 @@ anyone changing the generator.
 
 ## Regenerating
 
-- `vips/`, `vips817/` and `vips816/` are produced by CI from the matrix in
+- `vips/`, `vips818/`, `vips817/` and `vips816/` are produced by CI from the matrix in
   `.github/workflows/ci.yml`. Do not regenerate them locally: the libvips you have is not
   the one they were generated from, so a local run produces spurious diffs. Change
   `internal/` or the templates, push, and CI commits the result.
@@ -31,7 +31,7 @@ anyone changing the generator.
 ## CI
 
 - Three legs, one per libvips version, each regenerating its own package before it tests.
-- Examples are built only on the `vips` (8.18) leg, so a compile error an older libvips
+- Examples are built only on the `vips` (8.19) leg, so a compile error an older libvips
   would hit does not show there — and one the newer one hits shows nowhere else.
 - When a change alters generated output, the last CI job commits it. That job's own run can
   park at `action_required`, which is neither a pass nor a failure: the parent run already

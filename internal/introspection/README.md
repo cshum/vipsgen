@@ -3,7 +3,8 @@
 `internal/introspection` reads libvips' own argument metadata, so the generated bindings
 follow whichever libvips the matrix in `.github/workflows/ci.yml` builds. That matrix is
 the only place a version is named: an upgrade is one matrix entry, because each package
-is uploaded as an artifact named after its output dir (`vips`, `vips816`, `vips817`) and
+is uploaded as an artifact named after its output dir (`vips`, `vips818`, `vips817`,
+`vips816`) and
 one `vips*` download restores them all.
 
 - On a same-repo PR, CI regenerates and the `commit` job pushes the result. Nothing
