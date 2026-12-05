@@ -5274,3 +5274,73 @@ func TestOptionVariantsAndRareOperations(t *testing.T) {
 		assert.Equal(t, 8, loaded.Width())
 	})
 }
+
+func TestImageFromMemoryCopyPreservesOwnedPixels(t *testing.T) {
+	pixels := []byte{83, 217, 49, 173, 7, 163, 137, 89}
+	want := bytes.Clone(pixels)
+	img, err := NewImageFromMemoryCopy(pixels, 2, 1, 4)
+	require.NoError(t, err)
+	defer img.Close()
+
+	lazy, err := img.Copy(nil)
+	require.NoError(t, err)
+	defer lazy.Close()
+	img.Close()
+	clear(pixels)
+	runtime.GC()
+
+	got, err := lazy.WriteToMemory()
+	require.NoError(t, err)
+	require.Equal(t, want, got)
+}
+
+func TestImageFromMemoryCopyRejectsInvalidLayout(t *testing.T) {
+	cases := []struct {
+		name               string
+		bytes, w, h, bands int
+	}{
+		{name: "empty", w: 1, h: 1, bands: 4},
+		{name: "short", bytes: 3, w: 1, h: 1, bands: 4},
+		{name: "trailing", bytes: 5, w: 1, h: 1, bands: 4},
+		{name: "zero width", bytes: 4, h: 1, bands: 4},
+		{name: "negative height", bytes: 4, w: 1, h: -1, bands: 4},
+		{name: "zero bands", bytes: 4, w: 1, h: 1},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			img, err := NewImageFromMemoryCopy(make([]byte, tc.bytes), tc.w, tc.h, tc.bands)
+			if img != nil {
+				img.Close()
+			}
+			require.Nil(t, img)
+			require.Error(t, err)
+		})
+	}
+}
+
+func TestImageFromMemoryCopyCoordinateLimit(t *testing.T) {
+	if os.Getenv("VIPS_MAX_COORD") != "100" {
+		t.Skip("requires a libvips build that accepts VIPS_MAX_COORD=100 at startup")
+	}
+	for _, shape := range [][3]int{
+		{100, 1, 1},
+		{1, 100, 1},
+		{1, 1, 100},
+	} {
+		img, err := NewImageFromMemoryCopy(make([]byte, 100), shape[0], shape[1], shape[2])
+		require.NoError(t, err)
+		img.Close()
+	}
+	for _, shape := range [][3]int{
+		{101, 1, 1},
+		{1, 101, 1},
+		{1, 1, 101},
+	} {
+		img, err := NewImageFromMemoryCopy(make([]byte, 101), shape[0], shape[1], shape[2])
+		if img != nil {
+			img.Close()
+		}
+		require.Nil(t, img)
+		require.Error(t, err)
+	}
+}

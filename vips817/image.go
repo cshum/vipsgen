@@ -7,9 +7,11 @@ import "C"
 
 import (
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 	"sync"
+	"unsafe"
 )
 
 // Image contains a libvips image and manages its lifecycle.
@@ -10242,6 +10244,35 @@ func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
 		return nil, err
 	}
 	return newImageRef(vipsImage, ImageTypeUnknown, buf), nil
+}
+
+// NewImageFromMemoryCopy copies a tightly packed, interleaved 8-bit pixel buffer
+// into memory owned by libvips. The buffer must contain exactly width*height*bands
+// bytes and may be reused as soon as this function returns.
+func NewImageFromMemoryCopy(buf []byte, width, height, bands int) (*Image, error) {
+	if width <= 0 || height <= 0 || bands <= 0 ||
+		width > math.MaxInt32 || height > math.MaxInt32 || bands > math.MaxInt32 {
+		return nil, fmt.Errorf("vips: invalid raw image dimensions %dx%dx%d", width, height, bands)
+	}
+	// Bound the product by len(buf) before multiplying the dimensions.
+	if width > len(buf)/height/bands || width*height*bands != len(buf) {
+		return nil, fmt.Errorf("vips: %d bytes do not match raw image dimensions %dx%dx%d", len(buf), width, height, bands)
+	}
+
+	Startup(nil)
+	out := C.vips_image_new_from_memory_copy(
+		unsafe.Pointer(&buf[0]), C.size_t(len(buf)),
+		C.int(width), C.int(height), C.int(bands), C.VIPS_FORMAT_UCHAR,
+	)
+	if out == nil {
+		return nil, handleVipsError()
+	}
+	// libvips can leave dimensions outside VIPS_MAX_COORD at their defaults.
+	if int(out.Xsize) != width || int(out.Ysize) != height || int(out.Bands) != bands {
+		clearImage(out)
+		return nil, fmt.Errorf("vips: raw image dimensions %dx%dx%d exceed native limits", width, height, bands)
+	}
+	return newImageRef(out, ImageTypeUnknown, nil), nil
 }
 
 // WriteToMemory vips_image_write_to_memory writes the image to a raw pixel byte slice.
