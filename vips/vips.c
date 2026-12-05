@@ -1077,6 +1077,7 @@ int vipsgen_draw_line(VipsImage* image, double* ink, int n, gint x1, gint y1, gi
 }
 
 int vipsgen_draw_mask(VipsImage* image, double* ink, int n, VipsImage* mask, gint x, gint y) {
+    if (vips_image_wio_input(mask)) return -1;
     return vips_draw_mask(image, ink, n, mask, x, y, NULL);
 }
 
