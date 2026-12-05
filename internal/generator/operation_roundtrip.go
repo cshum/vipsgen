@@ -28,6 +28,7 @@ var coverageFormatExt = map[string]string{
 	"magick": "miff",
 	"matrix": "mat",
 	"png":    "png",
+	"qoi":    "qoi",
 	"ppm":    "ppm",
 	"rad":    "hdr",
 	"raw":    "raw",
