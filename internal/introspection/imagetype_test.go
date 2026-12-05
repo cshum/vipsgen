@@ -35,6 +35,7 @@ func TestGetMimeType(t *testing.T) {
 		{"jpeg", "image/jpeg"},
 		{"JPEG", "image/jpeg"},
 		{"png", "image/png"},
+		{"qoi", "image/qoi"},
 		{"pdf", "application/pdf"},
 		{"notaformat", ""},
 	} {

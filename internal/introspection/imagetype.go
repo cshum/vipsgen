@@ -27,6 +27,7 @@ var knownMimeTypes = map[string]string{
 	"jpeg":      "image/jpeg",
 	"jpg":       "image/jpeg",
 	"png":       "image/png",
+	"qoi":       "image/qoi",
 	"webp":      "image/webp",
 	"tiff":      "image/tiff",
 	"tif":       "image/tiff",
