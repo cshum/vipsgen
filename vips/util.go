@@ -338,7 +338,7 @@ func convertImagesToVipsImages(images []*Image) []*C.VipsImage {
 func convertVipsImagesToImages(vipsImages []*C.VipsImage) []*Image {
 	images := make([]*Image, len(vipsImages))
 	for i, vipsImg := range vipsImages {
-		images[i] = newImageRef(vipsImg, ImageTypeUnknown, nil)
+		images[i] = newImageRef(vipsImg, ImageTypeUnknown)
 	}
 	return images
 }
