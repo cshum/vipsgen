@@ -122,6 +122,12 @@ func (v *Introspection) DiscoverOperations() []Operation {
 		if err == nil {
 			// Categorize arguments
 			for _, arg := range args {
+				// A bare pointer argument is a C callback hook and its client data
+				// (draw_line's point function). There is no Go value to pass, and
+				// emitting one would put a C function pointer in the signature.
+				if arg.CType == "void*" && !arg.IsBuffer {
+					continue
+				}
 				if arg.IsInput {
 					if arg.IsRequired {
 						op.Arguments = append(op.Arguments, arg)

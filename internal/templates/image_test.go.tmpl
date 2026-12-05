@@ -2475,7 +2475,11 @@ func TestImage_Uhdr2scRGB(t *testing.T) {
 	defer img.Close()
 
 	width, height := img.Width(), img.PageHeight()
+{{if hasOperation .Operations "Uhdr2scRGB"}}
 	require.NoError(t, img.Uhdr2scRGB())
+{{else if hasOperation .Operations "UHDR2scRGB"}}
+	require.NoError(t, img.UHDR2scRGB())
+{{end}}
 	assert.Equal(t, width, img.Width())
 	assert.Equal(t, height, img.PageHeight())
 	assert.Equal(t, BandFormatFloat, img.BandFormat())
