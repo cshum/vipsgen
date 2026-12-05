@@ -64,6 +64,8 @@ var zeroRejectedArguments = map[[2]string]bool{
 	{"heifload", "n"}:             true,
 	{"heifload_buffer", "n"}:      true,
 	{"heifload_source", "n"}:      true,
+	// pngload.n rejects zero only once the PNG is animated, and no libpng in the
+	// matrix can read APNG, so this row comes from vipspng.c rather than a probe.
 	{"pngload", "n"}:              true,
 	{"pngload_buffer", "n"}:       true,
 	{"pngload_source", "n"}:       true,
