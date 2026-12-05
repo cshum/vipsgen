@@ -8172,6 +8172,68 @@ func TestGeneratedOperations(t *testing.T) {
 			t.Fatalf("project: produced an empty image %dx%d", out1.Width(), out1.Height())
 		}
 	})
+	t.Run("qoiload", func(t *testing.T) {
+		if !HasOperation("qoiload") {
+			t.Skipf("this libvips has no qoiload")
+		}
+		img := coverageImage(t)
+		path := coveragePath(t, "qoi")
+		if err := img.Qoisave(path, nil); err != nil {
+			t.Skipf("fixture unavailable: the saver could not write it: %v", err)
+		}
+		loaded, err := NewQoiload(path, nil)
+		if err != nil {
+			t.Fatalf("wrapper reported an error: %v", err)
+		}
+		defer loaded.Close()
+		if loaded.Width() != img.Width() || loaded.Height() != img.Height() {
+			t.Fatalf("qoiload: loaded %dx%d from a %dx%d file", loaded.Width(), loaded.Height(), img.Width(), img.Height())
+		}
+	})
+	t.Run("qoiload_options", func(t *testing.T) {
+		if !HasOperation("qoiload") {
+			t.Skipf("this libvips has no qoiload")
+		}
+		img := coverageImage(t)
+		path := coveragePath(t, "qoi")
+		if err := img.Qoisave(path, nil); err != nil {
+			t.Skipf("fixture unavailable: the saver could not write it: %v", err)
+		}
+		opts := &QoiloadOptions{Memory: true, Access: AccessRandom, FailOn: FailOnNone, Revalidate: true}
+		loaded, err := NewQoiload(path, opts)
+		if err != nil {
+			t.Fatalf("wrapper reported an error: %v", err)
+		}
+		defer loaded.Close()
+		if loaded.Width() <= 0 || loaded.Height() <= 0 {
+			t.Fatalf("qoiload: loaded an empty image %dx%d", loaded.Width(), loaded.Height())
+		}
+	})
+	t.Run("qoiload_error", func(t *testing.T) {
+		if !HasOperation("qoiload") {
+			t.Skipf("this libvips has no qoiload")
+		}
+		out, err := NewQoiload("", nil)
+		if err == nil {
+			defer out.Close()
+			if _, evalErr := out.Avg(); evalErr == nil {
+				t.Skipf("qoiload: accepted arguments libvips should reject")
+			}
+		}
+	})
+	t.Run("qoiload_error_options", func(t *testing.T) {
+		if !HasOperation("qoiload") {
+			t.Skipf("this libvips has no qoiload")
+		}
+		opts := &QoiloadOptions{Memory: true, Access: AccessRandom, FailOn: FailOnNone, Revalidate: true}
+		out, err := NewQoiload("", opts)
+		if err == nil {
+			defer out.Close()
+			if _, evalErr := out.Avg(); evalErr == nil {
+				t.Skipf("qoiload: accepted arguments libvips should reject")
+			}
+		}
+	})
 	t.Run("qoiload_buffer", func(t *testing.T) {
 		if !HasOperation("qoiload_buffer") {
 			t.Skipf("this libvips has no qoiload_buffer")
@@ -8271,6 +8333,64 @@ func TestGeneratedOperations(t *testing.T) {
 			if _, evalErr := out.Avg(); evalErr == nil {
 				t.Skipf("qoiload_source: accepted arguments libvips should reject")
 			}
+		}
+	})
+	t.Run("qoisave", func(t *testing.T) {
+		if !HasOperation("qoisave") {
+			t.Skipf("this libvips has no qoisave")
+		}
+		img := coverageImage(t)
+		path := coveragePath(t, "qoi")
+		err := img.Qoisave(path, nil)
+		if err != nil {
+			firstErr := err
+			img = coverageMonoImage(t)
+			err = img.Qoisave(path, nil)
+			if err != nil {
+				t.Fatalf("qoisave: wrapper failed for a three-band and a one-band image: %v / %v", firstErr, err)
+			}
+		}
+		if info, statErr := os.Stat(path); statErr != nil || info.Size() == 0 {
+			t.Fatalf("qoisave: wrote no file at %s", path)
+		}
+	})
+	t.Run("qoisave_options", func(t *testing.T) {
+		if !HasOperation("qoisave") {
+			t.Skipf("this libvips has no qoisave")
+		}
+		img := coverageImage(t)
+		path := coveragePath(t, "qoi")
+		opts := &QoisaveOptions{Keep: Ptr(KeepNone), Background: []float64{1}, PageHeight: 1}
+		err := img.Qoisave(path, opts)
+		if err != nil {
+			firstErr := err
+			img = coverageMonoImage(t)
+			err = img.Qoisave(path, opts)
+			if err != nil {
+				t.Fatalf("qoisave: wrapper failed for a three-band and a one-band image: %v / %v", firstErr, err)
+			}
+		}
+		if info, statErr := os.Stat(path); statErr != nil || info.Size() == 0 {
+			t.Fatalf("qoisave: wrote no file at %s", path)
+		}
+	})
+	t.Run("qoisave_error", func(t *testing.T) {
+		if !HasOperation("qoisave") {
+			t.Skipf("this libvips has no qoisave")
+		}
+		img := coverageImage(t)
+		if err := img.Qoisave("", nil); err == nil {
+			t.Skipf("qoisave: accepted arguments libvips should reject")
+		}
+	})
+	t.Run("qoisave_error_options", func(t *testing.T) {
+		if !HasOperation("qoisave") {
+			t.Skipf("this libvips has no qoisave")
+		}
+		opts := &QoisaveOptions{Keep: Ptr(KeepNone), Background: []float64{1}, PageHeight: 1}
+		img := coverageImage(t)
+		if err := img.Qoisave("", opts); err == nil {
+			t.Skipf("qoisave: accepted arguments libvips should reject")
 		}
 	})
 	t.Run("qoisave_buffer", func(t *testing.T) {
