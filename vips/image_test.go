@@ -326,6 +326,11 @@ func TestImageType_MimeType(t *testing.T) {
 			expectedOk:   true,
 		},
 		{
+			imageType:    ImageTypeQoi,
+			expectedMime: "image/qoi",
+			expectedOk:   true,
+		},
+		{
 			imageType:    ImageTypeUhdr,
 			expectedMime: "image/jpeg",
 			expectedOk:   true,
@@ -2392,6 +2397,19 @@ func TestImage_PageHeight(t *testing.T) {
 
 	pageHeight = img.PageHeight()
 	assert.Equal(t, 50, pageHeight, "Page height should be set to 50")
+}
+
+// TestImage_QoiFormat checks that a QOI buffer loads as ImageTypeQoi.
+func TestImage_QoiFormat(t *testing.T) {
+	img := testRGBImage(t)
+	buf, err := img.QoisaveBuffer(nil)
+	require.NoError(t, err)
+
+	loaded, err := NewImageFromBuffer(buf, nil)
+	require.NoError(t, err)
+	defer loaded.Close()
+	assert.Equal(t, ImageTypeQoi, loaded.Format())
+	assert.Equal(t, img.Width(), loaded.Width())
 }
 
 func TestImage_SetBlobUltraHDRGainmap(t *testing.T) {
