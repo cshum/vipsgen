@@ -304,6 +304,55 @@ func TestMemoryStats(t *testing.T) {
 		stats.Mem, stats.MemHigh, stats.Files, stats.Allocs)
 }
 
+// TestImage_BufferOutlivesCaller checks that an image loaded from a buffer does not read
+// the caller's bytes: a derived image must decode after its parent is closed and the
+// buffer is overwritten, as it would be once the garbage collector reuses it.
+func TestImage_BufferOutlivesCaller(t *testing.T) {
+	src := testRGBImage(t)
+	png, err := src.PngsaveBuffer(nil)
+	require.NoError(t, err)
+
+	for name, load := range map[string]func([]byte) (*Image, error){
+		"NewImageFromBuffer":            func(b []byte) (*Image, error) { return NewImageFromBuffer(b, nil) },
+		"NewImageFromBuffer_sequential": func(b []byte) (*Image, error) { return NewImageFromBuffer(b, &LoadOptions{Access: AccessSequential}) },
+		"NewPngloadBuffer":              func(b []byte) (*Image, error) { return NewPngloadBuffer(b, nil) },
+		"NewPngloadBuffer_sequential": func(b []byte) (*Image, error) {
+			return NewPngloadBuffer(b, &PngloadBufferOptions{Access: AccessSequential})
+		},
+		"NewThumbnailBuffer": func(b []byte) (*Image, error) { return NewThumbnailBuffer(b, src.Width()/2, nil) },
+	} {
+		t.Run(name, func(t *testing.T) {
+			want, err := load(append([]byte(nil), png...))
+			require.NoError(t, err)
+			wantPixels, err := want.WriteToMemory()
+			require.NoError(t, err)
+			want.Close()
+
+			buf := append([]byte(nil), png...)
+			parent, err := load(buf)
+			require.NoError(t, err)
+			child, err := parent.Copy(nil)
+			require.NoError(t, err)
+			defer child.Close()
+			parent.Close()
+			for i := range buf {
+				buf[i] = 0
+			}
+
+			pixels, err := child.WriteToMemory()
+			require.NoError(t, err)
+			assert.Equal(t, wantPixels, pixels)
+		})
+	}
+}
+
+func TestImage_EmptyBuffer(t *testing.T) {
+	_, err := NewImageFromBuffer(nil, nil)
+	assert.Error(t, err)
+	_, err = NewImageFromMemory(nil, 1, 1, 1)
+	assert.Error(t, err)
+}
+
 func TestImageType_MimeType(t *testing.T) {
 	tests := []struct {
 		imageType    ImageType

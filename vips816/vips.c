@@ -1443,13 +1443,15 @@ int vipsgen_gifload_with_options(const char* filename, VipsImage** out, gint n, 
 }
 
 int vipsgen_gifload_buffer(void* buf, size_t len, VipsImage** out) {
-    return vips_gifload_buffer(buf, len, out, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_gifload_buffer(copy, len, out, NULL), out, copy);
 }
 
 int vipsgen_gifload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint n, gint page, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("gifload_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     if (
         vips_object_set(VIPS_OBJECT(operation), "buffer", blob, NULL) ||
@@ -1684,13 +1686,15 @@ int vipsgen_heifload_with_options(const char* filename, VipsImage** out, gint pa
 }
 
 int vipsgen_heifload_buffer(void* buf, size_t len, VipsImage** out) {
-    return vips_heifload_buffer(buf, len, out, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_heifload_buffer(copy, len, out, NULL), out, copy);
 }
 
 int vipsgen_heifload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gint n, gboolean thumbnail, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("heifload_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     if (
         vips_object_set(VIPS_OBJECT(operation), "buffer", blob, NULL) ||
@@ -2214,13 +2218,15 @@ int vipsgen_jp2kload_with_options(const char* filename, VipsImage** out, gint pa
 }
 
 int vipsgen_jp2kload_buffer(void* buf, size_t len, VipsImage** out) {
-    return vips_jp2kload_buffer(buf, len, out, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_jp2kload_buffer(copy, len, out, NULL), out, copy);
 }
 
 int vipsgen_jp2kload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("jp2kload_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     if (
         vips_object_set(VIPS_OBJECT(operation), "buffer", blob, NULL) ||
@@ -2378,13 +2384,15 @@ int vipsgen_jpegload_with_options(const char* filename, VipsImage** out, gint sh
 }
 
 int vipsgen_jpegload_buffer(void* buf, size_t len, VipsImage** out) {
-    return vips_jpegload_buffer(buf, len, out, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_jpegload_buffer(copy, len, out, NULL), out, copy);
 }
 
 int vipsgen_jpegload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint shrink, gboolean autorotate, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("jpegload_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     if (
         vips_object_set(VIPS_OBJECT(operation), "buffer", blob, NULL) ||
@@ -2557,13 +2565,15 @@ int vipsgen_jxlload_with_options(const char* filename, VipsImage** out, gint pag
 }
 
 int vipsgen_jxlload_buffer(void* buf, size_t len, VipsImage** out) {
-    return vips_jxlload_buffer(buf, len, out, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_jxlload_buffer(copy, len, out, NULL), out, copy);
 }
 
 int vipsgen_jxlload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gint n, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("jxlload_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     if (
         vips_object_set(VIPS_OBJECT(operation), "buffer", blob, NULL) ||
@@ -2809,13 +2819,15 @@ int vipsgen_magickload_with_options(const char* filename, VipsImage** out, const
 }
 
 int vipsgen_magickload_buffer(void* buf, size_t len, VipsImage** out) {
-    return vips_magickload_buffer(buf, len, out, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_magickload_buffer(copy, len, out, NULL), out, copy);
 }
 
 int vipsgen_magickload_buffer_with_options(void* buf, size_t len, VipsImage** out, const char* density, gint page, gint n, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("magickload_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     if (
         vips_object_set(VIPS_OBJECT(operation), "buffer", blob, NULL) ||
@@ -3723,13 +3735,15 @@ int vipsgen_pdfload_with_options(const char* filename, VipsImage** out, gint pag
 }
 
 int vipsgen_pdfload_buffer(void* buf, size_t len, VipsImage** out) {
-    return vips_pdfload_buffer(buf, len, out, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_pdfload_buffer(copy, len, out, NULL), out, copy);
 }
 
 int vipsgen_pdfload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gint n, double dpi, double scale, int scale_set, double* background, int background_n, const char* password, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("pdfload_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
@@ -3840,13 +3854,15 @@ int vipsgen_pngload_with_options(const char* filename, VipsImage** out, gboolean
 }
 
 int vipsgen_pngload_buffer(void* buf, size_t len, VipsImage** out) {
-    return vips_pngload_buffer(buf, len, out, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_pngload_buffer(copy, len, out, NULL), out, copy);
 }
 
 int vipsgen_pngload_buffer_with_options(void* buf, size_t len, VipsImage** out, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("pngload_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     if (
         vips_object_set(VIPS_OBJECT(operation), "buffer", blob, NULL) ||
@@ -4167,13 +4183,15 @@ int vipsgen_radload_with_options(const char* filename, VipsImage** out, gboolean
 }
 
 int vipsgen_radload_buffer(void* buf, size_t len, VipsImage** out) {
-    return vips_radload_buffer(buf, len, out, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_radload_buffer(copy, len, out, NULL), out, copy);
 }
 
 int vipsgen_radload_buffer_with_options(void* buf, size_t len, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("radload_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     if (
         vips_object_set(VIPS_OBJECT(operation), "buffer", blob, NULL) ||
@@ -4929,13 +4947,15 @@ int vipsgen_svgload_with_options(const char* filename, VipsImage** out, double d
 }
 
 int vipsgen_svgload_buffer(void* buf, size_t len, VipsImage** out) {
-    return vips_svgload_buffer(buf, len, out, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_svgload_buffer(copy, len, out, NULL), out, copy);
 }
 
 int vipsgen_svgload_buffer_with_options(void* buf, size_t len, VipsImage** out, double dpi, double scale, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("svgload_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     if (
         vips_object_set(VIPS_OBJECT(operation), "buffer", blob, NULL) ||
@@ -5063,13 +5083,15 @@ int vipsgen_thumbnail_with_options(const char* filename, VipsImage** out, gint w
 }
 
 int vipsgen_thumbnail_buffer(void* buf, size_t len, VipsImage** out, gint width) {
-    return vips_thumbnail_buffer(buf, len, out, width, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_thumbnail_buffer(copy, len, out, width, NULL), out, copy);
 }
 
 int vipsgen_thumbnail_buffer_with_options(void* buf, size_t len, VipsImage** out, gint width, const char* option_string, gint height, VipsSize size, gboolean no_rotate, VipsInteresting crop, gboolean linear, const char* import_profile, const char* export_profile, VipsIntent intent, int intent_set, VipsFailOn fail_on) {
     VipsOperation *operation = vips_operation_new("thumbnail_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     if (
         vips_object_set(VIPS_OBJECT(operation), "buffer", blob, NULL) ||
@@ -5175,13 +5197,15 @@ int vipsgen_tiffload_with_options(const char* filename, VipsImage** out, gint pa
 }
 
 int vipsgen_tiffload_buffer(void* buf, size_t len, VipsImage** out) {
-    return vips_tiffload_buffer(buf, len, out, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_tiffload_buffer(copy, len, out, NULL), out, copy);
 }
 
 int vipsgen_tiffload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gint subifd, gint n, gboolean autorotate, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("tiffload_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     if (
         vips_object_set(VIPS_OBJECT(operation), "buffer", blob, NULL) ||
@@ -5570,13 +5594,15 @@ int vipsgen_webpload_with_options(const char* filename, VipsImage** out, gint pa
 }
 
 int vipsgen_webpload_buffer(void* buf, size_t len, VipsImage** out) {
-    return vips_webpload_buffer(buf, len, out, NULL);
+    void *copy = vipsgen_copy_buffer(buf, len);
+    if (!copy) return 1;
+    return vipsgen_own_buffer(vips_webpload_buffer(copy, len, out, NULL), out, copy);
 }
 
 int vipsgen_webpload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gint n, double scale, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("webpload_buffer");
     if (!operation) return 1;
-    VipsBlob *blob = vips_blob_new(NULL, buf, len);
+    VipsBlob *blob = vips_blob_copy(buf, len);
     if (!blob) { g_object_unref(operation); return 1; }
     if (
         vips_object_set(VIPS_OBJECT(operation), "buffer", blob, NULL) ||
@@ -5877,10 +5903,31 @@ int vipsgen_image_new_from_file_with_option(const char *name, VipsImage **out, c
   return 0;
 }
 
-int vipsgen_image_new_from_buffer(const void *buf, size_t len, VipsImage **out) {
-  *out = vips_image_new_from_buffer(buf, len, "", NULL);
-  if (!*out) return 1;
+static void vipsgen_free_buffer(VipsImage *image, void *copy) {
+  (void) image;
+  g_free(copy);
+}
+
+void *vipsgen_copy_buffer(const void *buf, size_t len) {
+  void *copy = g_try_malloc(len ? len : 1);
+  if (copy) memcpy(copy, buf, len);
+  return copy;
+}
+
+int vipsgen_own_buffer(int result, VipsImage **out, void *copy) {
+  if (result != 0 || !*out) {
+    g_free(copy);
+    return result ? result : 1;
+  }
+  g_signal_connect(*out, "postclose", G_CALLBACK(vipsgen_free_buffer), copy);
   return 0;
+}
+
+int vipsgen_image_new_from_buffer(const void *buf, size_t len, VipsImage **out) {
+  void *copy = vipsgen_copy_buffer(buf, len);
+  if (!copy) return 1;
+  *out = vips_image_new_from_buffer(copy, len, "", NULL);
+  return vipsgen_own_buffer(*out ? 0 : 1, out, copy);
 }
 
 int vipsgen_image_new_from_memory(const void *buf, size_t len, int width, int height, int bands, VipsImage **out) {
@@ -5896,9 +5943,10 @@ int vipsgen_image_write_to_memory(VipsImage *in, void **buf, size_t *len) {
 }
 
 int vipsgen_image_new_from_buffer_with_option(const void *buf, size_t len, VipsImage **out, const char *option_string) {
-  *out = vips_image_new_from_buffer(buf, len, option_string, NULL);
-  if (!*out) return 1;
-  return 0;
+  void *copy = vipsgen_copy_buffer(buf, len);
+  if (!copy) return 1;
+  *out = vips_image_new_from_buffer(copy, len, option_string, NULL);
+  return vipsgen_own_buffer(*out ? 0 : 1, out, copy);
 }
 
 void vipsgen_clear_image(VipsImage **image) {
