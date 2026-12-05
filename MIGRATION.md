@@ -129,6 +129,17 @@ reference functions 8.18 does not export. Projects staying on 8.18 import
 Two methods also change shape, because libvips changed them: `Uhdr2scRGB` is `UHDR2scRGB`, and
 `Project` takes a `*ProjectOptions` for the new combine argument.
 
+Some calls keep their signature but return different pixels, because libvips 8.19 changed
+what they do:
+
+- `NewDcrawload` and its buffer and source forms load 16 bits per band by default, tagged as
+  CICP Linear Rec.2020. Code that expected 8-bit sRGB from a RAW file converts it first.
+- `NewSvgload`: `Dpi` scales only the DPI, and `Scale` only the output dimensions.
+- PNG gains APNG: `NewPngload` reads animation frames through `N` and `Page`, and the PNG
+  savers write animated images.
+
+The libvips [ChangeLog](https://github.com/libvips/libvips/blob/v8.19.0/ChangeLog) lists the rest.
+
 ## Further reading
 
 - [Discussion #105](https://github.com/cshum/vipsgen/discussions/105) — the proposal, written
