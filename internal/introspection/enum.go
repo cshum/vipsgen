@@ -201,27 +201,19 @@ func (v *Introspection) getEnumType(cName, goName string) (EnumTypeInfo, error) 
 		safeCount = 100
 	}
 
-	// Check if we need to handle "VipsForeign" prefixes
-	isForeignType := strings.HasPrefix(cName, "VipsForeign")
+	cNames := make([]string, safeCount)
+	for i := range cNames {
+		cNames[i] = C.GoString(valueSlice[i].name)
+	}
+	goNames := enumValueGoNames(goName, strings.HasPrefix(cName, "VipsForeign"), cNames)
 
 	for i := 0; i < safeCount; i++ {
 		val := valueSlice[i]
-		name := C.GoString(val.name)
-		nick := C.GoString(val.nick)
-
-		// Process name for Go usage
-		goValueName := formatEnumValueName(goName, name)
-
-		// For "Foreign" types, we want to strip the "Foreign" prefix from the enum values
-		if isForeignType && strings.HasPrefix(goValueName, "Foreign") {
-			goValueName = strings.TrimPrefix(goValueName, "Foreign")
-		}
-
 		enumType.Values = append(enumType.Values, EnumValueInfo{
-			CName:       name,
-			GoName:      goValueName,
+			CName:       cNames[i],
+			GoName:      goNames[i],
 			Value:       int(val.value),
-			Description: nick,
+			Description: C.GoString(val.nick),
 		})
 	}
 
@@ -297,4 +289,3 @@ func (v *Introspection) checkEnumValueExists(enumName, valueName string) bool {
 
 	return false
 }
-
