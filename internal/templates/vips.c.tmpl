@@ -169,6 +169,7 @@ int vipsgen_image_new_from_file_with_option(const char *name, VipsImage **out, c
 }
 
 static void vipsgen_free_buffer(VipsImage *image, void *copy) {
+  (void) image;
   g_free(copy);
 }
 
