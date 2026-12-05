@@ -16,8 +16,7 @@ var coverageValuesExclude = map[string]string{
 	"fill_nearest": "leaves an allocation the leak gate counts",
 }
 
-// coverageFloatInput lists the value operations that need a float, three-band
-// input: percent_lum checks the format and the band count before it runs.
+// coverageFloatInput lists value operations that need a float, three-band input.
 var coverageFloatInput = map[string]bool{
 	"percent_lum": true,
 }
