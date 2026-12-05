@@ -51,7 +51,7 @@ func TestGenerateImageMethodBodyImageOutputsSnapshot(t *testing.T) {
 	}
 
 	got := generateImageMethodBody(op)
-	want := "if options != nil {\n\t\tout, flags, err := vipsgenBlendWithOptions(r.image, alpha, options.Mode)\n\t\tif err != nil {\n\t\t\treturn nil, 0, err\n\t\t}\n\t\toutImage := newImageRef(out, r.format, nil)\n\t\treturn outImage, flags, nil\n\t}\n\tout, flags, err := vipsgenBlend(r.image, alpha)\n\tif err != nil {\n\t\treturn nil, 0, err\n\t}\n\toutImage := newImageRef(out, r.format, nil)\n\treturn outImage, flags, nil"
+	want := "if options != nil {\n\t\tout, flags, err := vipsgenBlendWithOptions(r.image, alpha, options.Mode)\n\t\tif err != nil {\n\t\t\treturn nil, 0, err\n\t\t}\n\t\toutImage := newImageRef(out, r.format)\n\t\treturn outImage, flags, nil\n\t}\n\tout, flags, err := vipsgenBlend(r.image, alpha)\n\tif err != nil {\n\t\treturn nil, 0, err\n\t}\n\toutImage := newImageRef(out, r.format)\n\treturn outImage, flags, nil"
 
 	if got != want {
 		t.Fatalf("unexpected image outputs method body\n got: %q\nwant: %q", got, want)
@@ -125,7 +125,7 @@ func TestGenerateCreatorMethodBodyBufferInputSnapshot(t *testing.T) {
 	}
 
 	got := generateCreatorMethodBody(op)
-	want := "Startup(nil)\n\tif len(buf) == 0 {\n\t\treturn nil, fmt.Errorf(\"jpegload_buffer: buffer is empty\")\n\t}\n\tif options != nil {\n\t\tvipsImage, err := vipsgenJpegloadBufferWithOptions(buf, options.Shrink, &options.Pages)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\treturn newImageRef(vipsImage, ImageTypeJpeg, nil), nil\n\t}\n\tvipsImage, err := vipsgenJpegloadBuffer(buf)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn newImageRef(vipsImage, ImageTypeJpeg, nil), nil"
+	want := "Startup(nil)\n\tif len(buf) == 0 {\n\t\treturn nil, fmt.Errorf(\"jpegload_buffer: buffer is empty\")\n\t}\n\tif options != nil {\n\t\tvipsImage, err := vipsgenJpegloadBufferWithOptions(buf, options.Shrink, &options.Pages)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\treturn newImageRef(vipsImage, ImageTypeJpeg), nil\n\t}\n\tvipsImage, err := vipsgenJpegloadBuffer(buf)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn newImageRef(vipsImage, ImageTypeJpeg), nil"
 
 	if got != want {
 		t.Fatalf("unexpected creator method body\n got: %q\nwant: %q", got, want)

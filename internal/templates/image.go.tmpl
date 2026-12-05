@@ -16,10 +16,7 @@ import (
 
 // Image contains a libvips image and manages its lifecycle.
 type Image struct {
-	// NOTE: We keep a reference to this so that the input buffer is
-	// never garbage collected during processing. Some image loaders use random
-	// access transcoding and therefore need the original buffer to be in memory.
-	buf    []byte
+	buf    []byte // NewImageFromMemory's pixels, which libvips reads without copying
 	image  *C.VipsImage
 	format ImageType
 	lock   sync.Mutex
@@ -152,7 +149,7 @@ func NewImageFromSource(s *Source, options *LoadOptions) (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), nil), nil
+	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 }
 
 // NewImageFromBuffer vips_image_new_from_buffer loads an image buffer and creates a new Image
@@ -168,7 +165,7 @@ func NewImageFromBuffer(buf []byte, options *LoadOptions) (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), nil), nil
+	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 }
 
 // NewImageFromFile vips_image_new_from_file loads an image from file and creates a new Image
@@ -181,7 +178,7 @@ func NewImageFromFile(file string, options *LoadOptions) (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), nil), nil
+	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 }
 
 // NewImageFromMemory vips_image_new_from_memory loads a raw RGB/RGBA image buffer and creates a new Image
@@ -198,7 +195,9 @@ func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, buf), nil
+	img := newImageRef(vipsImage, ImageTypeUnknown)
+	img.buf = buf
+	return img, nil
 }
 
 // NewImageFromMemoryCopy copies a tightly packed, interleaved 8-bit pixel buffer
@@ -227,7 +226,7 @@ func NewImageFromMemoryCopy(buf []byte, width, height, bands int) (*Image, error
 		clearImage(out)
 		return nil, fmt.Errorf("vips: raw image dimensions %dx%dx%d exceed native limits", width, height, bands)
 	}
-	return newImageRef(out, ImageTypeUnknown, nil), nil
+	return newImageRef(out, ImageTypeUnknown), nil
 }
 
 // WriteToMemory vips_image_write_to_memory writes the image to a raw pixel byte slice.
@@ -237,11 +236,10 @@ func (r *Image) WriteToMemory() ([]byte, error) {
 }
 
 
-func newImageRef(vipsImage *C.VipsImage, format ImageType, buf []byte) *Image {
+func newImageRef(vipsImage *C.VipsImage, format ImageType) *Image {
 	imageRef := &Image{
 		image:  vipsImage,
 		format: format,
-		buf:    buf,
 	}
 	log("vipsgen", LogLevelDebug, fmt.Sprintf("created imageRef %p", imageRef))
 	return imageRef
@@ -377,7 +375,7 @@ func (r *Image) GetImage(name string) (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(img, ImageTypeUnknown, nil), nil
+	return newImageRef(img, ImageTypeUnknown), nil
 }
 
 // SetImage vips_image_set_image sets an image metadata field
@@ -407,7 +405,7 @@ func (r *Image) Gainmap() (*Image, bool) {
 	if gainmap == nil {
 		return nil, false
 	}
-	return newImageRef(gainmap, ImageTypeJpeg, nil), true
+	return newImageRef(gainmap, ImageTypeJpeg), true
 }
 
 // SetGainmap vips_image_set_image attaches a processed gain map, which
