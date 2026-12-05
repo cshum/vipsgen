@@ -304,9 +304,8 @@ func TestMemoryStats(t *testing.T) {
 		stats.Mem, stats.MemHigh, stats.Files, stats.Allocs)
 }
 
-// TestImage_BufferOutlivesCaller checks that an image loaded from a buffer does not read
-// the caller's bytes: a derived image must decode after its parent is closed and the
-// buffer is overwritten, as it would be once the garbage collector reuses it.
+// TestImage_BufferOutlivesCaller checks that a derived image still decodes after its
+// parent is closed and the caller's buffer is overwritten.
 func TestImage_BufferOutlivesCaller(t *testing.T) {
 	src := testRGBImage(t)
 	png, err := src.PngsaveBuffer(nil)
