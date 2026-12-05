@@ -11,6 +11,7 @@ import (
 	"image/jpeg"
 	"image/png"
 	"io"
+	"math"
 	"math/rand"
 	"os"
 	"path/filepath"
@@ -5458,6 +5459,34 @@ func TestImageFromMemoryCopyRejectsInvalidLayout(t *testing.T) {
 			require.Error(t, err)
 		})
 	}
+}
+
+func TestImageFromMemoryRejectsInvalidLayout(t *testing.T) {
+	cases := []struct {
+		name               string
+		bytes, w, h, bands int
+	}{
+		{name: "empty", w: 1, h: 1, bands: 4},
+		{name: "short", bytes: 3, w: 1, h: 1, bands: 4},
+		{name: "zero width", bytes: 4, h: 1, bands: 4},
+		{name: "negative height", bytes: 4, w: 1, h: -1, bands: 4},
+		{name: "zero bands", bytes: 4, w: 1, h: 1},
+		{name: "width past int32", bytes: 3, w: math.MaxInt32 + 2, h: 1, bands: 3},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			img, err := NewImageFromMemory(make([]byte, tc.bytes), tc.w, tc.h, tc.bands)
+			if img != nil {
+				img.Close()
+			}
+			require.Nil(t, img)
+			require.Error(t, err)
+		})
+	}
+
+	img, err := NewImageFromMemory(make([]byte, 5), 1, 1, 4)
+	require.NoError(t, err)
+	img.Close()
 }
 
 func TestImageFromMemoryCopyCoordinateLimit(t *testing.T) {

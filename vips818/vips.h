@@ -4,6 +4,10 @@
 #include <vips/vips.h>
 #include <vips/vector.h>
 
+#if VIPS_MAJOR_VERSION < 8 || (VIPS_MAJOR_VERSION == 8 && VIPS_MINOR_VERSION < 18)
+#error "this package is generated from libvips 8.18.8 and needs libvips 8.18 or later. For an older libvips, import the package listed for it at https://github.com/cshum/vipsgen#pre-generated-packages"
+#endif
+
 // Prerequisites to build, get outputs and cleanup a vips operation
 
 int vipsgen_operation_execute(VipsOperation *operation, ...);
