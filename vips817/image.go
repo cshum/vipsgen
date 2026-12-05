@@ -10236,13 +10236,12 @@ func NewImageFromFile(file string, options *LoadOptions) (*Image, error) {
 	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 }
 
-// NewImageFromMemory vips_image_new_from_memory wraps a raw, interleaved 8-bit pixel
-// buffer as an Image without copying it.
+// NewImageFromMemory creates an image from raw 8-bit pixels without copying them.
 //
-// libvips reads buf each time it computes pixels, for as long as this image or any
-// image derived from it is open. Until all of them are closed, keep buf reachable and
-// do not write to it: a collected buf is read as freed memory, and writes change the
-// output. Use it to skip copying a large buffer you hold anyway; otherwise prefer
+// buf has the layout NewImageFromMemoryCopy describes, and may be longer than needed.
+// libvips keeps reading buf until this image and every image made from it are closed.
+// Until then, keep a reference to buf and do not change it, or the output can come
+// out corrupted or the program can crash. When that is hard to guarantee, use
 // NewImageFromMemoryCopy.
 func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
 	Startup(nil)
@@ -10258,12 +10257,15 @@ func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
 	return img, nil
 }
 
-// NewImageFromMemoryCopy copies a tightly packed, interleaved 8-bit pixel buffer
-// into memory owned by libvips. The buffer must contain exactly width*height*bands
-// bytes and may be reused or dropped as soon as this function returns.
+// NewImageFromMemoryCopy creates an image from raw 8-bit pixels, copying them. Use it
+// unless the copy is too costly; then see NewImageFromMemory.
 //
-// It costs one copy of buf and has no lifetime rule, so it is the safe default.
-// NewImageFromMemory skips the copy when the caller keeps buf alive and unchanged.
+// buf holds exactly width*height*bands bytes, row by row from the top, with each
+// pixel's bands side by side: RGBRGB... for 3 bands, RGBARGBA... for 4, one byte per
+// pixel for 1. You can reuse or drop buf as soon as this returns.
+//
+// The image is tagged multiband rather than sRGB. To mark it sRGB, call
+// Copy(&CopyOptions{Interpretation: InterpretationSrgb}) on it.
 func NewImageFromMemoryCopy(buf []byte, width, height, bands int) (*Image, error) {
 	if width <= 0 || height <= 0 || bands <= 0 ||
 		width > math.MaxInt32 || height > math.MaxInt32 || bands > math.MaxInt32 {
