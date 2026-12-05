@@ -191,17 +191,6 @@ image, err := vips.NewJpegloadSource(source, &vips.JpegloadSourceOptions{
 })
 ```
 
-**Raw pixels** — build an image from uncompressed bytes:
-
-```go
-// NewImageFromMemoryCopy copies pixels, so the slice can be reused right away.
-image, err := vips.NewImageFromMemoryCopy(pixels, width, height, 3) // RGB
-
-// NewImageFromMemory skips the copy: keep pixels unchanged and reachable
-// until this image and every image derived from it are closed.
-image, err := vips.NewImageFromMemory(pixels, width, height, 3)
-```
-
 ## Working with Animated Images
 
 libvips represents multi-frame images (animated GIF, WebP) as a single vertically stacked image where each frame occupies one page of height `PageHeight`. vipsgen exposes the page metadata and provides dedicated helpers for operations that must process each frame individually.

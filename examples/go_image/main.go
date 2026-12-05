@@ -11,9 +11,9 @@ import (
 	"github.com/cshum/vipsgen/v2/vips"
 )
 
-// goImageToVips converts any image.Image to a *vips.Image via NewImageFromMemory.
+// goImageToVips converts any image.Image to a *vips.Image via NewImageFromMemoryCopy.
 // It normalizes to NRGBA (4-band, 8-bit) before handing off to libvips.
-// The sRGB interpretation is explicitly restored after NewImageFromMemory, which
+// The sRGB interpretation is explicitly restored after loading, which
 // always assigns VIPS_INTERPRETATION_MULTIBAND
 func goImageToVips(src image.Image) (*vips.Image, error) {
 	bounds := src.Bounds()
@@ -21,7 +21,7 @@ func goImageToVips(src image.Image) (*vips.Image, error) {
 
 	// Fast path: already *image.NRGBA with zero origin and contiguous stride
 	if n, ok := src.(*image.NRGBA); ok && bounds.Min.X == 0 && bounds.Min.Y == 0 && n.Stride == w*4 {
-		return newVipsFromRawRGBA(n.Pix, w, h)
+		return newVipsFromRawRGBA(n.Pix[:w*h*4], w, h) // a sub-image's Pix runs past its last row
 	}
 
 	// Slow path: normalize any image.Image to NRGBA via draw.Draw
@@ -30,11 +30,12 @@ func goImageToVips(src image.Image) (*vips.Image, error) {
 	return newVipsFromRawRGBA(nrgba.Pix, w, h)
 }
 
-// newVipsFromRawRGBA wraps NewImageFromMemory and restores the sRGB interpretation.
-// NewImageFromMemory assigns VIPS_INTERPRETATION_MULTIBAND by default; this
-// metadata-only Copy corrects that without converting any pixel data.
+// newVipsFromRawRGBA copies pix into libvips and restores the sRGB interpretation.
+// NewImageFromMemoryCopy is used because the returned image outlives pix: with
+// NewImageFromMemory, libvips would read pix after this function returns.
+// The metadata-only Copy corrects the default VIPS_INTERPRETATION_MULTIBAND.
 func newVipsFromRawRGBA(pix []byte, w, h int) (*vips.Image, error) {
-	img, err := vips.NewImageFromMemory(pix, w, h, 4)
+	img, err := vips.NewImageFromMemoryCopy(pix, w, h, 4)
 	if err != nil {
 		return nil, err
 	}
