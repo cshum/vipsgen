@@ -11235,12 +11235,15 @@ func NewImageFromFile(file string, options *LoadOptions) (*Image, error) {
 // out corrupted or the program can crash. When that is hard to guarantee, use
 // NewImageFromMemoryCopy.
 func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
-	Startup(nil)
-	if len(buf) == 0 {
-		return nil, fmt.Errorf("vips: buffer is empty")
+	if err := checkRawDimensions(len(buf), width, height, bands, false); err != nil {
+		return nil, err
 	}
+	Startup(nil)
 	vipsImage, err := vipsgenImageFromMemory(buf, width, height, bands)
 	if err != nil {
+		return nil, err
+	}
+	if err := checkRawImage(vipsImage, width, height, bands); err != nil {
 		return nil, err
 	}
 	img := newImageRef(vipsImage, ImageTypeUnknown)
@@ -11258,15 +11261,9 @@ func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
 // The image is tagged multiband rather than sRGB. To mark it sRGB, call
 // Copy(&CopyOptions{Interpretation: InterpretationSrgb}) on it.
 func NewImageFromMemoryCopy(buf []byte, width, height, bands int) (*Image, error) {
-	if width <= 0 || height <= 0 || bands <= 0 ||
-		width > math.MaxInt32 || height > math.MaxInt32 || bands > math.MaxInt32 {
-		return nil, fmt.Errorf("vips: invalid raw image dimensions %dx%dx%d", width, height, bands)
+	if err := checkRawDimensions(len(buf), width, height, bands, true); err != nil {
+		return nil, err
 	}
-	// Bound the product by len(buf) before multiplying the dimensions.
-	if width > len(buf)/height/bands || width*height*bands != len(buf) {
-		return nil, fmt.Errorf("vips: %d bytes do not match raw image dimensions %dx%dx%d", len(buf), width, height, bands)
-	}
-
 	Startup(nil)
 	out := C.vips_image_new_from_memory_copy(
 		unsafe.Pointer(&buf[0]), C.size_t(len(buf)),
@@ -11275,12 +11272,34 @@ func NewImageFromMemoryCopy(buf []byte, width, height, bands int) (*Image, error
 	if out == nil {
 		return nil, handleVipsError()
 	}
-	// libvips can leave dimensions outside VIPS_MAX_COORD at their defaults.
-	if int(out.Xsize) != width || int(out.Ysize) != height || int(out.Bands) != bands {
-		clearImage(out)
-		return nil, fmt.Errorf("vips: raw image dimensions %dx%dx%d exceed native limits", width, height, bands)
+	if err := checkRawImage(out, width, height, bands); err != nil {
+		return nil, err
 	}
 	return newImageRef(out, ImageTypeUnknown), nil
+}
+
+// checkRawDimensions rejects dimensions that do not fit a C int or need more bytes
+// than size, or, when exact, a different number of bytes.
+func checkRawDimensions(size, width, height, bands int, exact bool) error {
+	if width <= 0 || height <= 0 || bands <= 0 ||
+		width > math.MaxInt32 || height > math.MaxInt32 || bands > math.MaxInt32 {
+		return fmt.Errorf("vips: invalid raw image dimensions %dx%dx%d", width, height, bands)
+	}
+	// Bound the product by size before multiplying the dimensions.
+	if width > size/height/bands || exact && width*height*bands != size {
+		return fmt.Errorf("vips: %d bytes do not match raw image dimensions %dx%dx%d", size, width, height, bands)
+	}
+	return nil
+}
+
+// checkRawImage clears out and errors when libvips did not apply the requested
+// dimensions, which it does for those outside VIPS_MAX_COORD.
+func checkRawImage(out *C.VipsImage, width, height, bands int) error {
+	if int(out.Xsize) != width || int(out.Ysize) != height || int(out.Bands) != bands {
+		clearImage(out)
+		return fmt.Errorf("vips: raw image dimensions %dx%dx%d exceed native limits", width, height, bands)
+	}
+	return nil
 }
 
 // WriteToMemory vips_image_write_to_memory writes the image to a raw pixel byte slice.
