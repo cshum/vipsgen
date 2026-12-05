@@ -200,7 +200,7 @@ image, err := vips.NewImageFromMemoryCopy(pixels, width, height, 3)
 
 [`NewImageFromMemory`](https://pkg.go.dev/github.com/cshum/vipsgen/v2/vips#NewImageFromMemory) skips the copy, but libvips then reads `pixels` for as long as the image, or any image derived from it, is open. Keep the slice unchanged and reachable until all of them are closed.
 
-Encoded buffers need no such care: `NewImageFromBuffer` and the `*loadBuffer` loaders hand libvips its own copy.
+Encoded buffers need no such care: `NewImageFromBuffer` and the `*loadBuffer` loaders hand libvips its own copy. The copy is freed when the image and every image derived from it are closed. With the operation cache on (`MaxCacheSize` above 0), a cached load also keeps its copy until the entry is evicted, and libvips does not count that copy against the cache's memory limit.
 
 ## Working with Animated Images
 
