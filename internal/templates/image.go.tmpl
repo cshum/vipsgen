@@ -181,11 +181,14 @@ func NewImageFromFile(file string, options *LoadOptions) (*Image, error) {
 	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 }
 
-// NewImageFromMemory vips_image_new_from_memory loads a raw RGB/RGBA image buffer and creates a new Image
+// NewImageFromMemory vips_image_new_from_memory wraps a raw, interleaved 8-bit pixel
+// buffer as an Image without copying it.
 //
-// buf is not copied. libvips reads it for as long as this image or any image derived
-// from it is open, so keep buf unchanged and reachable until all of them are closed.
-// NewImageFromMemoryCopy copies buf instead.
+// libvips reads buf each time it computes pixels, for as long as this image or any
+// image derived from it is open. Until all of them are closed, keep buf reachable and
+// do not write to it: a collected buf is read as freed memory, and writes change the
+// output. Use it to skip copying a large buffer you hold anyway; otherwise prefer
+// NewImageFromMemoryCopy.
 func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
 	Startup(nil)
 	if len(buf) == 0 {
@@ -202,7 +205,10 @@ func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
 
 // NewImageFromMemoryCopy copies a tightly packed, interleaved 8-bit pixel buffer
 // into memory owned by libvips. The buffer must contain exactly width*height*bands
-// bytes and may be reused as soon as this function returns.
+// bytes and may be reused or dropped as soon as this function returns.
+//
+// It costs one copy of buf and has no lifetime rule, so it is the safe default.
+// NewImageFromMemory skips the copy when the caller keeps buf alive and unchanged.
 func NewImageFromMemoryCopy(buf []byte, width, height, bands int) (*Image, error) {
 	if width <= 0 || height <= 0 || bands <= 0 ||
 		width > math.MaxInt32 || height > math.MaxInt32 || bands > math.MaxInt32 {
