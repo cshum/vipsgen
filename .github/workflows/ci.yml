@@ -26,7 +26,7 @@ jobs:
             output_dir: "vips816"
           - vips_version: "8.17.3"
             output_dir: "vips817"
-          - vips_version: "8.18.7"
+          - vips_version: "8.18.8"
             output_dir: "vips"
             ultrahdr: "true"
     env:
