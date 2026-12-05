@@ -728,6 +728,7 @@ var imageMimeTypes = map[ImageType]string{
 	ImageTypeOpenexr:   "image/openexr",
 	ImageTypeOpenslide: "application/x-openslide",
 	ImageTypePpm:       "image/x-portable-pixmap",
+	ImageTypeQoi:       "image/qoi",
 	ImageTypeRad:       "image/rad",
 	ImageTypeRaw:       "image/raw",
 	ImageTypeUhdr:      "image/jpeg",
