@@ -2403,7 +2403,7 @@ type PngloadOptions struct {
 	// Page First page to load (range 0-100000)
 	Page int
 	// N Number of pages to load, -1 for all (range -1-100000, default 1)
-	N *int
+	N int
 	// Unlimited Remove all denial of service limits
 	Unlimited bool
 	// Memory Force open via memory
@@ -2419,7 +2419,7 @@ type PngloadOptions struct {
 // DefaultPngloadOptions creates default value for vips_pngload optional arguments
 func DefaultPngloadOptions() *PngloadOptions {
 	return &PngloadOptions{
-		N: Ptr(1),
+		N: 1,
 	}
 }
 
@@ -2447,7 +2447,7 @@ type PngloadBufferOptions struct {
 	// Page First page to load (range 0-100000)
 	Page int
 	// N Number of pages to load, -1 for all (range -1-100000, default 1)
-	N *int
+	N int
 	// Unlimited Remove all denial of service limits
 	Unlimited bool
 	// Memory Force open via memory
@@ -2463,7 +2463,7 @@ type PngloadBufferOptions struct {
 // DefaultPngloadBufferOptions creates default value for vips_pngload_buffer optional arguments
 func DefaultPngloadBufferOptions() *PngloadBufferOptions {
 	return &PngloadBufferOptions{
-		N: Ptr(1),
+		N: 1,
 	}
 }
 
@@ -2492,7 +2492,7 @@ type PngloadSourceOptions struct {
 	// Page First page to load (range 0-100000)
 	Page int
 	// N Number of pages to load, -1 for all (range -1-100000, default 1)
-	N *int
+	N int
 	// Unlimited Remove all denial of service limits
 	Unlimited bool
 	// Memory Force open via memory
@@ -2508,7 +2508,7 @@ type PngloadSourceOptions struct {
 // DefaultPngloadSourceOptions creates default value for vips_pngload_source optional arguments
 func DefaultPngloadSourceOptions() *PngloadSourceOptions {
 	return &PngloadSourceOptions{
-		N: Ptr(1),
+		N: 1,
 	}
 }
 

@@ -612,13 +612,13 @@ int vipsgen_perlin_with_options(VipsImage** out, gint width, gint height, gint c
 int vipsgen_phasecor(VipsImage* in, VipsImage* in2, VipsImage** out);
 
 int vipsgen_pngload(const char* filename, VipsImage** out);
-int vipsgen_pngload_with_options(const char* filename, VipsImage** out, gint page, gint n, int n_set, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_pngload_with_options(const char* filename, VipsImage** out, gint page, gint n, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_pngload_buffer(void* buf, size_t len, VipsImage** out);
-int vipsgen_pngload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gint n, int n_set, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_pngload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gint n, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_pngload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_pngload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gint n, int n_set, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_pngload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gint n, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_pngsave(VipsImage* in, const char* filename);
 int vipsgen_pngsave_with_options(VipsImage* in, const char* filename, gint compression, int compression_set, gboolean interlace, VipsForeignPngFilter filter, gboolean palette, gint Q, int Q_set, double dither, int dither_set, gint bitdepth, gint effort, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);

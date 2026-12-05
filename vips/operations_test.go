@@ -7486,7 +7486,7 @@ func TestGeneratedOperations(t *testing.T) {
 		if err := img.Pngsave(path, nil); err != nil {
 			t.Skipf("fixture unavailable: the saver could not write it: %v", err)
 		}
-		opts := &PngloadOptions{Page: 0, N: Ptr(1), Unlimited: true, Memory: true, Access: AccessRandom, FailOn: FailOnNone, Revalidate: true}
+		opts := &PngloadOptions{Page: 0, N: 1, Unlimited: true, Memory: true, Access: AccessRandom, FailOn: FailOnNone, Revalidate: true}
 		loaded, err := NewPngload(path, opts)
 		if err != nil {
 			t.Fatalf("wrapper reported an error: %v", err)
@@ -7512,7 +7512,7 @@ func TestGeneratedOperations(t *testing.T) {
 		if !HasOperation("pngload") {
 			t.Skipf("this libvips has no pngload")
 		}
-		opts := &PngloadOptions{Page: 0, N: Ptr(1), Unlimited: true, Memory: true, Access: AccessRandom, FailOn: FailOnNone, Revalidate: true}
+		opts := &PngloadOptions{Page: 0, N: 1, Unlimited: true, Memory: true, Access: AccessRandom, FailOn: FailOnNone, Revalidate: true}
 		out, err := NewPngload("", opts)
 		if err == nil {
 			defer out.Close()
@@ -7548,7 +7548,7 @@ func TestGeneratedOperations(t *testing.T) {
 		if err != nil {
 			t.Skipf("fixture unavailable: the saver could not write it: %v", err)
 		}
-		opts := &PngloadBufferOptions{Page: 0, N: Ptr(1), Unlimited: true, Memory: true, Access: AccessRandom, FailOn: FailOnNone, Revalidate: true}
+		opts := &PngloadBufferOptions{Page: 0, N: 1, Unlimited: true, Memory: true, Access: AccessRandom, FailOn: FailOnNone, Revalidate: true}
 		loaded, err := NewPngloadBuffer(data, opts)
 		if err != nil {
 			t.Fatalf("wrapper reported an error: %v", err)
@@ -7587,7 +7587,7 @@ func TestGeneratedOperations(t *testing.T) {
 			t.Skipf("fixture unavailable: the saver could not write it: %v", err)
 		}
 		source := coverageSource(t, data)
-		opts := &PngloadSourceOptions{Page: 0, N: Ptr(1), Unlimited: true, Memory: true, Access: AccessRandom, FailOn: FailOnNone, Revalidate: true}
+		opts := &PngloadSourceOptions{Page: 0, N: 1, Unlimited: true, Memory: true, Access: AccessRandom, FailOn: FailOnNone, Revalidate: true}
 		loaded, err := NewPngloadSource(source, opts)
 		if err != nil {
 			t.Fatalf("wrapper reported an error: %v", err)
@@ -7613,7 +7613,7 @@ func TestGeneratedOperations(t *testing.T) {
 		if !HasOperation("pngload_source") {
 			t.Skipf("this libvips has no pngload_source")
 		}
-		opts := &PngloadSourceOptions{Page: 0, N: Ptr(1), Unlimited: true, Memory: true, Access: AccessRandom, FailOn: FailOnNone, Revalidate: true}
+		opts := &PngloadSourceOptions{Page: 0, N: 1, Unlimited: true, Memory: true, Access: AccessRandom, FailOn: FailOnNone, Revalidate: true}
 		out, err := NewPngloadSource(coverageInvalidSource(t), opts)
 		if err == nil {
 			defer out.Close()

@@ -4406,12 +4406,11 @@ func vipsgenPngload(filename string) (*C.VipsImage, error) {
 }
 
 // vipsgenPngloadWithOptions vips_pngload load png from file with optional arguments
-func vipsgenPngloadWithOptions(filename string, page int, n *int, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenPngloadWithOptions(filename string, page int, n int, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
-	cn, nSet := optionInt(n)
-	if err := C.vipsgen_pngload_with_options(cfilename, &out, C.gint(page), C.gint(cn), nSet, C.int(boolToInt(unlimited)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
+	if err := C.vipsgen_pngload_with_options(cfilename, &out, C.gint(page), C.gint(n), C.int(boolToInt(unlimited)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
 	return out, nil
@@ -4430,13 +4429,12 @@ func vipsgenPngloadBuffer(buf []byte) (*C.VipsImage, error) {
 }
 
 // vipsgenPngloadBufferWithOptions vips_pngload_buffer load png from buffer with optional arguments
-func vipsgenPngloadBufferWithOptions(buf []byte, page int, n *int, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenPngloadBufferWithOptions(buf []byte, page int, n int, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	src := buf
 	// Reference src here so it's not garbage collected during image initialization.
 	defer runtime.KeepAlive(src)
 	var out *C.VipsImage
-	cn, nSet := optionInt(n)
-	if err := C.vipsgen_pngload_buffer_with_options(unsafe.Pointer(&src[0]), C.size_t(len(src)), &out, C.gint(page), C.gint(cn), nSet, C.int(boolToInt(unlimited)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
+	if err := C.vipsgen_pngload_buffer_with_options(unsafe.Pointer(&src[0]), C.size_t(len(src)), &out, C.gint(page), C.gint(n), C.int(boolToInt(unlimited)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
 	return out, nil
@@ -4452,10 +4450,9 @@ func vipsgenPngloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenPngloadSourceWithOptions vips_pngload_source load png from source with optional arguments
-func vipsgenPngloadSourceWithOptions(source *C.VipsSourceCustom, page int, n *int, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenPngloadSourceWithOptions(source *C.VipsSourceCustom, page int, n int, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
-	cn, nSet := optionInt(n)
-	if err := C.vipsgen_pngload_source_with_options(source, &out, C.gint(page), C.gint(cn), nSet, C.int(boolToInt(unlimited)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
+	if err := C.vipsgen_pngload_source_with_options(source, &out, C.gint(page), C.gint(n), C.int(boolToInt(unlimited)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
 	return out, nil
