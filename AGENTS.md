@@ -30,7 +30,7 @@ anyone changing the generator.
 
 ## CI
 
-- Three legs, one per libvips version, each regenerating its own package before it tests.
+- Four legs, one per libvips version, each regenerating its own package before it tests.
 - Examples are built only on the `vips` (8.19) leg, so a compile error an older libvips
   would hit does not show there — and one the newer one hits shows nowhere else.
 - When a change alters generated output, the last CI job commits it. That job's own run can
@@ -68,7 +68,7 @@ reason.
 
 - `./internal/...` runs on every leg, but each leg tests only its own output directory
   (`go test ./${{ matrix.output_dir }}/...`). So a test under `internal/` that imports
-  `v2/vips` drags the 8.19-generated package into the 8.16 and 8.17 legs and fails on headers
+  `v2/vips` drags the 8.19-generated package into the 8.16, 8.17 and 8.18 legs and fails on headers
   the older libvips does not have - which is why `vips/zero_pins_test.go` sits inside the
   package rather than beside the generator.
 - The consequence is that those pins run on one leg only, against the libvips the unsuffixed
