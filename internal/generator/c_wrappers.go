@@ -148,9 +148,8 @@ var cWrapperPrelude = map[string]string{
 	"draw_mask": "    if (vips_image_wio_input(mask)) return -1;\n",
 }
 
-// isBufferLoad reports an operation that decodes a caller's buffer. libvips reads that
-// buffer for as long as any image derived from the result lives, so the wrappers hand it
-// a copy that libvips owns rather than the caller's Go memory.
+// isBufferLoad reports an operation that decodes a buffer. libvips reads it lazily, so
+// the wrappers pass a copy libvips owns.
 func isBufferLoad(op introspection.Operation) bool {
 	return strings.Contains(op.Name, "load_buffer") || op.Name == "thumbnail_buffer"
 }

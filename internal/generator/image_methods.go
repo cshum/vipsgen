@@ -527,9 +527,6 @@ func generateCreatorMethodBody(op introspection.Operation) string {
 		}
 	}
 
-	// The C wrapper hands libvips a copy of buf, so the image need not pin it.
-	var imageRefBuf = "nil"
-
 	var body string
 
 	body = "Startup(nil)\n\t"
@@ -557,24 +554,22 @@ func generateCreatorMethodBody(op introspection.Operation) string {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, %s, %s), nil
+		return newImageRef(vipsImage, %s, nil), nil
 	}
 	`,
 			goFuncNameWithOptions,
 			strings.Join(optionsCallArgs, ", "),
-			imageTypeString,
-			imageRefBuf)
+			imageTypeString)
 	}
 
 	body += fmt.Sprintf(`vipsImage, err := %s(%s)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, %s, %s), nil`,
+	return newImageRef(vipsImage, %s, nil), nil`,
 		goFuncName,
 		strings.Join(callArgs, ", "),
-		imageTypeString,
-		imageRefBuf)
+		imageTypeString)
 
 	return body
 }
