@@ -34,7 +34,6 @@ var (
 	_ = JxlloadOptions{N: 0}                // plain: n=0 is rejected ("bad page number")
 	_ = PdfloadOptions{N: 0}                // plain: n=0 is rejected ("pages out of range")
 	_ = GifloadOptions{N: 0}                // plain: n=0 is rejected
-	_ = PngloadOptions{N: 0}                // plain: n=0 is rejected on an animated PNG
 )
 
 // The saver zero stays probeable at run time and is the reason the rule exists: there an
