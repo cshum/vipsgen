@@ -113,7 +113,7 @@ func main() {
 
 ## Pre-generated Packages
 
-vipsgen provides pre-generated bindings for the following libvips versions. All packages use the same `vips` package name and API - only the import path differs.
+vipsgen provides pre-generated bindings for the following libvips versions. All packages use the same `vips` package name - the import path differs, and so does the API wherever libvips itself renamed an operation or added an argument (8.19 renamed `Uhdr2scRGB` to `UHDR2scRGB` and gave `Project` an options argument).
 
 | Import Path | libvips Version |
 |-------------|----------------|
@@ -140,7 +140,7 @@ import "github.com/cshum/vipsgen/v2/vips817"
 import "github.com/cshum/vipsgen/v2/vips816"
 
 func main() {
-    // API is identical across all versions
+    // The API differs only where libvips itself changed
     img, err := vips.NewImageFromFile("input.jpg", nil)
     if err != nil {
         log.Fatal(err)

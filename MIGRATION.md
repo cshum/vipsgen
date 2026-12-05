@@ -121,11 +121,13 @@ called it directly, `cgo.Handle` replaces it.
 
 ## libvips 8.19 moved to a new import path
 
-The unsuffixed `vips` package binds the latest libvips, which is now 8.19.x. The Go API did not
-change, but the generated C calls do: a project built against libvips 8.18 stops linking once
-`vips` is generated from 8.19, because the new bindings reference functions 8.18 does not export.
-Projects staying on 8.18 import `github.com/cshum/vipsgen/v2/vips818` — same package name, same
-API, generated from 8.18.8.
+The unsuffixed `vips` package binds the latest libvips, which is now 8.19.x. A project built
+against libvips 8.18 stops linking once `vips` is generated from 8.19, because the new bindings
+reference functions 8.18 does not export. Projects staying on 8.18 import
+`github.com/cshum/vipsgen/v2/vips818` — same package name, generated from 8.18.8.
+
+Two methods also change shape, because libvips changed them: `Uhdr2scRGB` is `UHDR2scRGB`, and
+`Project` takes a `*ProjectOptions` for the new combine argument.
 
 ## Further reading
 

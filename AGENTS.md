@@ -68,11 +68,12 @@ reason.
 
 - `./internal/...` runs on every leg, but each leg tests only its own output directory
   (`go test ./${{ matrix.output_dir }}/...`). So a test under `internal/` that imports
-  `v2/vips` drags the 8.18-generated package into the 8.16 and 8.17 legs and fails on headers
+  `v2/vips` drags the 8.19-generated package into the 8.16 and 8.17 legs and fails on headers
   the older libvips does not have - which is why `vips/zero_pins_test.go` sits inside the
   package rather than beside the generator.
-- The consequence is that those pins run on one leg only, against the libvips the exception
-  list was measured on. Behaviour on the other legs is not pinned.
+- The consequence is that those pins run on one leg only, against the libvips the unsuffixed
+  package is generated from. Behaviour on the other legs is not pinned, and a verdict measured
+  on an older line keeps its table row until the pin disagrees.
 - The generated tests count open images, so close what you open.
 - The operation subtests are generated from the same introspection data as the operations: one
   per operation, one per options variant, one per default constructor. They are regenerated,
