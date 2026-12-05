@@ -131,6 +131,12 @@ jobs:
           $(CGO_CFLAGS_ALLOW="-Xpreprocessor") go test -v ./${{ matrix.output_dir }}/... \
             -coverprofile=coverage.out
 
+      - name: Test the raw pixel coordinate limit
+        if: matrix.output_dir == 'vips'
+        env:
+          VIPS_MAX_COORD: "100"
+        run: go test -v -count=1 ./vips -run '^TestImageFromMemoryCopyCoordinateLimit$'
+
       - name: Upload coverage (vips)
         if: matrix.output_dir == 'vips'
         uses: codecov/codecov-action@v5
