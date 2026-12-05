@@ -83,7 +83,7 @@ func generateImageOutputConversions(outputs []introspection.Argument, resultVars
 			continue
 		}
 		if arg.GoType == "*C.VipsImage" {
-			conversionCode.WriteString(fmt.Sprintf("\n%s%sImage := newImageRef(%s, r.format, nil)", indent, arg.GoName, arg.GoName))
+			conversionCode.WriteString(fmt.Sprintf("\n%s%sImage := newImageRef(%s, r.format)", indent, arg.GoName, arg.GoName))
 			resultVars[i] = arg.GoName + "Image"
 		} else if arg.GoType == "[]*C.VipsImage" {
 			conversionCode.WriteString(fmt.Sprintf("\n%s%sImages := convertVipsImagesToImages(%s)", indent, arg.GoName, arg.GoName))
@@ -527,11 +527,6 @@ func generateCreatorMethodBody(op introspection.Operation) string {
 		}
 	}
 
-	var imageRefBuf = "nil"
-	if op.HasBufferInput {
-		imageRefBuf = "buf"
-	}
-
 	var body string
 
 	body = "Startup(nil)\n\t"
@@ -559,24 +554,22 @@ func generateCreatorMethodBody(op introspection.Operation) string {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, %s, %s), nil
+		return newImageRef(vipsImage, %s), nil
 	}
 	`,
 			goFuncNameWithOptions,
 			strings.Join(optionsCallArgs, ", "),
-			imageTypeString,
-			imageRefBuf)
+			imageTypeString)
 	}
 
 	body += fmt.Sprintf(`vipsImage, err := %s(%s)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, %s, %s), nil`,
+	return newImageRef(vipsImage, %s), nil`,
 		goFuncName,
 		strings.Join(callArgs, ", "),
-		imageTypeString,
-		imageRefBuf)
+		imageTypeString)
 
 	return body
 }

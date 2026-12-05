@@ -16,10 +16,7 @@ import (
 
 // Image contains a libvips image and manages its lifecycle.
 type Image struct {
-	// NOTE: We keep a reference to this so that the input buffer is
-	// never garbage collected during processing. Some image loaders use random
-	// access transcoding and therefore need the original buffer to be in memory.
-	buf    []byte
+	buf    []byte // NewImageFromMemory's pixels, which libvips reads without copying
 	image  *C.VipsImage
 	format ImageType
 	lock   sync.Mutex
@@ -54,13 +51,13 @@ func NewAnalyzeload(filename string, options *AnalyzeloadOptions) (*Image, error
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeAnalyze, nil), nil
+		return newImageRef(vipsImage, ImageTypeAnalyze), nil
 	}
 	vipsImage, err := vipsgenAnalyzeload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeAnalyze, nil), nil
+	return newImageRef(vipsImage, ImageTypeAnalyze), nil
 }
 
 // ArrayjoinOptions optional arguments for vips_arrayjoin
@@ -100,13 +97,13 @@ func NewArrayjoin(in []*Image, options *ArrayjoinOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenArrayjoin(convertImagesToVipsImages(in))
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // NewBandjoin vips_bandjoin bandwise join a set of images
@@ -118,7 +115,7 @@ func NewBandjoin(in []*Image) (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // BandrankOptions optional arguments for vips_bandrank
@@ -144,13 +141,13 @@ func NewBandrank(in []*Image, options *BandrankOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenBandrank(convertImagesToVipsImages(in))
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // BlackOptions optional arguments for vips_black
@@ -177,13 +174,13 @@ func NewBlack(width int, height int, options *BlackOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenBlack(width, height)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // CompositeOptions optional arguments for vips_composite
@@ -216,13 +213,13 @@ func NewComposite(in []*Image, mode []BlendMode, options *CompositeOptions) (*Im
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenComposite(convertImagesToVipsImages(in), mode)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // CsvloadOptions optional arguments for vips_csvload
@@ -264,13 +261,13 @@ func NewCsvload(filename string, options *CsvloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeCsv, nil), nil
+		return newImageRef(vipsImage, ImageTypeCsv), nil
 	}
 	vipsImage, err := vipsgenCsvload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeCsv, nil), nil
+	return newImageRef(vipsImage, ImageTypeCsv), nil
 }
 
 // CsvloadSourceOptions optional arguments for vips_csvload_source
@@ -312,13 +309,13 @@ func NewCsvloadSource(source *Source, options *CsvloadSourceOptions) (*Image, er
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeCsv, nil), nil
+		return newImageRef(vipsImage, ImageTypeCsv), nil
 	}
 	vipsImage, err := vipsgenCsvloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeCsv, nil), nil
+	return newImageRef(vipsImage, ImageTypeCsv), nil
 }
 
 // DcrawloadOptions optional arguments for vips_dcrawload
@@ -356,13 +353,13 @@ func NewDcrawload(filename string, options *DcrawloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeDcraw, nil), nil
+		return newImageRef(vipsImage, ImageTypeDcraw), nil
 	}
 	vipsImage, err := vipsgenDcrawload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeDcraw, nil), nil
+	return newImageRef(vipsImage, ImageTypeDcraw), nil
 }
 
 // DcrawloadBufferOptions optional arguments for vips_dcrawload_buffer
@@ -401,13 +398,13 @@ func NewDcrawloadBuffer(buf []byte, options *DcrawloadBufferOptions) (*Image, er
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeDcraw, buf), nil
+		return newImageRef(vipsImage, ImageTypeDcraw), nil
 	}
 	vipsImage, err := vipsgenDcrawloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeDcraw, buf), nil
+	return newImageRef(vipsImage, ImageTypeDcraw), nil
 }
 
 // DcrawloadSourceOptions optional arguments for vips_dcrawload_source
@@ -445,13 +442,13 @@ func NewDcrawloadSource(source *Source, options *DcrawloadSourceOptions) (*Image
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeDcraw, nil), nil
+		return newImageRef(vipsImage, ImageTypeDcraw), nil
 	}
 	vipsImage, err := vipsgenDcrawloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeDcraw, nil), nil
+	return newImageRef(vipsImage, ImageTypeDcraw), nil
 }
 
 // EyeOptions optional arguments for vips_eye
@@ -480,13 +477,13 @@ func NewEye(width int, height int, options *EyeOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenEye(width, height)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // FitsloadOptions optional arguments for vips_fitsload
@@ -516,13 +513,13 @@ func NewFitsload(filename string, options *FitsloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeFits, nil), nil
+		return newImageRef(vipsImage, ImageTypeFits), nil
 	}
 	vipsImage, err := vipsgenFitsload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeFits, nil), nil
+	return newImageRef(vipsImage, ImageTypeFits), nil
 }
 
 // NewFractsurf vips_fractsurf make a fractal surface
@@ -536,7 +533,7 @@ func NewFractsurf(width int, height int, fractalDimension float64) (*Image, erro
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // GaussmatOptions optional arguments for vips_gaussmat
@@ -563,13 +560,13 @@ func NewGaussmat(sigma float64, minAmpl float64, options *GaussmatOptions) (*Ima
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenGaussmat(sigma, minAmpl)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // GaussnoiseOptions optional arguments for vips_gaussnoise
@@ -601,13 +598,13 @@ func NewGaussnoise(width int, height int, options *GaussnoiseOptions) (*Image, e
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenGaussnoise(width, height)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // GifloadOptions optional arguments for vips_gifload
@@ -643,13 +640,13 @@ func NewGifload(filename string, options *GifloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeGif, nil), nil
+		return newImageRef(vipsImage, ImageTypeGif), nil
 	}
 	vipsImage, err := vipsgenGifload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeGif, nil), nil
+	return newImageRef(vipsImage, ImageTypeGif), nil
 }
 
 // GifloadBufferOptions optional arguments for vips_gifload_buffer
@@ -686,13 +683,13 @@ func NewGifloadBuffer(buf []byte, options *GifloadBufferOptions) (*Image, error)
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeGif, buf), nil
+		return newImageRef(vipsImage, ImageTypeGif), nil
 	}
 	vipsImage, err := vipsgenGifloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeGif, buf), nil
+	return newImageRef(vipsImage, ImageTypeGif), nil
 }
 
 // GifloadSourceOptions optional arguments for vips_gifload_source
@@ -728,13 +725,13 @@ func NewGifloadSource(source *Source, options *GifloadSourceOptions) (*Image, er
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeGif, nil), nil
+		return newImageRef(vipsImage, ImageTypeGif), nil
 	}
 	vipsImage, err := vipsgenGifloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeGif, nil), nil
+	return newImageRef(vipsImage, ImageTypeGif), nil
 }
 
 // GreyOptions optional arguments for vips_grey
@@ -759,13 +756,13 @@ func NewGrey(width int, height int, options *GreyOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenGrey(width, height)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // HeifloadOptions optional arguments for vips_heifload
@@ -805,13 +802,13 @@ func NewHeifload(filename string, options *HeifloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeHeif, nil), nil
+		return newImageRef(vipsImage, ImageTypeHeif), nil
 	}
 	vipsImage, err := vipsgenHeifload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeHeif, nil), nil
+	return newImageRef(vipsImage, ImageTypeHeif), nil
 }
 
 // HeifloadBufferOptions optional arguments for vips_heifload_buffer
@@ -852,13 +849,13 @@ func NewHeifloadBuffer(buf []byte, options *HeifloadBufferOptions) (*Image, erro
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeHeif, buf), nil
+		return newImageRef(vipsImage, ImageTypeHeif), nil
 	}
 	vipsImage, err := vipsgenHeifloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeHeif, buf), nil
+	return newImageRef(vipsImage, ImageTypeHeif), nil
 }
 
 // HeifloadSourceOptions optional arguments for vips_heifload_source
@@ -898,13 +895,13 @@ func NewHeifloadSource(source *Source, options *HeifloadSourceOptions) (*Image, 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeHeif, nil), nil
+		return newImageRef(vipsImage, ImageTypeHeif), nil
 	}
 	vipsImage, err := vipsgenHeifloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeHeif, nil), nil
+	return newImageRef(vipsImage, ImageTypeHeif), nil
 }
 
 // IdentityOptions optional arguments for vips_identity
@@ -933,13 +930,13 @@ func NewIdentity(options *IdentityOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenIdentity()
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // Jp2kloadOptions optional arguments for vips_jp2kload
@@ -973,13 +970,13 @@ func NewJp2kload(filename string, options *Jp2kloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeJp2k, nil), nil
+		return newImageRef(vipsImage, ImageTypeJp2k), nil
 	}
 	vipsImage, err := vipsgenJp2kload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeJp2k, nil), nil
+	return newImageRef(vipsImage, ImageTypeJp2k), nil
 }
 
 // Jp2kloadBufferOptions optional arguments for vips_jp2kload_buffer
@@ -1014,13 +1011,13 @@ func NewJp2kloadBuffer(buf []byte, options *Jp2kloadBufferOptions) (*Image, erro
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeJp2k, buf), nil
+		return newImageRef(vipsImage, ImageTypeJp2k), nil
 	}
 	vipsImage, err := vipsgenJp2kloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeJp2k, buf), nil
+	return newImageRef(vipsImage, ImageTypeJp2k), nil
 }
 
 // Jp2kloadSourceOptions optional arguments for vips_jp2kload_source
@@ -1054,13 +1051,13 @@ func NewJp2kloadSource(source *Source, options *Jp2kloadSourceOptions) (*Image, 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeJp2k, nil), nil
+		return newImageRef(vipsImage, ImageTypeJp2k), nil
 	}
 	vipsImage, err := vipsgenJp2kloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeJp2k, nil), nil
+	return newImageRef(vipsImage, ImageTypeJp2k), nil
 }
 
 // JpegloadOptions optional arguments for vips_jpegload
@@ -1098,13 +1095,13 @@ func NewJpegload(filename string, options *JpegloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeJpeg, nil), nil
+		return newImageRef(vipsImage, ImageTypeJpeg), nil
 	}
 	vipsImage, err := vipsgenJpegload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeJpeg, nil), nil
+	return newImageRef(vipsImage, ImageTypeJpeg), nil
 }
 
 // JpegloadBufferOptions optional arguments for vips_jpegload_buffer
@@ -1143,13 +1140,13 @@ func NewJpegloadBuffer(buf []byte, options *JpegloadBufferOptions) (*Image, erro
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeJpeg, buf), nil
+		return newImageRef(vipsImage, ImageTypeJpeg), nil
 	}
 	vipsImage, err := vipsgenJpegloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeJpeg, buf), nil
+	return newImageRef(vipsImage, ImageTypeJpeg), nil
 }
 
 // JpegloadSourceOptions optional arguments for vips_jpegload_source
@@ -1187,13 +1184,13 @@ func NewJpegloadSource(source *Source, options *JpegloadSourceOptions) (*Image, 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeJpeg, nil), nil
+		return newImageRef(vipsImage, ImageTypeJpeg), nil
 	}
 	vipsImage, err := vipsgenJpegloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeJpeg, nil), nil
+	return newImageRef(vipsImage, ImageTypeJpeg), nil
 }
 
 // JxlloadOptions optional arguments for vips_jxlload
@@ -1229,13 +1226,13 @@ func NewJxlload(filename string, options *JxlloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeJxl, nil), nil
+		return newImageRef(vipsImage, ImageTypeJxl), nil
 	}
 	vipsImage, err := vipsgenJxlload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeJxl, nil), nil
+	return newImageRef(vipsImage, ImageTypeJxl), nil
 }
 
 // JxlloadBufferOptions optional arguments for vips_jxlload_buffer
@@ -1272,13 +1269,13 @@ func NewJxlloadBuffer(buf []byte, options *JxlloadBufferOptions) (*Image, error)
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeJxl, buf), nil
+		return newImageRef(vipsImage, ImageTypeJxl), nil
 	}
 	vipsImage, err := vipsgenJxlloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeJxl, buf), nil
+	return newImageRef(vipsImage, ImageTypeJxl), nil
 }
 
 // JxlloadSourceOptions optional arguments for vips_jxlload_source
@@ -1314,13 +1311,13 @@ func NewJxlloadSource(source *Source, options *JxlloadSourceOptions) (*Image, er
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeJxl, nil), nil
+		return newImageRef(vipsImage, ImageTypeJxl), nil
 	}
 	vipsImage, err := vipsgenJxlloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeJxl, nil), nil
+	return newImageRef(vipsImage, ImageTypeJxl), nil
 }
 
 // LogmatOptions optional arguments for vips_logmat
@@ -1347,13 +1344,13 @@ func NewLogmat(sigma float64, minAmpl float64, options *LogmatOptions) (*Image, 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenLogmat(sigma, minAmpl)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // MagickloadOptions optional arguments for vips_magickload
@@ -1391,13 +1388,13 @@ func NewMagickload(filename string, options *MagickloadOptions) (*Image, error) 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeMagick, nil), nil
+		return newImageRef(vipsImage, ImageTypeMagick), nil
 	}
 	vipsImage, err := vipsgenMagickload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeMagick, nil), nil
+	return newImageRef(vipsImage, ImageTypeMagick), nil
 }
 
 // MagickloadBufferOptions optional arguments for vips_magickload_buffer
@@ -1436,13 +1433,13 @@ func NewMagickloadBuffer(buf []byte, options *MagickloadBufferOptions) (*Image, 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeMagick, buf), nil
+		return newImageRef(vipsImage, ImageTypeMagick), nil
 	}
 	vipsImage, err := vipsgenMagickloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeMagick, buf), nil
+	return newImageRef(vipsImage, ImageTypeMagick), nil
 }
 
 // MagickloadSourceOptions optional arguments for vips_magickload_source
@@ -1480,13 +1477,13 @@ func NewMagickloadSource(source *Source, options *MagickloadSourceOptions) (*Ima
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeMagick, nil), nil
+		return newImageRef(vipsImage, ImageTypeMagick), nil
 	}
 	vipsImage, err := vipsgenMagickloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeMagick, nil), nil
+	return newImageRef(vipsImage, ImageTypeMagick), nil
 }
 
 // MaskButterworthOptions optional arguments for vips_mask_butterworth
@@ -1520,13 +1517,13 @@ func NewMaskButterworth(width int, height int, order float64, frequencyCutoff fl
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenMaskButterworth(width, height, order, frequencyCutoff, amplitudeCutoff)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // MaskButterworthBandOptions optional arguments for vips_mask_butterworth_band
@@ -1562,13 +1559,13 @@ func NewMaskButterworthBand(width int, height int, order float64, frequencyCutof
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenMaskButterworthBand(width, height, order, frequencyCutoffX, frequencyCutoffY, radius, amplitudeCutoff)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // MaskButterworthRingOptions optional arguments for vips_mask_butterworth_ring
@@ -1603,13 +1600,13 @@ func NewMaskButterworthRing(width int, height int, order float64, frequencyCutof
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenMaskButterworthRing(width, height, order, frequencyCutoff, amplitudeCutoff, ringwidth)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // MaskFractalOptions optional arguments for vips_mask_fractal
@@ -1641,13 +1638,13 @@ func NewMaskFractal(width int, height int, fractalDimension float64, options *Ma
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenMaskFractal(width, height, fractalDimension)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // MaskGaussianOptions optional arguments for vips_mask_gaussian
@@ -1680,13 +1677,13 @@ func NewMaskGaussian(width int, height int, frequencyCutoff float64, amplitudeCu
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenMaskGaussian(width, height, frequencyCutoff, amplitudeCutoff)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // MaskGaussianBandOptions optional arguments for vips_mask_gaussian_band
@@ -1721,13 +1718,13 @@ func NewMaskGaussianBand(width int, height int, frequencyCutoffX float64, freque
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenMaskGaussianBand(width, height, frequencyCutoffX, frequencyCutoffY, radius, amplitudeCutoff)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // MaskGaussianRingOptions optional arguments for vips_mask_gaussian_ring
@@ -1761,13 +1758,13 @@ func NewMaskGaussianRing(width int, height int, frequencyCutoff float64, amplitu
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenMaskGaussianRing(width, height, frequencyCutoff, amplitudeCutoff, ringwidth)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // MaskIdealOptions optional arguments for vips_mask_ideal
@@ -1799,13 +1796,13 @@ func NewMaskIdeal(width int, height int, frequencyCutoff float64, options *MaskI
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenMaskIdeal(width, height, frequencyCutoff)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // MaskIdealBandOptions optional arguments for vips_mask_ideal_band
@@ -1839,13 +1836,13 @@ func NewMaskIdealBand(width int, height int, frequencyCutoffX float64, frequency
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenMaskIdealBand(width, height, frequencyCutoffX, frequencyCutoffY, radius)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // MaskIdealRingOptions optional arguments for vips_mask_ideal_ring
@@ -1878,13 +1875,13 @@ func NewMaskIdealRing(width int, height int, frequencyCutoff float64, ringwidth 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenMaskIdealRing(width, height, frequencyCutoff, ringwidth)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // MatloadOptions optional arguments for vips_matload
@@ -1914,13 +1911,13 @@ func NewMatload(filename string, options *MatloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeMat, nil), nil
+		return newImageRef(vipsImage, ImageTypeMat), nil
 	}
 	vipsImage, err := vipsgenMatload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeMat, nil), nil
+	return newImageRef(vipsImage, ImageTypeMat), nil
 }
 
 // MatrixloadOptions optional arguments for vips_matrixload
@@ -1950,13 +1947,13 @@ func NewMatrixload(filename string, options *MatrixloadOptions) (*Image, error) 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeMatrix, nil), nil
+		return newImageRef(vipsImage, ImageTypeMatrix), nil
 	}
 	vipsImage, err := vipsgenMatrixload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeMatrix, nil), nil
+	return newImageRef(vipsImage, ImageTypeMatrix), nil
 }
 
 // MatrixloadSourceOptions optional arguments for vips_matrixload_source
@@ -1986,13 +1983,13 @@ func NewMatrixloadSource(source *Source, options *MatrixloadSourceOptions) (*Ima
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeMatrix, nil), nil
+		return newImageRef(vipsImage, ImageTypeMatrix), nil
 	}
 	vipsImage, err := vipsgenMatrixloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeMatrix, nil), nil
+	return newImageRef(vipsImage, ImageTypeMatrix), nil
 }
 
 // NiftiloadOptions optional arguments for vips_niftiload
@@ -2022,13 +2019,13 @@ func NewNiftiload(filename string, options *NiftiloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenNiftiload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // NiftiloadSourceOptions optional arguments for vips_niftiload_source
@@ -2058,13 +2055,13 @@ func NewNiftiloadSource(source *Source, options *NiftiloadSourceOptions) (*Image
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenNiftiloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // OpenexrloadOptions optional arguments for vips_openexrload
@@ -2094,13 +2091,13 @@ func NewOpenexrload(filename string, options *OpenexrloadOptions) (*Image, error
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeOpenexr, nil), nil
+		return newImageRef(vipsImage, ImageTypeOpenexr), nil
 	}
 	vipsImage, err := vipsgenOpenexrload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeOpenexr, nil), nil
+	return newImageRef(vipsImage, ImageTypeOpenexr), nil
 }
 
 // OpenslideloadOptions optional arguments for vips_openslideload
@@ -2140,13 +2137,13 @@ func NewOpenslideload(filename string, options *OpenslideloadOptions) (*Image, e
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeOpenslide, nil), nil
+		return newImageRef(vipsImage, ImageTypeOpenslide), nil
 	}
 	vipsImage, err := vipsgenOpenslideload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeOpenslide, nil), nil
+	return newImageRef(vipsImage, ImageTypeOpenslide), nil
 }
 
 // OpenslideloadSourceOptions optional arguments for vips_openslideload_source
@@ -2186,13 +2183,13 @@ func NewOpenslideloadSource(source *Source, options *OpenslideloadSourceOptions)
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeOpenslide, nil), nil
+		return newImageRef(vipsImage, ImageTypeOpenslide), nil
 	}
 	vipsImage, err := vipsgenOpenslideloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeOpenslide, nil), nil
+	return newImageRef(vipsImage, ImageTypeOpenslide), nil
 }
 
 // PdfloadOptions optional arguments for vips_pdfload
@@ -2241,13 +2238,13 @@ func NewPdfload(filename string, options *PdfloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypePdf, nil), nil
+		return newImageRef(vipsImage, ImageTypePdf), nil
 	}
 	vipsImage, err := vipsgenPdfload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypePdf, nil), nil
+	return newImageRef(vipsImage, ImageTypePdf), nil
 }
 
 // PdfloadBufferOptions optional arguments for vips_pdfload_buffer
@@ -2297,13 +2294,13 @@ func NewPdfloadBuffer(buf []byte, options *PdfloadBufferOptions) (*Image, error)
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypePdf, buf), nil
+		return newImageRef(vipsImage, ImageTypePdf), nil
 	}
 	vipsImage, err := vipsgenPdfloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypePdf, buf), nil
+	return newImageRef(vipsImage, ImageTypePdf), nil
 }
 
 // PdfloadSourceOptions optional arguments for vips_pdfload_source
@@ -2352,13 +2349,13 @@ func NewPdfloadSource(source *Source, options *PdfloadSourceOptions) (*Image, er
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypePdf, nil), nil
+		return newImageRef(vipsImage, ImageTypePdf), nil
 	}
 	vipsImage, err := vipsgenPdfloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypePdf, nil), nil
+	return newImageRef(vipsImage, ImageTypePdf), nil
 }
 
 // PerlinOptions optional arguments for vips_perlin
@@ -2389,13 +2386,13 @@ func NewPerlin(width int, height int, options *PerlinOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenPerlin(width, height)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // PngloadOptions optional arguments for vips_pngload
@@ -2433,13 +2430,13 @@ func NewPngload(filename string, options *PngloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypePng, nil), nil
+		return newImageRef(vipsImage, ImageTypePng), nil
 	}
 	vipsImage, err := vipsgenPngload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypePng, nil), nil
+	return newImageRef(vipsImage, ImageTypePng), nil
 }
 
 // PngloadBufferOptions optional arguments for vips_pngload_buffer
@@ -2478,13 +2475,13 @@ func NewPngloadBuffer(buf []byte, options *PngloadBufferOptions) (*Image, error)
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypePng, buf), nil
+		return newImageRef(vipsImage, ImageTypePng), nil
 	}
 	vipsImage, err := vipsgenPngloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypePng, buf), nil
+	return newImageRef(vipsImage, ImageTypePng), nil
 }
 
 // PngloadSourceOptions optional arguments for vips_pngload_source
@@ -2522,13 +2519,13 @@ func NewPngloadSource(source *Source, options *PngloadSourceOptions) (*Image, er
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypePng, nil), nil
+		return newImageRef(vipsImage, ImageTypePng), nil
 	}
 	vipsImage, err := vipsgenPngloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypePng, nil), nil
+	return newImageRef(vipsImage, ImageTypePng), nil
 }
 
 // PpmloadOptions optional arguments for vips_ppmload
@@ -2558,13 +2555,13 @@ func NewPpmload(filename string, options *PpmloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypePpm, nil), nil
+		return newImageRef(vipsImage, ImageTypePpm), nil
 	}
 	vipsImage, err := vipsgenPpmload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypePpm, nil), nil
+	return newImageRef(vipsImage, ImageTypePpm), nil
 }
 
 // PpmloadBufferOptions optional arguments for vips_ppmload_buffer
@@ -2595,13 +2592,13 @@ func NewPpmloadBuffer(buf []byte, options *PpmloadBufferOptions) (*Image, error)
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypePpm, buf), nil
+		return newImageRef(vipsImage, ImageTypePpm), nil
 	}
 	vipsImage, err := vipsgenPpmloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypePpm, buf), nil
+	return newImageRef(vipsImage, ImageTypePpm), nil
 }
 
 // PpmloadSourceOptions optional arguments for vips_ppmload_source
@@ -2631,13 +2628,13 @@ func NewPpmloadSource(source *Source, options *PpmloadSourceOptions) (*Image, er
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypePpm, nil), nil
+		return newImageRef(vipsImage, ImageTypePpm), nil
 	}
 	vipsImage, err := vipsgenPpmloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypePpm, nil), nil
+	return newImageRef(vipsImage, ImageTypePpm), nil
 }
 
 // QoiloadOptions optional arguments for vips_qoiload
@@ -2667,13 +2664,13 @@ func NewQoiload(filename string, options *QoiloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeQoi, nil), nil
+		return newImageRef(vipsImage, ImageTypeQoi), nil
 	}
 	vipsImage, err := vipsgenQoiload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeQoi, nil), nil
+	return newImageRef(vipsImage, ImageTypeQoi), nil
 }
 
 // QoiloadBufferOptions optional arguments for vips_qoiload_buffer
@@ -2704,13 +2701,13 @@ func NewQoiloadBuffer(buf []byte, options *QoiloadBufferOptions) (*Image, error)
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeQoi, buf), nil
+		return newImageRef(vipsImage, ImageTypeQoi), nil
 	}
 	vipsImage, err := vipsgenQoiloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeQoi, buf), nil
+	return newImageRef(vipsImage, ImageTypeQoi), nil
 }
 
 // QoiloadSourceOptions optional arguments for vips_qoiload_source
@@ -2740,13 +2737,13 @@ func NewQoiloadSource(source *Source, options *QoiloadSourceOptions) (*Image, er
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeQoi, nil), nil
+		return newImageRef(vipsImage, ImageTypeQoi), nil
 	}
 	vipsImage, err := vipsgenQoiloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeQoi, nil), nil
+	return newImageRef(vipsImage, ImageTypeQoi), nil
 }
 
 // RadloadOptions optional arguments for vips_radload
@@ -2776,13 +2773,13 @@ func NewRadload(filename string, options *RadloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeRad, nil), nil
+		return newImageRef(vipsImage, ImageTypeRad), nil
 	}
 	vipsImage, err := vipsgenRadload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeRad, nil), nil
+	return newImageRef(vipsImage, ImageTypeRad), nil
 }
 
 // RadloadBufferOptions optional arguments for vips_radload_buffer
@@ -2813,13 +2810,13 @@ func NewRadloadBuffer(buf []byte, options *RadloadBufferOptions) (*Image, error)
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeRad, buf), nil
+		return newImageRef(vipsImage, ImageTypeRad), nil
 	}
 	vipsImage, err := vipsgenRadloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeRad, buf), nil
+	return newImageRef(vipsImage, ImageTypeRad), nil
 }
 
 // RadloadSourceOptions optional arguments for vips_radload_source
@@ -2849,13 +2846,13 @@ func NewRadloadSource(source *Source, options *RadloadSourceOptions) (*Image, er
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeRad, nil), nil
+		return newImageRef(vipsImage, ImageTypeRad), nil
 	}
 	vipsImage, err := vipsgenRadloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeRad, nil), nil
+	return newImageRef(vipsImage, ImageTypeRad), nil
 }
 
 // RawloadOptions optional arguments for vips_rawload
@@ -2894,13 +2891,13 @@ func NewRawload(filename string, width int, height int, bands int, options *Rawl
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeRaw, nil), nil
+		return newImageRef(vipsImage, ImageTypeRaw), nil
 	}
 	vipsImage, err := vipsgenRawload(filename, width, height, bands)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeRaw, nil), nil
+	return newImageRef(vipsImage, ImageTypeRaw), nil
 }
 
 // SdfOptions optional arguments for vips_sdf
@@ -2934,13 +2931,13 @@ func NewSdf(width int, height int, shape SdfShape, options *SdfOptions) (*Image,
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenSdf(width, height, shape)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // SinesOptions optional arguments for vips_sines
@@ -2972,13 +2969,13 @@ func NewSines(width int, height int, options *SinesOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenSines(width, height)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // NewSum vips_sum sum an array of images
@@ -2990,7 +2987,7 @@ func NewSum(in []*Image) (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // SvgloadOptions optional arguments for vips_svgload
@@ -3033,13 +3030,13 @@ func NewSvgload(filename string, options *SvgloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeSvg, nil), nil
+		return newImageRef(vipsImage, ImageTypeSvg), nil
 	}
 	vipsImage, err := vipsgenSvgload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeSvg, nil), nil
+	return newImageRef(vipsImage, ImageTypeSvg), nil
 }
 
 // SvgloadBufferOptions optional arguments for vips_svgload_buffer
@@ -3083,13 +3080,13 @@ func NewSvgloadBuffer(buf []byte, options *SvgloadBufferOptions) (*Image, error)
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeSvg, buf), nil
+		return newImageRef(vipsImage, ImageTypeSvg), nil
 	}
 	vipsImage, err := vipsgenSvgloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeSvg, buf), nil
+	return newImageRef(vipsImage, ImageTypeSvg), nil
 }
 
 // SvgloadSourceOptions optional arguments for vips_svgload_source
@@ -3132,13 +3129,13 @@ func NewSvgloadSource(source *Source, options *SvgloadSourceOptions) (*Image, er
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeSvg, nil), nil
+		return newImageRef(vipsImage, ImageTypeSvg), nil
 	}
 	vipsImage, err := vipsgenSvgloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeSvg, nil), nil
+	return newImageRef(vipsImage, ImageTypeSvg), nil
 }
 
 // NewSwitch vips_switch find the index of the first non-zero pixel in tests
@@ -3150,7 +3147,7 @@ func NewSwitch(tests []*Image) (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // SystemOptions optional arguments for vips_system
@@ -3180,13 +3177,13 @@ func NewSystem(cmdFormat string, options *SystemOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenSystem(cmdFormat)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // TextOptions optional arguments for vips_text
@@ -3232,13 +3229,13 @@ func NewText(text string, options *TextOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenText(text)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // ThumbnailOptions optional arguments for vips_thumbnail
@@ -3286,13 +3283,13 @@ func NewThumbnail(filename string, width int, options *ThumbnailOptions) (*Image
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), nil), nil
+		return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 	}
 	vipsImage, err := vipsgenThumbnail(filename, width)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), nil), nil
+	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 }
 
 // ThumbnailBufferOptions optional arguments for vips_thumbnail_buffer
@@ -3344,13 +3341,13 @@ func NewThumbnailBuffer(buf []byte, width int, options *ThumbnailBufferOptions) 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), buf), nil
+		return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 	}
 	vipsImage, err := vipsgenThumbnailBuffer(buf, width)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), buf), nil
+	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 }
 
 // ThumbnailSourceOptions optional arguments for vips_thumbnail_source
@@ -3400,13 +3397,13 @@ func NewThumbnailSource(source *Source, width int, options *ThumbnailSourceOptio
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), nil), nil
+		return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 	}
 	vipsImage, err := vipsgenThumbnailSource(source.src, width)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), nil), nil
+	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 }
 
 // TiffloadOptions optional arguments for vips_tiffload
@@ -3449,13 +3446,13 @@ func NewTiffload(filename string, options *TiffloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeTiff, nil), nil
+		return newImageRef(vipsImage, ImageTypeTiff), nil
 	}
 	vipsImage, err := vipsgenTiffload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeTiff, nil), nil
+	return newImageRef(vipsImage, ImageTypeTiff), nil
 }
 
 // TiffloadBufferOptions optional arguments for vips_tiffload_buffer
@@ -3499,13 +3496,13 @@ func NewTiffloadBuffer(buf []byte, options *TiffloadBufferOptions) (*Image, erro
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeTiff, buf), nil
+		return newImageRef(vipsImage, ImageTypeTiff), nil
 	}
 	vipsImage, err := vipsgenTiffloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeTiff, buf), nil
+	return newImageRef(vipsImage, ImageTypeTiff), nil
 }
 
 // TiffloadSourceOptions optional arguments for vips_tiffload_source
@@ -3548,13 +3545,13 @@ func NewTiffloadSource(source *Source, options *TiffloadSourceOptions) (*Image, 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeTiff, nil), nil
+		return newImageRef(vipsImage, ImageTypeTiff), nil
 	}
 	vipsImage, err := vipsgenTiffloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeTiff, nil), nil
+	return newImageRef(vipsImage, ImageTypeTiff), nil
 }
 
 // TonelutOptions optional arguments for vips_tonelut
@@ -3601,13 +3598,13 @@ func NewTonelut(options *TonelutOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenTonelut()
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // UhdrloadOptions optional arguments for vips_uhdrload
@@ -3641,13 +3638,13 @@ func NewUhdrload(filename string, options *UhdrloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUhdr, nil), nil
+		return newImageRef(vipsImage, ImageTypeUhdr), nil
 	}
 	vipsImage, err := vipsgenUhdrload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUhdr, nil), nil
+	return newImageRef(vipsImage, ImageTypeUhdr), nil
 }
 
 // UhdrloadBufferOptions optional arguments for vips_uhdrload_buffer
@@ -3682,13 +3679,13 @@ func NewUhdrloadBuffer(buf []byte, options *UhdrloadBufferOptions) (*Image, erro
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUhdr, buf), nil
+		return newImageRef(vipsImage, ImageTypeUhdr), nil
 	}
 	vipsImage, err := vipsgenUhdrloadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUhdr, buf), nil
+	return newImageRef(vipsImage, ImageTypeUhdr), nil
 }
 
 // UhdrloadSourceOptions optional arguments for vips_uhdrload_source
@@ -3722,13 +3719,13 @@ func NewUhdrloadSource(source *Source, options *UhdrloadSourceOptions) (*Image, 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUhdr, nil), nil
+		return newImageRef(vipsImage, ImageTypeUhdr), nil
 	}
 	vipsImage, err := vipsgenUhdrloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUhdr, nil), nil
+	return newImageRef(vipsImage, ImageTypeUhdr), nil
 }
 
 // VipsloadOptions optional arguments for vips_vipsload
@@ -3758,13 +3755,13 @@ func NewVipsload(filename string, options *VipsloadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeVips, nil), nil
+		return newImageRef(vipsImage, ImageTypeVips), nil
 	}
 	vipsImage, err := vipsgenVipsload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeVips, nil), nil
+	return newImageRef(vipsImage, ImageTypeVips), nil
 }
 
 // VipsloadSourceOptions optional arguments for vips_vipsload_source
@@ -3794,13 +3791,13 @@ func NewVipsloadSource(source *Source, options *VipsloadSourceOptions) (*Image, 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeVips, nil), nil
+		return newImageRef(vipsImage, ImageTypeVips), nil
 	}
 	vipsImage, err := vipsgenVipsloadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeVips, nil), nil
+	return newImageRef(vipsImage, ImageTypeVips), nil
 }
 
 // WebploadOptions optional arguments for vips_webpload
@@ -3839,13 +3836,13 @@ func NewWebpload(filename string, options *WebploadOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeWebp, nil), nil
+		return newImageRef(vipsImage, ImageTypeWebp), nil
 	}
 	vipsImage, err := vipsgenWebpload(filename)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeWebp, nil), nil
+	return newImageRef(vipsImage, ImageTypeWebp), nil
 }
 
 // WebploadBufferOptions optional arguments for vips_webpload_buffer
@@ -3885,13 +3882,13 @@ func NewWebploadBuffer(buf []byte, options *WebploadBufferOptions) (*Image, erro
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeWebp, buf), nil
+		return newImageRef(vipsImage, ImageTypeWebp), nil
 	}
 	vipsImage, err := vipsgenWebploadBuffer(buf)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeWebp, buf), nil
+	return newImageRef(vipsImage, ImageTypeWebp), nil
 }
 
 // WebploadSourceOptions optional arguments for vips_webpload_source
@@ -3930,13 +3927,13 @@ func NewWebploadSource(source *Source, options *WebploadSourceOptions) (*Image, 
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeWebp, nil), nil
+		return newImageRef(vipsImage, ImageTypeWebp), nil
 	}
 	vipsImage, err := vipsgenWebploadSource(source.src)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeWebp, nil), nil
+	return newImageRef(vipsImage, ImageTypeWebp), nil
 }
 
 // WorleyOptions optional arguments for vips_worley
@@ -3965,13 +3962,13 @@ func NewWorley(width int, height int, options *WorleyOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenWorley(width, height)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // XyzOptions optional arguments for vips_xyz
@@ -4004,13 +4001,13 @@ func NewXyz(width int, height int, options *XyzOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenXyz(width, height)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // ZoneOptions optional arguments for vips_zone
@@ -4035,13 +4032,13 @@ func NewZone(width int, height int, options *ZoneOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+		return newImageRef(vipsImage, ImageTypeUnknown), nil
 	}
 	vipsImage, err := vipsgenZone(width, height)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, nil), nil
+	return newImageRef(vipsImage, ImageTypeUnknown), nil
 }
 
 // CICP2scRGBOptions optional arguments for vips_CICP2scRGB
@@ -5104,14 +5101,14 @@ func (r *Image) Copy(options *CopyOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		outImage := newImageRef(out, r.format, nil)
+		outImage := newImageRef(out, r.format)
 		return outImage, nil
 	}
 	out, err := vipsgenCopy(r.image)
 	if err != nil {
 		return nil, err
 	}
-	outImage := newImageRef(out, r.format, nil)
+	outImage := newImageRef(out, r.format)
 	return outImage, nil
 }
 
@@ -5778,7 +5775,7 @@ func (r *Image) FillNearest() (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	outImage := newImageRef(out, r.format, nil)
+	outImage := newImageRef(out, r.format)
 	return outImage, nil
 }
 
@@ -7641,14 +7638,14 @@ func (r *Image) Linecache(options *LinecacheOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		outImage := newImageRef(out, r.format, nil)
+		outImage := newImageRef(out, r.format)
 		return outImage, nil
 	}
 	out, err := vipsgenLinecache(r.image)
 	if err != nil {
 		return nil, err
 	}
-	outImage := newImageRef(out, r.format, nil)
+	outImage := newImageRef(out, r.format)
 	return outImage, nil
 }
 
@@ -8787,8 +8784,8 @@ func (r *Image) Profile() (*Image, *Image, error) {
 	if err != nil {
 		return nil, nil, err
 	}
-	columnsImage := newImageRef(columns, r.format, nil)
-	rowsImage := newImageRef(rows, r.format, nil)
+	columnsImage := newImageRef(columns, r.format)
+	rowsImage := newImageRef(rows, r.format)
 	return columnsImage, rowsImage, nil
 }
 
@@ -8812,16 +8809,16 @@ func (r *Image) Project(options *ProjectOptions) (*Image, *Image, error) {
 		if err != nil {
 			return nil, nil, err
 		}
-		columnsImage := newImageRef(columns, r.format, nil)
-		rowsImage := newImageRef(rows, r.format, nil)
+		columnsImage := newImageRef(columns, r.format)
+		rowsImage := newImageRef(rows, r.format)
 		return columnsImage, rowsImage, nil
 	}
 	columns, rows, err := vipsgenProject(r.image)
 	if err != nil {
 		return nil, nil, err
 	}
-	columnsImage := newImageRef(columns, r.format, nil)
-	rowsImage := newImageRef(rows, r.format, nil)
+	columnsImage := newImageRef(columns, r.format)
+	rowsImage := newImageRef(rows, r.format)
 	return columnsImage, rowsImage, nil
 }
 
@@ -9747,14 +9744,14 @@ func (r *Image) Sequential(options *SequentialOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		outImage := newImageRef(out, r.format, nil)
+		outImage := newImageRef(out, r.format)
 		return outImage, nil
 	}
 	out, err := vipsgenSequential(r.image)
 	if err != nil {
 		return nil, err
 	}
-	outImage := newImageRef(out, r.format, nil)
+	outImage := newImageRef(out, r.format)
 	return outImage, nil
 }
 
@@ -10467,14 +10464,14 @@ func (r *Image) Tilecache(options *TilecacheOptions) (*Image, error) {
 		if err != nil {
 			return nil, err
 		}
-		outImage := newImageRef(out, r.format, nil)
+		outImage := newImageRef(out, r.format)
 		return outImage, nil
 	}
 	out, err := vipsgenTilecache(r.image)
 	if err != nil {
 		return nil, err
 	}
-	outImage := newImageRef(out, r.format, nil)
+	outImage := newImageRef(out, r.format)
 	return outImage, nil
 }
 
@@ -11198,7 +11195,7 @@ func NewImageFromSource(s *Source, options *LoadOptions) (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), nil), nil
+	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 }
 
 // NewImageFromBuffer vips_image_new_from_buffer loads an image buffer and creates a new Image
@@ -11207,11 +11204,14 @@ func NewImageFromBuffer(buf []byte, options *LoadOptions) (*Image, error) {
 	if options == nil {
 		options = DefaultLoadOptions()
 	}
+	if len(buf) == 0 {
+		return nil, fmt.Errorf("vips: buffer is empty")
+	}
 	vipsImage, err := vipsgenImageFromBuffer(buf, options)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), buf), nil
+	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 }
 
 // NewImageFromFile vips_image_new_from_file loads an image from file and creates a new Image
@@ -11224,22 +11224,39 @@ func NewImageFromFile(file string, options *LoadOptions) (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), nil), nil
+	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 }
 
-// NewImageFromMemory vips_image_new_from_memory loads a raw RGB/RGBA image buffer and creates a new Image
+// NewImageFromMemory creates an image from raw 8-bit pixels without copying them.
+//
+// buf has the layout NewImageFromMemoryCopy describes, and may be longer than needed.
+// libvips keeps reading buf until this image and every image made from it are closed.
+// Until then, keep a reference to buf and do not change it, or the output can come
+// out corrupted or the program can crash. When that is hard to guarantee, use
+// NewImageFromMemoryCopy.
 func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
 	Startup(nil)
+	if len(buf) == 0 {
+		return nil, fmt.Errorf("vips: buffer is empty")
+	}
 	vipsImage, err := vipsgenImageFromMemory(buf, width, height, bands)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, ImageTypeUnknown, buf), nil
+	img := newImageRef(vipsImage, ImageTypeUnknown)
+	img.buf = buf
+	return img, nil
 }
 
-// NewImageFromMemoryCopy copies a tightly packed, interleaved 8-bit pixel buffer
-// into memory owned by libvips. The buffer must contain exactly width*height*bands
-// bytes and may be reused as soon as this function returns.
+// NewImageFromMemoryCopy creates an image from raw 8-bit pixels, copying them. Use it
+// unless the copy is too costly; then see NewImageFromMemory.
+//
+// buf holds exactly width*height*bands bytes, row by row from the top, with each
+// pixel's bands side by side: RGBRGB... for 3 bands, RGBARGBA... for 4, one byte per
+// pixel for 1. You can reuse or drop buf as soon as this returns.
+//
+// The image is tagged multiband rather than sRGB. To mark it sRGB, call
+// Copy(&CopyOptions{Interpretation: InterpretationSrgb}) on it.
 func NewImageFromMemoryCopy(buf []byte, width, height, bands int) (*Image, error) {
 	if width <= 0 || height <= 0 || bands <= 0 ||
 		width > math.MaxInt32 || height > math.MaxInt32 || bands > math.MaxInt32 {
@@ -11263,7 +11280,7 @@ func NewImageFromMemoryCopy(buf []byte, width, height, bands int) (*Image, error
 		clearImage(out)
 		return nil, fmt.Errorf("vips: raw image dimensions %dx%dx%d exceed native limits", width, height, bands)
 	}
-	return newImageRef(out, ImageTypeUnknown, nil), nil
+	return newImageRef(out, ImageTypeUnknown), nil
 }
 
 // WriteToMemory vips_image_write_to_memory writes the image to a raw pixel byte slice.
@@ -11272,11 +11289,10 @@ func (r *Image) WriteToMemory() ([]byte, error) {
 	return vipsgenImageWriteToMemory(r.image)
 }
 
-func newImageRef(vipsImage *C.VipsImage, format ImageType, buf []byte) *Image {
+func newImageRef(vipsImage *C.VipsImage, format ImageType) *Image {
 	imageRef := &Image{
 		image:  vipsImage,
 		format: format,
-		buf:    buf,
 	}
 	log("vipsgen", LogLevelDebug, fmt.Sprintf("created imageRef %p", imageRef))
 	return imageRef
@@ -11412,7 +11428,7 @@ func (r *Image) GetImage(name string) (*Image, error) {
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(img, ImageTypeUnknown, nil), nil
+	return newImageRef(img, ImageTypeUnknown), nil
 }
 
 // SetImage vips_image_set_image sets an image metadata field
@@ -11442,7 +11458,7 @@ func (r *Image) Gainmap() (*Image, bool) {
 	if gainmap == nil {
 		return nil, false
 	}
-	return newImageRef(gainmap, ImageTypeJpeg, nil), true
+	return newImageRef(gainmap, ImageTypeJpeg), true
 }
 
 // SetGainmap vips_image_set_image attaches a processed gain map, which

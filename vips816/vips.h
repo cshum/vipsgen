@@ -867,6 +867,9 @@ int vipsgen_image_new_from_source(VipsSourceCustom *source, VipsImage **out);
 int vipsgen_image_new_from_source_with_option(VipsSourceCustom *source, VipsImage **out, const char *option_string);
 int vipsgen_image_new_from_file(const char *name, VipsImage **out);
 int vipsgen_image_new_from_file_with_option(const char *name, VipsImage **out, const char *option_string);
+// Buffer loaders pass libvips a copy, freed when the loaded image closes.
+void *vipsgen_copy_buffer(const void *buf, size_t len);
+int vipsgen_own_buffer(int result, VipsImage **out, void *copy);
 int vipsgen_image_new_from_buffer(const void *buf, size_t len, VipsImage **out);
 int vipsgen_image_new_from_buffer_with_option(const void *buf, size_t len, VipsImage **out, const char *option_string);
 int vipsgen_image_new_from_memory(const void *buf, size_t len, int width, int height, int bands, VipsImage **out);

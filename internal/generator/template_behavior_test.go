@@ -51,7 +51,7 @@ func TestGenerateImageMethodBodyImageOutputsSnapshot(t *testing.T) {
 	}
 
 	got := generateImageMethodBody(op)
-	want := "if options != nil {\n\t\tout, flags, err := vipsgenBlendWithOptions(r.image, alpha, options.Mode)\n\t\tif err != nil {\n\t\t\treturn nil, 0, err\n\t\t}\n\t\toutImage := newImageRef(out, r.format, nil)\n\t\treturn outImage, flags, nil\n\t}\n\tout, flags, err := vipsgenBlend(r.image, alpha)\n\tif err != nil {\n\t\treturn nil, 0, err\n\t}\n\toutImage := newImageRef(out, r.format, nil)\n\treturn outImage, flags, nil"
+	want := "if options != nil {\n\t\tout, flags, err := vipsgenBlendWithOptions(r.image, alpha, options.Mode)\n\t\tif err != nil {\n\t\t\treturn nil, 0, err\n\t\t}\n\t\toutImage := newImageRef(out, r.format)\n\t\treturn outImage, flags, nil\n\t}\n\tout, flags, err := vipsgenBlend(r.image, alpha)\n\tif err != nil {\n\t\treturn nil, 0, err\n\t}\n\toutImage := newImageRef(out, r.format)\n\treturn outImage, flags, nil"
 
 	if got != want {
 		t.Fatalf("unexpected image outputs method body\n got: %q\nwant: %q", got, want)
@@ -125,7 +125,7 @@ func TestGenerateCreatorMethodBodyBufferInputSnapshot(t *testing.T) {
 	}
 
 	got := generateCreatorMethodBody(op)
-	want := "Startup(nil)\n\tif len(buf) == 0 {\n\t\treturn nil, fmt.Errorf(\"jpegload_buffer: buffer is empty\")\n\t}\n\tif options != nil {\n\t\tvipsImage, err := vipsgenJpegloadBufferWithOptions(buf, options.Shrink, &options.Pages)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\treturn newImageRef(vipsImage, ImageTypeJpeg, buf), nil\n\t}\n\tvipsImage, err := vipsgenJpegloadBuffer(buf)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn newImageRef(vipsImage, ImageTypeJpeg, buf), nil"
+	want := "Startup(nil)\n\tif len(buf) == 0 {\n\t\treturn nil, fmt.Errorf(\"jpegload_buffer: buffer is empty\")\n\t}\n\tif options != nil {\n\t\tvipsImage, err := vipsgenJpegloadBufferWithOptions(buf, options.Shrink, &options.Pages)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\treturn newImageRef(vipsImage, ImageTypeJpeg), nil\n\t}\n\tvipsImage, err := vipsgenJpegloadBuffer(buf)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn newImageRef(vipsImage, ImageTypeJpeg), nil"
 
 	if got != want {
 		t.Fatalf("unexpected creator method body\n got: %q\nwant: %q", got, want)
@@ -198,7 +198,7 @@ func TestGenerateCFunctionImplementationBufferLoadWithOptionsSnapshot(t *testing
 	}
 
 	got := generateCFunctionImplementation(op)
-	want := "int vipsgen_jpegload_buffer(void* buf, size_t len, VipsImage** out) {\n    return vips_jpegload_buffer(buf, len, out, NULL);\n}\n\nint vipsgen_jpegload_buffer_with_options(void* buf, size_t len, VipsImage** out, int shrink, int* pages) {\n    VipsOperation *operation = vips_operation_new(\"jpegload_buffer\");\n    if (!operation) return 1;\n    VipsBlob *blob = vips_blob_new(NULL, buf, len);\n    if (!blob) { g_object_unref(operation); return 1; }\n    if (\n        vips_object_set(VIPS_OBJECT(operation), \"buffer\", blob, NULL) ||\n        vipsgen_set_int(operation, \"shrink\", shrink)\n    ) {\n        vips_area_unref((VipsArea *)blob);\n        g_object_unref(operation);\n        return 1;\n    }\n    vips_area_unref((VipsArea *)blob);\n    int result = vipsgen_operation_execute(operation, \"out\", out, \"pages\", pages, NULL);\n    return result;\n}"
+	want := "int vipsgen_jpegload_buffer(void* buf, size_t len, VipsImage** out) {\n    void *copy = vipsgen_copy_buffer(buf, len);\n    if (!copy) return 1;\n    return vipsgen_own_buffer(vips_jpegload_buffer(copy, len, out, NULL), out, copy);\n}\n\nint vipsgen_jpegload_buffer_with_options(void* buf, size_t len, VipsImage** out, int shrink, int* pages) {\n    VipsOperation *operation = vips_operation_new(\"jpegload_buffer\");\n    if (!operation) return 1;\n    VipsBlob *blob = vips_blob_copy(buf, len);\n    if (!blob) { g_object_unref(operation); return 1; }\n    if (\n        vips_object_set(VIPS_OBJECT(operation), \"buffer\", blob, NULL) ||\n        vipsgen_set_int(operation, \"shrink\", shrink)\n    ) {\n        vips_area_unref((VipsArea *)blob);\n        g_object_unref(operation);\n        return 1;\n    }\n    vips_area_unref((VipsArea *)blob);\n    int result = vipsgen_operation_execute(operation, \"out\", out, \"pages\", pages, NULL);\n    return result;\n}"
 
 	if got != want {
 		t.Fatalf("unexpected C function implementation\n got: %q\nwant: %q", got, want)

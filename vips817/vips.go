@@ -6434,7 +6434,7 @@ func vipsgenImageWriteToMemory(in *C.VipsImage) ([]byte, error) {
 		return nil, handleVipsError()
 	}
 	defer C.free(buf)
-	return C.GoBytes(buf, C.int(bufSize)), nil
+	return copyCBytes(buf, uint64(bufSize))
 }
 
 func vipsHasAlpha(in *C.VipsImage) bool {
@@ -6536,7 +6536,7 @@ func vipsImageGetBlob(in *C.VipsImage, name string) ([]byte, error) {
 		return nil, handleVipsError()
 	}
 	// A copy only: the image owns the buffer.
-	return C.GoBytes(bufPtr, C.int(dataLength)), nil
+	return copyCBytes(bufPtr, uint64(dataLength))
 }
 
 func vipsImageSetBlob(in *C.VipsImage, name string, data []byte) {
@@ -6578,8 +6578,8 @@ func vipsGetICCProfile(in *C.VipsImage) ([]byte, bool) {
 	if int(C.vips_image_get_blob(in, cachedCString(C.VIPS_META_ICC_NAME), &bufPtr, &dataLength)) != 0 {
 		return nil, false
 	}
-	buf := C.GoBytes(bufPtr, C.int(dataLength))
-	return buf, buf != nil
+	buf, err := copyCBytes(bufPtr, uint64(dataLength))
+	return buf, err == nil
 }
 
 func vipsRemoveICCProfile(in *C.VipsImage) bool {

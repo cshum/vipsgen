@@ -148,6 +148,12 @@ var cWrapperPrelude = map[string]string{
 	"draw_mask": "    if (vips_image_wio_input(mask)) return -1;\n",
 }
 
+// isBufferLoad reports an operation that decodes a buffer. libvips reads it lazily, so
+// the wrappers pass a copy libvips owns.
+func isBufferLoad(op introspection.Operation) bool {
+	return strings.Contains(op.Name, "load_buffer") || op.Name == "thumbnail_buffer"
+}
+
 // generateCFunctionImplementation generates C implementations for vips operations
 func generateCFunctionImplementation(op introspection.Operation) string {
 	var result strings.Builder
@@ -160,12 +166,21 @@ func generateCFunctionImplementation(op introspection.Operation) string {
 		result.WriteString(" {\n")
 		result.WriteString(cWrapperPrelude[op.Name])
 
-		result.WriteString(fmt.Sprintf("    return vips_%s(", op.Name))
+		bufferLoad := isBufferLoad(op)
+		if bufferLoad {
+			result.WriteString("    void *copy = vipsgen_copy_buffer(buf, len);\n")
+			result.WriteString("    if (!copy) return 1;\n")
+			result.WriteString(fmt.Sprintf("    return vipsgen_own_buffer(vips_%s(", op.Name))
+		} else {
+			result.WriteString(fmt.Sprintf("    return vips_%s(", op.Name))
+		}
 		for i, arg := range op.Arguments {
 			if i > 0 {
 				result.WriteString(", ")
 			}
-			if arg.IsSource {
+			if bufferLoad && arg.Name == "buf" {
+				result.WriteString("copy")
+			} else if arg.IsSource {
 				result.WriteString("(VipsSource*) " + arg.Name)
 			} else if arg.IsTarget {
 				result.WriteString("(VipsTarget*) " + arg.Name)
@@ -173,7 +188,11 @@ func generateCFunctionImplementation(op introspection.Operation) string {
 				result.WriteString(arg.Name)
 			}
 		}
-		result.WriteString(", NULL);\n}")
+		if bufferLoad {
+			result.WriteString(", NULL), out, copy);\n}")
+		} else {
+			result.WriteString(", NULL);\n}")
+		}
 	}
 
 	supportedOptionalOutputs := getSupportedOptionalOutputs(op)
@@ -184,11 +203,11 @@ func generateCFunctionImplementation(op introspection.Operation) string {
 		result.WriteString(fmt.Sprintf("    VipsOperation *operation = vips_operation_new(\"%s\");\n", op.Name))
 		result.WriteString("    if (!operation) return 1;\n")
 
-		isBufferLoadOperation := strings.Contains(op.Name, "load_buffer") || op.Name == "thumbnail_buffer"
+		isBufferLoadOperation := isBufferLoad(op)
 		isBufferSaveOperation := strings.Contains(op.Name, "save_buffer")
 
 		if isBufferLoadOperation {
-			result.WriteString("    VipsBlob *blob = vips_blob_new(NULL, buf, len);\n")
+			result.WriteString("    VipsBlob *blob = vips_blob_copy(buf, len);\n")
 			result.WriteString("    if (!blob) { g_object_unref(operation); return 1; }\n")
 		}
 
