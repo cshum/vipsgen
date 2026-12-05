@@ -146,7 +146,7 @@ func TestGenerateGoFunctionBodySingleScalarOutputSnapshot(t *testing.T) {
 	}
 
 	got := generateGoFunctionBody(op, false)
-	want := "// vipsgenAvg \nfunc vipsgenAvg(in *C.VipsImage) (float64, error) {\n\tvar out float64\n\tcout := new(C.double)\n\tif err := C.vipsgen_avg(in, cout); err != 0 {\n\t\treturn 0, handleVipsError()\n\t}\n\tout = float64(*cout)\n\treturn out, nil\n}"
+	want := "// vipsgenAvg \nfunc vipsgenAvg(in *C.VipsImage) (float64, error) {\n\tif in == nil {\n\t\treturn 0, ErrImageClosed\n\t}\n\tvar out float64\n\tcout := new(C.double)\n\tif err := C.vipsgen_avg(in, cout); err != 0 {\n\t\treturn 0, handleVipsError()\n\t}\n\tout = float64(*cout)\n\treturn out, nil\n}"
 
 	if got != want {
 		t.Fatalf("unexpected go wrapper body\n got: %q\nwant: %q", got, want)

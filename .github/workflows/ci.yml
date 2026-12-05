@@ -52,8 +52,6 @@ jobs:
         with:
           path: vips-${{ matrix.vips_version }}
           key: ${{ runner.os }}-24.04-vips-introspection-${{ env.V }}-${{ matrix.vips_version }}-uhdr-${{ matrix.ultrahdr }}
-          restore-keys: |
-            ${{ runner.os }}-24.04-vips-introspection-${{ env.V }}-
 
       - name: Build libvips from source
         run: |
