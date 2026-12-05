@@ -112,9 +112,7 @@ func TestHandleSpecialCases(t *testing.T) {
 	})
 }
 
-// TestEnumValueGoNames pins how C enum values become Go constants: the type's own
-// spelling, a shared prefix that differs from the type name, and the released
-// names (BandFormat, PCS, Foreign) that must not move.
+// TestEnumValueGoNames pins the new CICP names and the released ones that must not move.
 func TestEnumValueGoNames(t *testing.T) {
 	for _, c := range []struct {
 		typeName  string

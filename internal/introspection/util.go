@@ -68,7 +68,7 @@ func enumValueGoNames(typeName string, isForeign bool, cNames []string) []string
 	names := make([]string, len(cNames))
 	for i, cName := range cNames {
 		name := formatEnumValueName(typeName, cName, prefix)
-		// For "Foreign" types, strip the "Foreign" prefix from the values
+		// Foreign types drop "Foreign" from their values.
 		if isForeign && strings.HasPrefix(name, "Foreign") {
 			name = strings.TrimPrefix(name, "Foreign")
 		}
@@ -77,9 +77,8 @@ func enumValueGoNames(typeName string, isForeign bool, cNames []string) []string
 	return names
 }
 
-// sharedValuePrefix returns the words every C value name starts with, up to and
-// including the last shared underscore: VIPS_CICP_MATRIX_ for VIPS_CICP_MATRIX_RGB
-// and VIPS_CICP_MATRIX_BT709.
+// sharedValuePrefix returns the prefix all values share, up to an underscore:
+// VIPS_CICP_MATRIX_ for VIPS_CICP_MATRIX_RGB and VIPS_CICP_MATRIX_BT709.
 func sharedValuePrefix(cNames []string) string {
 	if len(cNames) < 2 {
 		return ""
@@ -93,21 +92,17 @@ func sharedValuePrefix(cNames []string) string {
 	return prefix[:strings.LastIndex(prefix, "_")+1]
 }
 
-// releasedEnumSpelling keeps the spelling of enum values already released under
-// a type whose name is an acronym: PcsLab, not PCSLab.
+// releasedEnumSpelling keeps released names as they shipped: PcsLab, not PCSLab.
 var releasedEnumSpelling = map[string]string{
 	"PCS": "Pcs",
 }
 
-// formatEnumValueName converts a C enum value name to a Go name. prefix is the
-// part of the C name every value of the enum shares.
+// formatEnumValueName converts a C enum value name to a Go name.
 func formatEnumValueName(typeName, valueName, prefix string) string {
 	// Convert to CamelCase
 	camelValue := snakeToCamel(strings.ToLower(valueName))
 
-	// The value already spells "Vips" + typeName or "VipsForeign" + typeName:
-	// keep the rest, under the type's own spelling unless a released name
-	// fixed another one.
+	// The value starts with the type name: respell it as the type does.
 	lowerCamelValue := strings.ToLower(camelValue)
 	lowerTypeName := strings.ToLower(typeName)
 	for _, lead := range []string{"vips", "vipsforeign"} {
@@ -120,8 +115,7 @@ func formatEnumValueName(typeName, valueName, prefix string) string {
 		}
 	}
 
-	// The values share a prefix other than the type name, such as
-	// VIPS_CICP_MATRIX_ on CICPMatrixCoefficients: drop it for the type name.
+	// Swap a shared prefix that isn't the type name, like VIPS_CICP_MATRIX_, for it.
 	if len(prefix) > len("VIPS_") && strings.HasPrefix(valueName, prefix) {
 		return typeName + snakeToCamel(strings.ToLower(strings.TrimPrefix(valueName, prefix)))
 	}
