@@ -191,6 +191,17 @@ image, err := vips.NewJpegloadSource(source, &vips.JpegloadSourceOptions{
 })
 ```
 
+**Raw pixels** — [`NewImageFromMemoryCopy`](https://pkg.go.dev/github.com/cshum/vipsgen/v2/vips#NewImageFromMemoryCopy) copies the bytes, so the slice can be reused or dropped right away:
+
+```go
+pixels := make([]byte, width*height*3) // RGB, one byte per band
+image, err := vips.NewImageFromMemoryCopy(pixels, width, height, 3)
+```
+
+[`NewImageFromMemory`](https://pkg.go.dev/github.com/cshum/vipsgen/v2/vips#NewImageFromMemory) skips the copy, but libvips then reads `pixels` for as long as the image, or any image derived from it, is open. Keep the slice unchanged and reachable until all of them are closed.
+
+Encoded buffers need no such care: `NewImageFromBuffer` and the `*loadBuffer` loaders hand libvips its own copy.
+
 ## Working with Animated Images
 
 libvips represents multi-frame images (animated GIF, WebP) as a single vertically stacked image where each frame occupies one page of height `PageHeight`. vipsgen exposes the page metadata and provides dedicated helpers for operations that must process each frame individually.

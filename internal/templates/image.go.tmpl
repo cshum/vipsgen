@@ -161,11 +161,15 @@ func NewImageFromBuffer(buf []byte, options *LoadOptions) (*Image, error) {
 	if options == nil {
 		options = DefaultLoadOptions()
 	}
+	if len(buf) == 0 {
+		return nil, fmt.Errorf("vips: buffer is empty")
+	}
 	vipsImage, err := vipsgenImageFromBuffer(buf, options)
 	if err != nil {
 		return nil, err
 	}
-	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), buf), nil
+	// libvips decodes from its own copy of buf, so the image need not pin it.
+	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage), nil), nil
 }
 
 // NewImageFromFile vips_image_new_from_file loads an image from file and creates a new Image
@@ -182,8 +186,15 @@ func NewImageFromFile(file string, options *LoadOptions) (*Image, error) {
 }
 
 // NewImageFromMemory vips_image_new_from_memory loads a raw RGB/RGBA image buffer and creates a new Image
+//
+// buf is not copied. libvips reads it for as long as this image or any image derived
+// from it is open, so keep buf unchanged and reachable until all of them are closed.
+// NewImageFromMemoryCopy copies buf instead.
 func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
 	Startup(nil)
+	if len(buf) == 0 {
+		return nil, fmt.Errorf("vips: buffer is empty")
+	}
 	vipsImage, err := vipsgenImageFromMemory(buf, width, height, bands)
 	if err != nil {
 		return nil, err

@@ -527,10 +527,8 @@ func generateCreatorMethodBody(op introspection.Operation) string {
 		}
 	}
 
+	// The C wrapper hands libvips a copy of buf, so the image need not pin it.
 	var imageRefBuf = "nil"
-	if op.HasBufferInput {
-		imageRefBuf = "buf"
-	}
 
 	var body string
 
