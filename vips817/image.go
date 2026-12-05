@@ -16,10 +16,6 @@ import (
 )
 
 // Image contains a libvips image and manages its lifecycle.
-//
-// Methods that only read an Image are safe to call from several goroutines. A method
-// that changes it, such as an operation or a setter, must not run at the same time as
-// any other method on the same Image.
 type Image struct {
 	buf    []byte // NewImageFromMemory's pixels, which libvips reads without copying
 	image  *C.VipsImage
