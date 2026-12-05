@@ -1,6 +1,7 @@
 package generator
 
 import (
+	"fmt"
 	"sort"
 
 	"github.com/cshum/vipsgen/v2/internal/introspection"
@@ -13,13 +14,15 @@ var enumValueNames = map[string]map[int]string{}
 
 // TemplateData holds all data needed by any template
 type TemplateData struct {
-	VipsVersion    string
-	Operations     []introspection.Operation
-	EnumTypes      []introspection.EnumTypeInfo
-	ImageTypes     []introspection.ImageTypeInfo
-	IncludeTest    bool
-	Coverage       []CoverageCase
-	OptionDefaults []string
+	VipsVersion string
+	// VipsMajor and VipsMinor are parsed from VipsVersion, for the header's build guard.
+	VipsMajor, VipsMinor int
+	Operations           []introspection.Operation
+	EnumTypes            []introspection.EnumTypeInfo
+	ImageTypes           []introspection.ImageTypeInfo
+	IncludeTest          bool
+	Coverage             []CoverageCase
+	OptionDefaults       []string
 	// LoaderImageTypes is ImageTypes ordered longest name first, for the loader
 	// prefix match: "matrixload" starts with both "matrix" and "mat", and only the
 	// longer name is the truth.
@@ -53,8 +56,13 @@ func NewTemplateData(
 		enumValueNames[et.GoName] = values
 	}
 
+	var major, minor int
+	fmt.Sscanf(vipsVersion, "%d.%d", &major, &minor)
+
 	return &TemplateData{
 		VipsVersion:      vipsVersion,
+		VipsMajor:        major,
+		VipsMinor:        minor,
 		Operations:       operations,
 		EnumTypes:        enumTypes,
 		ImageTypes:       imageTypes,

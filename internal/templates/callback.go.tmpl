@@ -6,7 +6,6 @@ package vips
 import "C"
 import (
 	"io"
-	"reflect"
 	"unsafe"
 )
 
@@ -28,12 +27,7 @@ func goSourceRead(
 	if source.reader == nil {
 		return -1
 	}
-	sh := &reflect.SliceHeader{
-		Data: uintptr(buffer),
-		Len:  int(size),
-		Cap:  int(size),
-	}
-	buf := *(*[]byte)(unsafe.Pointer(sh))
+	buf := unsafe.Slice((*byte)(buffer), int(size))
 	n, err := source.reader.Read(buf)
 	if err == io.EOF {
 		return C.longlong(n)
@@ -84,12 +78,7 @@ func goTargetWrite(
 	if target.writer == nil {
 		return -1
 	}
-	sh := &reflect.SliceHeader{
-		Data: uintptr(buffer),
-		Len:  int(size),
-		Cap:  int(size),
-	}
-	buf := *(*[]byte)(unsafe.Pointer(sh))
+	buf := unsafe.Slice((*byte)(buffer), int(size))
 	n, err := target.writer.Write(buf)
 	if err != nil {
 		if target.err == nil {

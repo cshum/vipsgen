@@ -47,7 +47,7 @@ All operations take their required arguments directly as Go arguments, and their
 - An options struct needs only the fields you want to change: a pointer field left `nil` leaves
   the option to libvips, and `vips.Ptr(v)` passes the value.
 - See [examples](https://github.com/cshum/vipsgen/blob/main/examples/README.md) for usage patterns, and
-  [MIGRATION.md](MIGRATION.md) if you are upgrading from v1.
+  [MIGRATION.md](MIGRATION.md) if you are upgrading from v1 or v2.1.
 
 
 ```go

@@ -1,3 +1,36 @@
+# Upgrading to v2.2
+
+## libvips 8.18 moved to `vips818`
+
+The unsuffixed `vips` package now binds libvips 8.19. Built against libvips 8.18, it stops
+with an error saying the package needs libvips 8.19. Projects staying on 8.18 import
+`github.com/cshum/vipsgen/v2/vips818` instead: same package name and API as `vips` in v2.1.
+
+Two methods change shape in the 8.19 `vips`, because libvips changed them: `Uhdr2scRGB` is
+`UHDR2scRGB`, and `Project` takes a `*ProjectOptions` for the new combine argument.
+
+Some calls keep their signature but return different pixels, because libvips 8.19 changed
+what they do:
+
+- `NewDcrawload` and its buffer and source forms load 16 bits per band by default, tagged as
+  CICP Linear Rec.2020. Code that expected 8-bit sRGB from a RAW file converts it first.
+- `NewSvgload`: `Dpi` scales only the DPI, and `Scale` only the output dimensions.
+- PNG gains APNG: `NewPngload` reads animation frames through `N` and `Page`, and the PNG
+  savers write animated images.
+
+The libvips [ChangeLog](https://github.com/libvips/libvips/blob/v8.19.0/ChangeLog) lists the rest.
+
+## Buffer loads copy their input
+
+Every package changes here. Loading from a `[]byte` (`NewImageFromBuffer`, the
+`New*loadBuffer` functions, `NewThumbnailBuffer`) hands libvips a copy, so the slice can be
+reused or dropped as soon as the call returns. Before, libvips could read the slice after Go
+had freed it. The copy costs memory equal to the input's size until the image closes.
+
+An empty buffer now returns an error from `NewImageFromBuffer` and `NewImageFromMemory`
+instead of panicking. `NewImageFromMemory` also rejects dimensions that need more bytes than
+the buffer holds or do not fit a C int.
+
 # Migrating from v1 to v2
 
 v2 changes how an optional argument is passed. Three breaking changes:
@@ -118,27 +151,6 @@ v1 carried `pointer.Save/Restore/Unref/Clear` to pass a Go object through C
 as an index. The generated code uses `cgo.Handle`, which does the same job in the runtime, so the
 package is gone. Nothing in this module imported it and pkg.go.dev recorded no importers. If you
 called it directly, `cgo.Handle` replaces it.
-
-## libvips 8.19 moved to a new import path
-
-The unsuffixed `vips` package binds the latest libvips, which is now 8.19.x. A project built
-against libvips 8.18 stops linking once `vips` is generated from 8.19, because the new bindings
-reference functions 8.18 does not export. Projects staying on 8.18 import
-`github.com/cshum/vipsgen/v2/vips818` — same package name, generated from 8.18.8.
-
-Two methods also change shape, because libvips changed them: `Uhdr2scRGB` is `UHDR2scRGB`, and
-`Project` takes a `*ProjectOptions` for the new combine argument.
-
-Some calls keep their signature but return different pixels, because libvips 8.19 changed
-what they do:
-
-- `NewDcrawload` and its buffer and source forms load 16 bits per band by default, tagged as
-  CICP Linear Rec.2020. Code that expected 8-bit sRGB from a RAW file converts it first.
-- `NewSvgload`: `Dpi` scales only the DPI, and `Scale` only the output dimensions.
-- PNG gains APNG: `NewPngload` reads animation frames through `N` and `Page`, and the PNG
-  savers write animated images.
-
-The libvips [ChangeLog](https://github.com/libvips/libvips/blob/v8.19.0/ChangeLog) lists the rest.
 
 ## Further reading
 
