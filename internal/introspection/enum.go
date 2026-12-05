@@ -205,7 +205,7 @@ func (v *Introspection) getEnumType(cName, goName string) (EnumTypeInfo, error) 
 	for i := range cNames {
 		cNames[i] = C.GoString(valueSlice[i].name)
 	}
-	goNames := enumValueGoNames(goName, strings.HasPrefix(cName, "VipsForeign"), cNames)
+	goNames := enumValueGoNames(goName, cNames)
 
 	for i := 0; i < safeCount; i++ {
 		val := valueSlice[i]

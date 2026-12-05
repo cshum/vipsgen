@@ -63,16 +63,11 @@ func formatIdentifier(name string) string {
 }
 
 // enumValueGoNames names the Go constants for one enum's C values.
-func enumValueGoNames(typeName string, isForeign bool, cNames []string) []string {
+func enumValueGoNames(typeName string, cNames []string) []string {
 	prefix := sharedValuePrefix(cNames)
 	names := make([]string, len(cNames))
 	for i, cName := range cNames {
-		name := formatEnumValueName(typeName, cName, prefix)
-		// Foreign types drop "Foreign" from their values.
-		if isForeign && strings.HasPrefix(name, "Foreign") {
-			name = strings.TrimPrefix(name, "Foreign")
-		}
-		names[i] = name
+		names[i] = formatEnumValueName(typeName, cName, prefix)
 	}
 	return names
 }
