@@ -309,7 +309,7 @@ func bufferToBytes(buf unsafe.Pointer, length C.size_t) ([]byte, error) {
 // goLength converts a C length to a Go one, failing where a Go slice cannot hold it.
 func goLength(length uint64) (int, error) {
 	if length > uint64(math.MaxInt) {
-		return 0, fmt.Errorf("vipsgen: %d bytes exceed the largest Go slice", length)
+		return 0, fmt.Errorf("vips: %d bytes exceed the largest Go slice", length)
 	}
 	return int(length), nil
 }
