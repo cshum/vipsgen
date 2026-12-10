@@ -429,7 +429,7 @@ func generateVarDeclarations(op introspection.Operation, withOptions bool) strin
 		}
 	}
 
-	if stringConv := formatStringConversions(op.Arguments); stringConv != "" {
+	if stringConv := formatStringConversions(op.Arguments, false); stringConv != "" {
 		decls = append(decls, stringConv)
 	}
 
@@ -472,7 +472,7 @@ func generateVarDeclarations(op introspection.Operation, withOptions bool) strin
 			}
 		}
 
-		if stringConv := formatStringConversions(op.OptionalInputs); stringConv != "" {
+		if stringConv := formatStringConversions(op.OptionalInputs, true); stringConv != "" {
 			decls = append(decls, stringConv)
 		}
 
@@ -487,13 +487,27 @@ func generateVarDeclarations(op introspection.Operation, withOptions bool) strin
 	return strings.Join(decls, "\n\t")
 }
 
-// formatStringConversions formats C string conversions for string parameters
-func formatStringConversions(args []introspection.Argument) string {
+// formatStringConversions formats C string conversions for string parameters.
+// Optional strings go to vipsgen_set_string, which ignores an empty value, so
+// an empty one stays NULL and skips the copy.
+func formatStringConversions(args []introspection.Argument, optional bool) string {
 	var conversions []string
 	for _, arg := range args {
-		if !arg.IsOutput && arg.GoType == "string" && argPresence(arg) != PresencePointer {
+		if arg.IsOutput || arg.GoType != "string" || argPresence(arg) == PresencePointer {
+			continue
+		}
+		name := arg.GoName
+		if optional {
+			conversions = append(conversions, fmt.Sprintf(
+				"var c%s *C.char\n"+
+					"\tif %s != \"\" {\n"+
+					"\t\tc%s = C.CString(%s)\n"+
+					"\t\tdefer freeCString(c%s)\n"+
+					"\t}",
+				name, name, name, name, name))
+		} else {
 			conversions = append(conversions, fmt.Sprintf("c%s := C.CString(%s)\n\tdefer freeCString(c%s)",
-				arg.GoName, arg.GoName, arg.GoName))
+				name, name, name))
 		}
 	}
 	return strings.Join(conversions, "\n\t")

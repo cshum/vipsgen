@@ -132,3 +132,41 @@ func TestGenerateReturnValuesVectorOutput(t *testing.T) {
 		t.Fatalf("unexpected return values: got %q want %q", got, want)
 	}
 }
+
+func TestFormatStringConversions(t *testing.T) {
+	required := introspection.Argument{Name: "filename", GoName: "filename", GoType: "string", IsRequired: true}
+	optional := introspection.Argument{Name: "keep", GoName: "Keep", GoType: "string"}
+	presence := introspection.Argument{Name: "profile", GoName: "Profile", GoType: "string", DefaultValue: "sRGB"}
+	output := introspection.Argument{Name: "out", GoName: "out", GoType: "string", IsOutput: true}
+	if argPresence(presence) != PresencePointer {
+		t.Fatal("the presence fixture is not a pointer option")
+	}
+
+	if got, want := formatStringConversions([]introspection.Argument{required, output}, false),
+		"cfilename := C.CString(filename)\n\tdefer freeCString(cfilename)"; got != want {
+		t.Errorf("required: got %q, want %q", got, want)
+	}
+	if got, want := formatStringConversions([]introspection.Argument{optional, presence, output}, true),
+		"var cKeep *C.char\n\tif Keep != \"\" {\n\t\tcKeep = C.CString(Keep)\n\t\tdefer freeCString(cKeep)\n\t}"; got != want {
+		t.Errorf("optional: got %q, want %q", got, want)
+	}
+}
+
+func TestGenerateVarDeclarationsOptionalString(t *testing.T) {
+	op := introspection.Operation{
+		Arguments:      []introspection.Argument{{Name: "filename", GoName: "filename", GoType: "string", IsRequired: true}},
+		OptionalInputs: []introspection.Argument{{Name: "option_string", GoName: "OptionString", GoType: "string"}},
+	}
+	got := generateVarDeclarations(op, true)
+	for _, want := range []string{
+		"cfilename := C.CString(filename)",
+		"var cOptionString *C.char\n\tif OptionString != \"\" {",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("declarations missing %q:\n%s", want, got)
+		}
+	}
+	if strings.Contains(generateVarDeclarations(op, false), "OptionString") {
+		t.Error("declarations without options reference an optional string")
+	}
+}
