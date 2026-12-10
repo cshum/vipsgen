@@ -20,7 +20,7 @@ func clearImage(img *C.VipsImage) {
 }
 
 // vipsgenImageFromSource vips_image_new_from_source
-func vipsgenImageFromSource(src *C.VipsSourceCustom, params *LoadOptions) (*C.VipsImage, error) {
+func vipsgenImageFromSource(src *C.VipsSource, params *LoadOptions) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	var code C.int
 	var optionString string

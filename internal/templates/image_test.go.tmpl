@@ -3870,6 +3870,109 @@ func TestTarget(t *testing.T) {
 	assert.Equal(t, "WEBP", string(data[8:12]), "Should contain WEBP signature")
 }
 
+func TestSourceFromFile(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "source.png")
+	require.NoError(t, os.WriteFile(path, createTestPngBuffer(t, 40, 30), 0644))
+
+	source, err := NewSourceFromFile(path)
+	require.NoError(t, err)
+	defer source.Close()
+	img, err := NewImageFromSource(source, nil)
+	require.NoError(t, err)
+	defer img.Close()
+	assert.Equal(t, 40, img.Width())
+	assert.Equal(t, 30, img.Height())
+	assert.NoError(t, source.Err())
+
+	missing, err := NewSourceFromFile(filepath.Join(t.TempDir(), "missing.png"))
+	assert.Error(t, err)
+	assert.Nil(t, missing)
+}
+
+func TestSourceSeekable(t *testing.T) {
+	jpegData := createTestJpegBuffer(t, 64, 48)
+	for name, reader := range map[string]io.Reader{
+		"seekable":   bytes.NewReader(jpegData),
+		"unseekable": struct{ io.Reader }{bytes.NewReader(jpegData)},
+	} {
+		t.Run(name, func(t *testing.T) {
+			_, seekable := reader.(io.Seeker)
+			assert.Equal(t, name == "seekable", seekable)
+			source := NewSource(io.NopCloser(reader))
+			defer source.Close()
+			img, err := NewImageFromSource(source, nil)
+			require.NoError(t, err)
+			defer img.Close()
+			assert.Equal(t, 64, img.Width())
+			assert.Equal(t, 48, img.Height())
+		})
+	}
+}
+
+func TestMemoryTarget(t *testing.T) {
+	img, err := createWhiteImage(60, 40)
+	require.NoError(t, err)
+	defer img.Close()
+
+	target := NewMemoryTarget()
+	require.NoError(t, img.JpegsaveTarget(target, nil))
+	data, err := target.Bytes()
+	require.NoError(t, err)
+	again, err := target.Bytes()
+	require.NoError(t, err)
+	assert.Equal(t, data, again)
+
+	decoded, err := jpeg.Decode(bytes.NewReader(data))
+	require.NoError(t, err)
+	assert.Equal(t, 60, decoded.Bounds().Dx())
+	assert.Equal(t, 40, decoded.Bounds().Dy())
+
+	target.Close()
+	closed, err := target.Bytes()
+	assert.NoError(t, err)
+	assert.Nil(t, closed)
+	target.Close()
+}
+
+func TestMemoryTargetWriteTo(t *testing.T) {
+	img, err := createWhiteImage(60, 40)
+	require.NoError(t, err)
+	defer img.Close()
+	want, err := img.JpegsaveBuffer(nil)
+	require.NoError(t, err)
+
+	target := NewMemoryTarget()
+	defer target.Close()
+	require.NoError(t, img.JpegsaveTarget(target, nil))
+	var buf bytes.Buffer
+	n, err := target.WriteTo(&buf)
+	require.NoError(t, err)
+	assert.Equal(t, int64(len(want)), n)
+	assert.Equal(t, want, buf.Bytes())
+}
+
+func TestMemoryTargetCloseUnread(t *testing.T) {
+	img, err := createWhiteImage(60, 40)
+	require.NoError(t, err)
+	defer img.Close()
+
+	target := NewMemoryTarget()
+	require.NoError(t, img.JpegsaveTarget(target, nil))
+	target.Close()
+	data, err := target.Bytes()
+	assert.NoError(t, err)
+	assert.Nil(t, data)
+}
+
+func TestTargetBytesNotMemory(t *testing.T) {
+	var buf bytes.Buffer
+	target := NewTarget(&writeCloser{&buf})
+	defer target.Close()
+	data, err := target.Bytes()
+	assert.NoError(t, err)
+	assert.Nil(t, data)
+}
+
 func TestTargetLifecycle(t *testing.T) {
 	// Test target lifecycle management
 

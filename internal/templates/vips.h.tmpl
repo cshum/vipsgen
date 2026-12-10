@@ -32,8 +32,8 @@ int vipsgen_set_interpolate(VipsOperation *operation, const char *name, VipsInte
 
 // Custom operations
 
-int vipsgen_image_new_from_source(VipsSourceCustom *source, VipsImage **out);
-int vipsgen_image_new_from_source_with_option(VipsSourceCustom *source, VipsImage **out, const char *option_string);
+int vipsgen_image_new_from_source(VipsSource *source, VipsImage **out);
+int vipsgen_image_new_from_source_with_option(VipsSource *source, VipsImage **out, const char *option_string);
 int vipsgen_image_new_from_file(const char *name, VipsImage **out);
 int vipsgen_image_new_from_file_with_option(const char *name, VipsImage **out, const char *option_string);
 // Buffer loaders pass libvips a copy, freed when the loaded image closes.

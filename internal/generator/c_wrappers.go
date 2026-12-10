@@ -180,10 +180,6 @@ func generateCFunctionImplementation(op introspection.Operation) string {
 			}
 			if bufferLoad && arg.Name == "buf" {
 				result.WriteString("copy")
-			} else if arg.IsSource {
-				result.WriteString("(VipsSource*) " + arg.Name)
-			} else if arg.IsTarget {
-				result.WriteString("(VipsTarget*) " + arg.Name)
 			} else {
 				result.WriteString(arg.Name)
 			}
@@ -240,12 +236,9 @@ func generateCFunctionImplementation(op introspection.Operation) string {
 			if arg.IsArray {
 				allParamsList = append(allParamsList,
 					fmt.Sprintf("vips_object_set(VIPS_OBJECT(operation), \"%s\", %s_array, NULL)", arg.Name, arg.Name))
-			} else if arg.IsSource {
+			} else if arg.IsSource || arg.IsTarget {
 				allParamsList = append(allParamsList,
-					fmt.Sprintf("vips_object_set(VIPS_OBJECT(operation), \"%s\", (VipsSource*)%s, NULL)", arg.Name, arg.Name))
-			} else if arg.IsTarget {
-				allParamsList = append(allParamsList,
-					fmt.Sprintf("vips_object_set(VIPS_OBJECT(operation), \"%s\", (VipsTarget*)%s, NULL)", arg.Name, arg.Name))
+					fmt.Sprintf("vips_object_set(VIPS_OBJECT(operation), \"%s\", %s, NULL)", arg.Name, arg.Name))
 			} else if (arg.Name == "buf" || arg.Name == "buffer") && isBufferLoadOperation {
 				allParamsList = append(allParamsList,
 					"vips_object_set(VIPS_OBJECT(operation), \"buffer\", blob, NULL)")

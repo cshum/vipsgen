@@ -548,21 +548,17 @@ func (v *Introspection) extractDefaultValue(arg C.ArgInfo, goType string) interf
 
 // mapGTypeToTypes maps a GType to Go and C types
 func (v *Introspection) mapGTypeToTypes(gtype C.GType, typeName string, isOutput bool) (baseType, goType, cType string) {
-	// Special case for VipsSource - map to VipsSourceCustom for proper compatibility
 	if cTypeCheck(gtype, "VipsSource") {
-		// For VipsSource, we want to use VipsSourceCustom in the bindings
 		if isOutput {
-			return "VipsSourceCustom", "*C.VipsSourceCustom", "VipsSourceCustom**"
+			return "VipsSource", "*C.VipsSource", "VipsSource**"
 		}
-		return "VipsSourceCustom", "*C.VipsSourceCustom", "VipsSourceCustom*"
+		return "VipsSource", "*C.VipsSource", "VipsSource*"
 	}
-	// Special case for VipsTarget - map to VipsTargetCustom for proper compatibility
 	if cTypeCheck(gtype, "VipsTarget") {
-		// For VipsTarget, we want to use VipsTargetCustom in the bindings
 		if isOutput {
-			return "VipsTargetCustom", "*C.VipsTargetCustom", "VipsTargetCustom**"
+			return "VipsTarget", "*C.VipsTarget", "VipsTarget**"
 		}
-		return "VipsTargetCustom", "*C.VipsTargetCustom", "VipsTargetCustom*"
+		return "VipsTarget", "*C.VipsTarget", "VipsTarget*"
 	}
 	// Special case for VipsImage which has a different pointer pattern
 	if cTypeCheck(gtype, "VipsImage") {

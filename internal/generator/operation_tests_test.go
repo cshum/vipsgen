@@ -440,11 +440,11 @@ func TestConnectionCaseBodySnapshots(t *testing.T) {
 		GoName:            "JpegloadSource",
 		HasOneImageOutput: true,
 		Arguments: []introspection.Argument{
-			{Name: "source", GoType: "*C.VipsSourceCustom", IsInput: true, IsSource: true},
+			{Name: "source", GoType: "*C.VipsSource", IsInput: true, IsSource: true},
 			{Name: "out", GoName: "out", GoType: "*C.VipsImage", IsOutput: true},
 		},
 		RequiredInputs: []introspection.Argument{
-			{Name: "source", GoType: "*C.VipsSourceCustom", IsInput: true, IsSource: true},
+			{Name: "source", GoType: "*C.VipsSource", IsInput: true, IsSource: true},
 		},
 	}
 
@@ -493,11 +493,11 @@ func TestConnectionCaseBodySnapshots(t *testing.T) {
 		HasThisImageInput: true,
 		Arguments: []introspection.Argument{
 			imageArg("in"),
-			{Name: "target", GoType: "*C.VipsTargetCustom", IsInput: true, IsTarget: true},
+			{Name: "target", GoType: "*C.VipsTarget", IsInput: true, IsTarget: true},
 		},
 		RequiredInputs: []introspection.Argument{
 			imageArg("in"),
-			{Name: "target", GoType: "*C.VipsTargetCustom", IsInput: true, IsTarget: true},
+			{Name: "target", GoType: "*C.VipsTarget", IsInput: true, IsTarget: true},
 		},
 	}
 
@@ -616,7 +616,7 @@ func TestThumbnailCaseBodySnapshots(t *testing.T) {
 	source := introspection.Operation{
 		Name: "thumbnail_source", GoName: "ThumbnailSource", HasOneImageOutput: true,
 		RequiredInputs: []introspection.Argument{
-			{Name: "source", GoName: "source", GoType: "*C.VipsSourceCustom", IsInput: true, IsSource: true},
+			{Name: "source", GoName: "source", GoType: "*C.VipsSource", IsInput: true, IsSource: true},
 			{Name: "width", GoName: "width", GoType: "int", IsInput: true},
 		},
 	}

@@ -212,7 +212,7 @@ func TestErrorCaseTargetAndSource(t *testing.T) {
 		op.HasThisImageInput = true
 		op.Arguments = []introspection.Argument{
 			imageArg("in"),
-			{Name: "target", GoName: "target", GoType: "*C.VipsTargetCustom", IsInput: true, IsTarget: true},
+			{Name: "target", GoName: "target", GoType: "*C.VipsTarget", IsInput: true, IsTarget: true},
 		}
 		op.RequiredInputs = op.Arguments
 		body, ok := errorCaseBody(op, nilCoverageOptions())
@@ -225,7 +225,7 @@ func TestErrorCaseTargetAndSource(t *testing.T) {
 		op := coverageOp("jpegload_source", "JpegloadSource")
 		op.HasOneImageOutput = true
 		op.Arguments = []introspection.Argument{
-			{Name: "source", GoName: "source", GoType: "*C.VipsSourceCustom", IsInput: true, IsSource: true},
+			{Name: "source", GoName: "source", GoType: "*C.VipsSource", IsInput: true, IsSource: true},
 		}
 		op.RequiredInputs = op.Arguments
 		body, ok := errorCaseBody(op, nilCoverageOptions())

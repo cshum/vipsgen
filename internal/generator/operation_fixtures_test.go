@@ -24,10 +24,10 @@ func TestFixtureKind(t *testing.T) {
 	source := introspection.Operation{
 		Name: "svgload_source", GoName: "SvgloadSource", HasOneImageOutput: true,
 		Arguments: []introspection.Argument{
-			{Name: "source", GoName: "source", GoType: "*C.VipsSourceCustom", IsInput: true, IsSource: true},
+			{Name: "source", GoName: "source", GoType: "*C.VipsSource", IsInput: true, IsSource: true},
 		},
 		RequiredInputs: []introspection.Argument{
-			{Name: "source", GoName: "source", GoType: "*C.VipsSourceCustom", IsInput: true, IsSource: true},
+			{Name: "source", GoName: "source", GoType: "*C.VipsSource", IsInput: true, IsSource: true},
 		},
 	}
 	if variant, name, ok := fixtureKind(source); !ok || variant != "source" || name != "sample.svg" {
