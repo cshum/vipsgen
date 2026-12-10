@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"testing"
 	"unsafe"
@@ -84,6 +85,35 @@ func TestShutdown(t *testing.T) {
 	cmd.Env = append(os.Environ(), "VIPSGEN_SHUTDOWN_CHILD=1")
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("shutdown in a child process: %v\n%s", err, out)
+	}
+}
+
+func TestThreadShutdown(t *testing.T) {
+	// On a pinned thread, libvips keeps working after its per-thread caches are freed.
+	done := make(chan error)
+	go func() {
+		runtime.LockOSThread()
+		defer runtime.UnlockOSThread()
+		for i := 0; i < 2; i++ {
+			img, err := NewEye(8, 8, nil)
+			if err != nil {
+				done <- fmt.Errorf("operation %d: %w", i, err)
+				return
+			}
+			img.Close()
+			ThreadShutdown()
+		}
+		done <- nil
+	}()
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestFreeCStringNil(t *testing.T) {
+	freeCString(nil)
+	if c, set := optionString(nil); c != nil || set != 0 {
+		t.Fatalf("optionString(nil) = %v, %v; want nil, 0", c, set)
 	}
 }
 

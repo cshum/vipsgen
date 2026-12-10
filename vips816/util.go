@@ -194,6 +194,13 @@ func Shutdown() {
 	isShutdown = true
 }
 
+// ThreadShutdown frees the libvips per-thread caches of the calling OS thread.
+// Call it before runtime.UnlockOSThread on a goroutine that pinned its thread
+// with runtime.LockOSThread. It is thread-local, so it takes no global lock.
+func ThreadShutdown() {
+	C.vips_thread_shutdown()
+}
+
 // MemoryStats is a data structure that houses various memory statistics from ReadVipsMemStats()
 type MemoryStats struct {
 	Mem     int64
@@ -257,7 +264,9 @@ func readVipsError() string {
 }
 
 func freeCString(s *C.char) {
-	C.free(unsafe.Pointer(s))
+	if s != nil {
+		C.free(unsafe.Pointer(s))
+	}
 }
 
 func gFreePointer(ref unsafe.Pointer) {

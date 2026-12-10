@@ -1068,8 +1068,11 @@ func vipsgenCsvsaveWithOptions(in *C.VipsImage, filename string, separator *stri
 	cseparator, separatorSet := optionString(separator)
 	defer freeCString(cseparator)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_csvsave_with_options(in, cfilename, cseparator, separatorSet, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -1097,8 +1100,11 @@ func vipsgenCsvsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 	cseparator, separatorSet := optionString(separator)
 	defer freeCString(cseparator)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_csvsave_target_with_options(in, target, cseparator, separatorSet, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -1445,12 +1451,21 @@ func vipsgenDzsaveWithOptions(in *C.VipsImage, filename string, imagename string
 	cid, idSet := optionString(id)
 	defer freeCString(cid)
 	ckeep, keepSet := optionInt(keep)
-	cimagename := C.CString(imagename)
-	defer freeCString(cimagename)
-	csuffix := C.CString(suffix)
-	defer freeCString(csuffix)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cimagename *C.char
+	if imagename != "" {
+		cimagename = C.CString(imagename)
+		defer freeCString(cimagename)
+	}
+	var csuffix *C.char
+	if suffix != "" {
+		csuffix = C.CString(suffix)
+		defer freeCString(csuffix)
+	}
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_dzsave_with_options(in, cfilename, cimagename, C.VipsForeignDzLayout(layout), csuffix, C.gint(coverlap), overlapSet, C.gint(tileSize), C.int(boolToInt(centre)), C.VipsForeignDzDepth(depth), C.VipsAngle(angle), C.VipsForeignDzContainer(container), C.gint(compression), C.VipsRegionShrink(regionShrink), C.gint(cskipBlanks), skipBlanksSet, cid, idSet, C.gint(q), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -1483,12 +1498,21 @@ func vipsgenDzsaveBufferWithOptions(in *C.VipsImage, imagename string, layout Dz
 	cid, idSet := optionString(id)
 	defer freeCString(cid)
 	ckeep, keepSet := optionInt(keep)
-	cimagename := C.CString(imagename)
-	defer freeCString(cimagename)
-	csuffix := C.CString(suffix)
-	defer freeCString(csuffix)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cimagename *C.char
+	if imagename != "" {
+		cimagename = C.CString(imagename)
+		defer freeCString(cimagename)
+	}
+	var csuffix *C.char
+	if suffix != "" {
+		csuffix = C.CString(suffix)
+		defer freeCString(csuffix)
+	}
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_dzsave_buffer_with_options(in, &buf, &length, cimagename, C.VipsForeignDzLayout(layout), csuffix, C.gint(coverlap), overlapSet, C.gint(tileSize), C.int(boolToInt(centre)), C.VipsForeignDzDepth(depth), C.VipsAngle(angle), C.VipsForeignDzContainer(container), C.gint(compression), C.VipsRegionShrink(regionShrink), C.gint(cskipBlanks), skipBlanksSet, cid, idSet, C.gint(q), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -1518,12 +1542,21 @@ func vipsgenDzsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom,
 	cid, idSet := optionString(id)
 	defer freeCString(cid)
 	ckeep, keepSet := optionInt(keep)
-	cimagename := C.CString(imagename)
-	defer freeCString(cimagename)
-	csuffix := C.CString(suffix)
-	defer freeCString(csuffix)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cimagename *C.char
+	if imagename != "" {
+		cimagename = C.CString(imagename)
+		defer freeCString(cimagename)
+	}
+	var csuffix *C.char
+	if suffix != "" {
+		csuffix = C.CString(suffix)
+		defer freeCString(csuffix)
+	}
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_dzsave_target_with_options(in, target, cimagename, C.VipsForeignDzLayout(layout), csuffix, C.gint(coverlap), overlapSet, C.gint(tileSize), C.int(boolToInt(centre)), C.VipsForeignDzDepth(depth), C.VipsAngle(angle), C.VipsForeignDzContainer(container), C.gint(compression), C.VipsRegionShrink(regionShrink), C.gint(cskipBlanks), skipBlanksSet, cid, idSet, C.gint(q), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -1720,8 +1753,11 @@ func vipsgenFitssaveWithOptions(in *C.VipsImage, filename string, keep *Keep, ba
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_fitssave_with_options(in, cfilename, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -1991,8 +2027,11 @@ func vipsgenGifsaveWithOptions(in *C.VipsImage, filename string, dither *float64
 	cdither, ditherSet := optionFloat(dither)
 	cinterpaletteMaxerror, interpaletteMaxerrorSet := optionFloat(interpaletteMaxerror)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_gifsave_with_options(in, cfilename, C.double(cdither), ditherSet, C.gint(effort), C.gint(bitdepth), C.double(interframeMaxerror), C.int(boolToInt(reuse)), C.double(cinterpaletteMaxerror), interpaletteMaxerrorSet, C.int(boolToInt(interlace)), C.int(boolToInt(keepDuplicateFrames)), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -2023,8 +2062,11 @@ func vipsgenGifsaveBufferWithOptions(in *C.VipsImage, dither *float64, effort in
 	cdither, ditherSet := optionFloat(dither)
 	cinterpaletteMaxerror, interpaletteMaxerrorSet := optionFloat(interpaletteMaxerror)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_gifsave_buffer_with_options(in, &buf, &length, C.double(cdither), ditherSet, C.gint(effort), C.gint(bitdepth), C.double(interframeMaxerror), C.int(boolToInt(reuse)), C.double(cinterpaletteMaxerror), interpaletteMaxerrorSet, C.int(boolToInt(interlace)), C.int(boolToInt(keepDuplicateFrames)), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -2052,8 +2094,11 @@ func vipsgenGifsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 	cdither, ditherSet := optionFloat(dither)
 	cinterpaletteMaxerror, interpaletteMaxerrorSet := optionFloat(interpaletteMaxerror)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_gifsave_target_with_options(in, target, C.double(cdither), ditherSet, C.gint(effort), C.gint(bitdepth), C.double(interframeMaxerror), C.int(boolToInt(reuse)), C.double(cinterpaletteMaxerror), interpaletteMaxerrorSet, C.int(boolToInt(interlace)), C.int(boolToInt(keepDuplicateFrames)), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -2217,12 +2262,21 @@ func vipsgenHeifsaveWithOptions(in *C.VipsImage, filename string, q int, bitdept
 	}
 	ceffort, effortSet := optionInt(effort)
 	ckeep, keepSet := optionInt(keep)
-	ctune := C.CString(tune)
-	defer freeCString(ctune)
-	coptions := C.CString(options)
-	defer freeCString(coptions)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var ctune *C.char
+	if tune != "" {
+		ctune = C.CString(tune)
+		defer freeCString(ctune)
+	}
+	var coptions *C.char
+	if options != "" {
+		coptions = C.CString(options)
+		defer freeCString(coptions)
+	}
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_heifsave_with_options(in, cfilename, C.gint(q), C.gint(bitdepth), C.int(boolToInt(lossless)), C.VipsForeignHeifCompression(compression), C.gint(ceffort), effortSet, C.VipsForeignSubsample(subsampleMode), C.VipsForeignHeifEncoder(encoder), ctune, coptions, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -2252,12 +2306,21 @@ func vipsgenHeifsaveBufferWithOptions(in *C.VipsImage, q int, bitdepth int, loss
 	}
 	ceffort, effortSet := optionInt(effort)
 	ckeep, keepSet := optionInt(keep)
-	ctune := C.CString(tune)
-	defer freeCString(ctune)
-	coptions := C.CString(options)
-	defer freeCString(coptions)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var ctune *C.char
+	if tune != "" {
+		ctune = C.CString(tune)
+		defer freeCString(ctune)
+	}
+	var coptions *C.char
+	if options != "" {
+		coptions = C.CString(options)
+		defer freeCString(coptions)
+	}
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_heifsave_buffer_with_options(in, &buf, &length, C.gint(q), C.gint(bitdepth), C.int(boolToInt(lossless)), C.VipsForeignHeifCompression(compression), C.gint(ceffort), effortSet, C.VipsForeignSubsample(subsampleMode), C.VipsForeignHeifEncoder(encoder), ctune, coptions, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -2284,12 +2347,21 @@ func vipsgenHeifsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCusto
 	}
 	ceffort, effortSet := optionInt(effort)
 	ckeep, keepSet := optionInt(keep)
-	ctune := C.CString(tune)
-	defer freeCString(ctune)
-	coptions := C.CString(options)
-	defer freeCString(coptions)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var ctune *C.char
+	if tune != "" {
+		ctune = C.CString(tune)
+		defer freeCString(ctune)
+	}
+	var coptions *C.char
+	if options != "" {
+		coptions = C.CString(options)
+		defer freeCString(coptions)
+	}
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_heifsave_target_with_options(in, target, C.gint(q), C.gint(bitdepth), C.int(boolToInt(lossless)), C.VipsForeignHeifCompression(compression), C.gint(ceffort), effortSet, C.VipsForeignSubsample(subsampleMode), C.VipsForeignHeifEncoder(encoder), ctune, coptions, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -2496,8 +2568,11 @@ func vipsgenIccExport(in *C.VipsImage) (*C.VipsImage, error) {
 func vipsgenIccExportWithOptions(in *C.VipsImage, pcs PCS, intent *Intent, blackPointCompensation bool, outputProfile string, depth int) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	cintent, intentSet := optionInt(intent)
-	coutputProfile := C.CString(outputProfile)
-	defer freeCString(coutputProfile)
+	var coutputProfile *C.char
+	if outputProfile != "" {
+		coutputProfile = C.CString(outputProfile)
+		defer freeCString(coutputProfile)
+	}
 	if err := C.vipsgen_icc_export_with_options(in, &out, C.VipsPCS(pcs), C.VipsIntent(cintent), intentSet, C.int(boolToInt(blackPointCompensation)), coutputProfile, C.gint(depth)); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -2517,8 +2592,11 @@ func vipsgenIccImport(in *C.VipsImage) (*C.VipsImage, error) {
 func vipsgenIccImportWithOptions(in *C.VipsImage, pcs PCS, intent *Intent, blackPointCompensation bool, embedded bool, inputProfile string) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	cintent, intentSet := optionInt(intent)
-	cinputProfile := C.CString(inputProfile)
-	defer freeCString(cinputProfile)
+	var cinputProfile *C.char
+	if inputProfile != "" {
+		cinputProfile = C.CString(inputProfile)
+		defer freeCString(cinputProfile)
+	}
 	if err := C.vipsgen_icc_import_with_options(in, &out, C.VipsPCS(pcs), C.VipsIntent(cintent), intentSet, C.int(boolToInt(blackPointCompensation)), C.int(boolToInt(embedded)), cinputProfile); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -2542,8 +2620,11 @@ func vipsgenIccTransformWithOptions(in *C.VipsImage, outputProfile string, pcs P
 	coutputProfile := C.CString(outputProfile)
 	defer freeCString(coutputProfile)
 	cintent, intentSet := optionInt(intent)
-	cinputProfile := C.CString(inputProfile)
-	defer freeCString(cinputProfile)
+	var cinputProfile *C.char
+	if inputProfile != "" {
+		cinputProfile = C.CString(inputProfile)
+		defer freeCString(cinputProfile)
+	}
 	if err := C.vipsgen_icc_transform_with_options(in, &out, coutputProfile, C.VipsPCS(pcs), C.VipsIntent(cintent), intentSet, C.int(boolToInt(blackPointCompensation)), C.int(boolToInt(embedded)), cinputProfile, C.gint(depth)); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -2768,8 +2849,11 @@ func vipsgenJp2ksaveWithOptions(in *C.VipsImage, filename string, tileWidth int,
 	}
 	csubsampleMode, subsampleModeSet := optionInt(subsampleMode)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_jp2ksave_with_options(in, cfilename, C.gint(tileWidth), C.gint(tileHeight), C.int(boolToInt(lossless)), C.gint(q), C.VipsForeignSubsample(csubsampleMode), subsampleModeSet, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -2799,8 +2883,11 @@ func vipsgenJp2ksaveBufferWithOptions(in *C.VipsImage, tileWidth int, tileHeight
 	}
 	csubsampleMode, subsampleModeSet := optionInt(subsampleMode)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_jp2ksave_buffer_with_options(in, &buf, &length, C.gint(tileWidth), C.gint(tileHeight), C.int(boolToInt(lossless)), C.gint(q), C.VipsForeignSubsample(csubsampleMode), subsampleModeSet, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -2827,8 +2914,11 @@ func vipsgenJp2ksaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCusto
 	}
 	csubsampleMode, subsampleModeSet := optionInt(subsampleMode)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_jp2ksave_target_with_options(in, target, C.gint(tileWidth), C.gint(tileHeight), C.int(boolToInt(lossless)), C.gint(q), C.VipsForeignSubsample(csubsampleMode), subsampleModeSet, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -2921,8 +3011,11 @@ func vipsgenJpegsaveWithOptions(in *C.VipsImage, filename string, q int, optimiz
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_jpegsave_with_options(in, cfilename, C.gint(q), C.int(boolToInt(optimizeCoding)), C.int(boolToInt(interlace)), C.int(boolToInt(trellisQuant)), C.int(boolToInt(overshootDeringing)), C.int(boolToInt(optimizeScans)), C.gint(quantTable), C.VipsForeignSubsample(subsampleMode), C.gint(restartInterval), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -2951,8 +3044,11 @@ func vipsgenJpegsaveBufferWithOptions(in *C.VipsImage, q int, optimizeCoding boo
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_jpegsave_buffer_with_options(in, &buf, &length, C.gint(q), C.int(boolToInt(optimizeCoding)), C.int(boolToInt(interlace)), C.int(boolToInt(trellisQuant)), C.int(boolToInt(overshootDeringing)), C.int(boolToInt(optimizeScans)), C.gint(quantTable), C.VipsForeignSubsample(subsampleMode), C.gint(restartInterval), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -2978,8 +3074,11 @@ func vipsgenJpegsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCusto
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_jpegsave_target_with_options(in, target, C.gint(q), C.int(boolToInt(optimizeCoding)), C.int(boolToInt(interlace)), C.int(boolToInt(trellisQuant)), C.int(boolToInt(overshootDeringing)), C.int(boolToInt(optimizeScans)), C.gint(quantTable), C.VipsForeignSubsample(subsampleMode), C.gint(restartInterval), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -3074,8 +3173,11 @@ func vipsgenJxlsaveWithOptions(in *C.VipsImage, filename string, tier int, dista
 	cdistance, distanceSet := optionFloat(distance)
 	cq, qSet := optionInt(q)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_jxlsave_with_options(in, cfilename, C.gint(tier), C.double(cdistance), distanceSet, C.gint(effort), C.int(boolToInt(lossless)), C.gint(cq), qSet, C.gint(bitdepth), C.int(boolToInt(interlace)), C.int(boolToInt(progressive)), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -3106,8 +3208,11 @@ func vipsgenJxlsaveBufferWithOptions(in *C.VipsImage, tier int, distance *float6
 	cdistance, distanceSet := optionFloat(distance)
 	cq, qSet := optionInt(q)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_jxlsave_buffer_with_options(in, &buf, &length, C.gint(tier), C.double(cdistance), distanceSet, C.gint(effort), C.int(boolToInt(lossless)), C.gint(cq), qSet, C.gint(bitdepth), C.int(boolToInt(interlace)), C.int(boolToInt(progressive)), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -3135,8 +3240,11 @@ func vipsgenJxlsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 	cdistance, distanceSet := optionFloat(distance)
 	cq, qSet := optionInt(q)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_jxlsave_target_with_options(in, target, C.gint(tier), C.double(cdistance), distanceSet, C.gint(effort), C.int(boolToInt(lossless)), C.gint(cq), qSet, C.gint(bitdepth), C.int(boolToInt(interlace)), C.int(boolToInt(progressive)), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -3279,8 +3387,11 @@ func vipsgenMagickloadWithOptions(filename string, density string, page int, n i
 	var out *C.VipsImage
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
-	cdensity := C.CString(density)
-	defer freeCString(cdensity)
+	var cdensity *C.char
+	if density != "" {
+		cdensity = C.CString(density)
+		defer freeCString(cdensity)
+	}
 	if err := C.vipsgen_magickload_with_options(cfilename, &out, cdensity, C.gint(page), C.gint(n), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -3305,8 +3416,11 @@ func vipsgenMagickloadBufferWithOptions(buf []byte, density string, page int, n 
 	// Reference src here so it's not garbage collected during image initialization.
 	defer runtime.KeepAlive(src)
 	var out *C.VipsImage
-	cdensity := C.CString(density)
-	defer freeCString(cdensity)
+	var cdensity *C.char
+	if density != "" {
+		cdensity = C.CString(density)
+		defer freeCString(cdensity)
+	}
 	if err := C.vipsgen_magickload_buffer_with_options(unsafe.Pointer(&src[0]), C.size_t(len(src)), &out, cdensity, C.gint(page), C.gint(n), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -3325,8 +3439,11 @@ func vipsgenMagickloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 // vipsgenMagickloadSourceWithOptions vips_magickload_source load source with ImageMagick with optional arguments
 func vipsgenMagickloadSourceWithOptions(source *C.VipsSourceCustom, density string, page int, n int, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
-	cdensity := C.CString(density)
-	defer freeCString(cdensity)
+	var cdensity *C.char
+	if density != "" {
+		cdensity = C.CString(density)
+		defer freeCString(cdensity)
+	}
 	if err := C.vipsgen_magickload_source_with_options(source, &out, cdensity, C.gint(page), C.gint(n), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -3355,10 +3472,16 @@ func vipsgenMagicksaveWithOptions(in *C.VipsImage, filename string, format strin
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cformat := C.CString(format)
-	defer freeCString(cformat)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cformat *C.char
+	if format != "" {
+		cformat = C.CString(format)
+		defer freeCString(cformat)
+	}
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_magicksave_with_options(in, cfilename, cformat, C.gint(quality), C.int(boolToInt(optimizeGifFrames)), C.int(boolToInt(optimizeGifTransparency)), C.gint(bitdepth), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -3387,10 +3510,16 @@ func vipsgenMagicksaveBufferWithOptions(in *C.VipsImage, format string, quality 
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cformat := C.CString(format)
-	defer freeCString(cformat)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cformat *C.char
+	if format != "" {
+		cformat = C.CString(format)
+		defer freeCString(cformat)
+	}
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_magicksave_buffer_with_options(in, &buf, &length, cformat, C.gint(quality), C.int(boolToInt(optimizeGifFrames)), C.int(boolToInt(optimizeGifTransparency)), C.gint(bitdepth), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -3778,8 +3907,11 @@ func vipsgenMatrixprintWithOptions(in *C.VipsImage, keep *Keep, background []flo
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_matrixprint_with_options(in, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -3808,8 +3940,11 @@ func vipsgenMatrixsaveWithOptions(in *C.VipsImage, filename string, keep *Keep, 
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_matrixsave_with_options(in, cfilename, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -3835,8 +3970,11 @@ func vipsgenMatrixsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCus
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_matrixsave_target_with_options(in, target, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -4163,8 +4301,11 @@ func vipsgenNiftisaveWithOptions(in *C.VipsImage, filename string, keep *Keep, b
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_niftisave_with_options(in, cfilename, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -4209,8 +4350,11 @@ func vipsgenOpenslideloadWithOptions(filename string, level int, autocrop bool, 
 	var out *C.VipsImage
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
-	cassociated := C.CString(associated)
-	defer freeCString(cassociated)
+	var cassociated *C.char
+	if associated != "" {
+		cassociated = C.CString(associated)
+		defer freeCString(cassociated)
+	}
 	if err := C.vipsgen_openslideload_with_options(cfilename, &out, C.gint(level), C.int(boolToInt(autocrop)), cassociated, C.int(boolToInt(attachAssociated)), C.int(boolToInt(rgb)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -4229,8 +4373,11 @@ func vipsgenOpenslideloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error
 // vipsgenOpenslideloadSourceWithOptions vips_openslideload_source load source with OpenSlide with optional arguments
 func vipsgenOpenslideloadSourceWithOptions(source *C.VipsSourceCustom, level int, autocrop bool, associated string, attachAssociated bool, rgb bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
-	cassociated := C.CString(associated)
-	defer freeCString(cassociated)
+	var cassociated *C.char
+	if associated != "" {
+		cassociated = C.CString(associated)
+		defer freeCString(cassociated)
+	}
 	if err := C.vipsgen_openslideload_source_with_options(source, &out, C.gint(level), C.int(boolToInt(autocrop)), cassociated, C.int(boolToInt(attachAssociated)), C.int(boolToInt(rgb)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -4262,8 +4409,11 @@ func vipsgenPdfloadWithOptions(filename string, page int, n int, dpi float64, sc
 	}
 	cscale, scaleSet := optionFloat(scale)
 	cpageBox, pageBoxSet := optionInt(pageBox)
-	cpassword := C.CString(password)
-	defer freeCString(cpassword)
+	var cpassword *C.char
+	if password != "" {
+		cpassword = C.CString(password)
+		defer freeCString(cpassword)
+	}
 	if err := C.vipsgen_pdfload_with_options(cfilename, &out, C.gint(page), C.gint(n), C.double(dpi), C.double(cscale), scaleSet, cbackground, cbackgroundLength, cpassword, C.VipsForeignPdfPageBox(cpageBox), pageBoxSet, C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -4297,8 +4447,11 @@ func vipsgenPdfloadBufferWithOptions(buf []byte, page int, n int, dpi float64, s
 	}
 	cscale, scaleSet := optionFloat(scale)
 	cpageBox, pageBoxSet := optionInt(pageBox)
-	cpassword := C.CString(password)
-	defer freeCString(cpassword)
+	var cpassword *C.char
+	if password != "" {
+		cpassword = C.CString(password)
+		defer freeCString(cpassword)
+	}
 	if err := C.vipsgen_pdfload_buffer_with_options(unsafe.Pointer(&src[0]), C.size_t(len(src)), &out, C.gint(page), C.gint(n), C.double(dpi), C.double(cscale), scaleSet, cbackground, cbackgroundLength, cpassword, C.VipsForeignPdfPageBox(cpageBox), pageBoxSet, C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -4326,8 +4479,11 @@ func vipsgenPdfloadSourceWithOptions(source *C.VipsSourceCustom, page int, n int
 	}
 	cscale, scaleSet := optionFloat(scale)
 	cpageBox, pageBoxSet := optionInt(pageBox)
-	cpassword := C.CString(password)
-	defer freeCString(cpassword)
+	var cpassword *C.char
+	if password != "" {
+		cpassword = C.CString(password)
+		defer freeCString(cpassword)
+	}
 	if err := C.vipsgen_pdfload_source_with_options(source, &out, C.gint(page), C.gint(n), C.double(dpi), C.double(cscale), scaleSet, cbackground, cbackgroundLength, cpassword, C.VipsForeignPdfPageBox(cpageBox), pageBoxSet, C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -4483,8 +4639,11 @@ func vipsgenPngsaveWithOptions(in *C.VipsImage, filename string, compression *in
 	cq, qSet := optionInt(q)
 	cdither, ditherSet := optionFloat(dither)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_pngsave_with_options(in, cfilename, C.gint(ccompression), compressionSet, C.int(boolToInt(interlace)), C.VipsForeignPngFilter(filter), C.int(boolToInt(palette)), C.gint(cq), qSet, C.double(cdither), ditherSet, C.gint(bitdepth), C.gint(effort), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -4516,8 +4675,11 @@ func vipsgenPngsaveBufferWithOptions(in *C.VipsImage, compression *int, interlac
 	cq, qSet := optionInt(q)
 	cdither, ditherSet := optionFloat(dither)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_pngsave_buffer_with_options(in, &buf, &length, C.gint(ccompression), compressionSet, C.int(boolToInt(interlace)), C.VipsForeignPngFilter(filter), C.int(boolToInt(palette)), C.gint(cq), qSet, C.double(cdither), ditherSet, C.gint(bitdepth), C.gint(effort), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -4546,8 +4708,11 @@ func vipsgenPngsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 	cq, qSet := optionInt(q)
 	cdither, ditherSet := optionFloat(dither)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_pngsave_target_with_options(in, target, C.gint(ccompression), compressionSet, C.int(boolToInt(interlace)), C.VipsForeignPngFilter(filter), C.int(boolToInt(palette)), C.gint(cq), qSet, C.double(cdither), ditherSet, C.gint(bitdepth), C.gint(effort), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -4641,8 +4806,11 @@ func vipsgenPpmsaveWithOptions(in *C.VipsImage, filename string, format *PpmForm
 	}
 	cformat, formatSet := optionInt(format)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_ppmsave_with_options(in, cfilename, C.VipsForeignPpmFormat(cformat), formatSet, C.int(boolToInt(ascii)), C.gint(bitdepth), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -4669,8 +4837,11 @@ func vipsgenPpmsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 	}
 	cformat, formatSet := optionInt(format)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_ppmsave_target_with_options(in, target, C.VipsForeignPpmFormat(cformat), formatSet, C.int(boolToInt(ascii)), C.gint(bitdepth), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -4833,8 +5004,11 @@ func vipsgenQoisaveWithOptions(in *C.VipsImage, filename string, keep *Keep, bac
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_qoisave_with_options(in, cfilename, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -4863,8 +5037,11 @@ func vipsgenQoisaveBufferWithOptions(in *C.VipsImage, keep *Keep, background []f
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_qoisave_buffer_with_options(in, &buf, &length, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -4890,8 +5067,11 @@ func vipsgenQoisaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_qoisave_target_with_options(in, target, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -5011,8 +5191,11 @@ func vipsgenRadsaveWithOptions(in *C.VipsImage, filename string, keep *Keep, bac
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_radsave_with_options(in, cfilename, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -5041,8 +5224,11 @@ func vipsgenRadsaveBufferWithOptions(in *C.VipsImage, keep *Keep, background []f
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_radsave_buffer_with_options(in, &buf, &length, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -5068,8 +5254,11 @@ func vipsgenRadsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_radsave_target_with_options(in, target, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -5129,8 +5318,11 @@ func vipsgenRawsaveWithOptions(in *C.VipsImage, filename string, keep *Keep, bac
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_rawsave_with_options(in, cfilename, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -5159,8 +5351,11 @@ func vipsgenRawsaveBufferWithOptions(in *C.VipsImage, keep *Keep, background []f
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_rawsave_buffer_with_options(in, &buf, &length, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -5186,8 +5381,11 @@ func vipsgenRawsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_rawsave_target_with_options(in, target, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -5871,8 +6069,11 @@ func vipsgenSvgloadWithOptions(filename string, dpi float64, scale float64, unli
 	var out *C.VipsImage
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
-	cstylesheet := C.CString(stylesheet)
-	defer freeCString(cstylesheet)
+	var cstylesheet *C.char
+	if stylesheet != "" {
+		cstylesheet = C.CString(stylesheet)
+		defer freeCString(cstylesheet)
+	}
 	if err := C.vipsgen_svgload_with_options(cfilename, &out, C.double(dpi), C.double(scale), C.int(boolToInt(unlimited)), cstylesheet, C.int(boolToInt(highBitdepth)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -5897,8 +6098,11 @@ func vipsgenSvgloadBufferWithOptions(buf []byte, dpi float64, scale float64, unl
 	// Reference src here so it's not garbage collected during image initialization.
 	defer runtime.KeepAlive(src)
 	var out *C.VipsImage
-	cstylesheet := C.CString(stylesheet)
-	defer freeCString(cstylesheet)
+	var cstylesheet *C.char
+	if stylesheet != "" {
+		cstylesheet = C.CString(stylesheet)
+		defer freeCString(cstylesheet)
+	}
 	if err := C.vipsgen_svgload_buffer_with_options(unsafe.Pointer(&src[0]), C.size_t(len(src)), &out, C.double(dpi), C.double(scale), C.int(boolToInt(unlimited)), cstylesheet, C.int(boolToInt(highBitdepth)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -5917,8 +6121,11 @@ func vipsgenSvgloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 // vipsgenSvgloadSourceWithOptions vips_svgload_source load svg from source with optional arguments
 func vipsgenSvgloadSourceWithOptions(source *C.VipsSourceCustom, dpi float64, scale float64, unlimited bool, stylesheet string, highBitdepth bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
-	cstylesheet := C.CString(stylesheet)
-	defer freeCString(cstylesheet)
+	var cstylesheet *C.char
+	if stylesheet != "" {
+		cstylesheet = C.CString(stylesheet)
+		defer freeCString(cstylesheet)
+	}
 	if err := C.vipsgen_svgload_source_with_options(source, &out, C.double(dpi), C.double(scale), C.int(boolToInt(unlimited)), cstylesheet, C.int(boolToInt(highBitdepth)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -5967,10 +6174,16 @@ func vipsgenSystemWithOptions(cmdFormat string, in []*C.VipsImage, inFormat stri
 	if cin != nil {
 		defer freeImageArray(cin)
 	}
-	cinFormat := C.CString(inFormat)
-	defer freeCString(cinFormat)
-	coutFormat := C.CString(outFormat)
-	defer freeCString(coutFormat)
+	var cinFormat *C.char
+	if inFormat != "" {
+		cinFormat = C.CString(inFormat)
+		defer freeCString(cinFormat)
+	}
+	var coutFormat *C.char
+	if outFormat != "" {
+		coutFormat = C.CString(outFormat)
+		defer freeCString(coutFormat)
+	}
 	if err := C.vipsgen_system_with_options(ccmdFormat, cin, cinLength, cinFormat, coutFormat, C.int(boolToInt(cache))); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -5993,10 +6206,16 @@ func vipsgenTextWithOptions(text string, font string, width int, height int, ali
 	var out *C.VipsImage
 	ctext := C.CString(text)
 	defer freeCString(ctext)
-	cfont := C.CString(font)
-	defer freeCString(cfont)
-	cfontfile := C.CString(fontfile)
-	defer freeCString(cfontfile)
+	var cfont *C.char
+	if font != "" {
+		cfont = C.CString(font)
+		defer freeCString(cfont)
+	}
+	var cfontfile *C.char
+	if fontfile != "" {
+		cfontfile = C.CString(fontfile)
+		defer freeCString(cfontfile)
+	}
 	var cautofitDpiValue C.gint
 	var cautofitDpi *C.gint
 	if autofitDpi != nil {
@@ -6028,10 +6247,16 @@ func vipsgenThumbnailWithOptions(filename string, width int, height int, size Si
 	cfilename := C.CString(filename)
 	defer freeCString(cfilename)
 	cintent, intentSet := optionInt(intent)
-	cinputProfile := C.CString(inputProfile)
-	defer freeCString(cinputProfile)
-	coutputProfile := C.CString(outputProfile)
-	defer freeCString(coutputProfile)
+	var cinputProfile *C.char
+	if inputProfile != "" {
+		cinputProfile = C.CString(inputProfile)
+		defer freeCString(cinputProfile)
+	}
+	var coutputProfile *C.char
+	if outputProfile != "" {
+		coutputProfile = C.CString(outputProfile)
+		defer freeCString(coutputProfile)
+	}
 	if err := C.vipsgen_thumbnail_with_options(cfilename, &out, C.gint(width), C.gint(height), C.VipsSize(size), C.int(boolToInt(noRotate)), C.VipsInteresting(crop), C.gint(interestingX), C.gint(interestingY), C.int(boolToInt(linear)), cinputProfile, coutputProfile, C.VipsIntent(cintent), intentSet, C.VipsFailOn(failOn)); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -6057,12 +6282,21 @@ func vipsgenThumbnailBufferWithOptions(buf []byte, width int, optionString strin
 	defer runtime.KeepAlive(src)
 	var out *C.VipsImage
 	cintent, intentSet := optionInt(intent)
-	coptionString := C.CString(optionString)
-	defer freeCString(coptionString)
-	cinputProfile := C.CString(inputProfile)
-	defer freeCString(cinputProfile)
-	coutputProfile := C.CString(outputProfile)
-	defer freeCString(coutputProfile)
+	var coptionString *C.char
+	if optionString != "" {
+		coptionString = C.CString(optionString)
+		defer freeCString(coptionString)
+	}
+	var cinputProfile *C.char
+	if inputProfile != "" {
+		cinputProfile = C.CString(inputProfile)
+		defer freeCString(cinputProfile)
+	}
+	var coutputProfile *C.char
+	if outputProfile != "" {
+		coutputProfile = C.CString(outputProfile)
+		defer freeCString(coutputProfile)
+	}
 	if err := C.vipsgen_thumbnail_buffer_with_options(unsafe.Pointer(&src[0]), C.size_t(len(src)), &out, C.gint(width), coptionString, C.gint(height), C.VipsSize(size), C.int(boolToInt(noRotate)), C.VipsInteresting(crop), C.gint(interestingX), C.gint(interestingY), C.int(boolToInt(linear)), cinputProfile, coutputProfile, C.VipsIntent(cintent), intentSet, C.VipsFailOn(failOn)); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -6082,10 +6316,16 @@ func vipsgenThumbnailImage(in *C.VipsImage, width int) (*C.VipsImage, error) {
 func vipsgenThumbnailImageWithOptions(in *C.VipsImage, width int, height int, size Size, noRotate bool, crop Interesting, interestingX int, interestingY int, linear bool, inputProfile string, outputProfile string, intent *Intent, failOn FailOn) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	cintent, intentSet := optionInt(intent)
-	cinputProfile := C.CString(inputProfile)
-	defer freeCString(cinputProfile)
-	coutputProfile := C.CString(outputProfile)
-	defer freeCString(coutputProfile)
+	var cinputProfile *C.char
+	if inputProfile != "" {
+		cinputProfile = C.CString(inputProfile)
+		defer freeCString(cinputProfile)
+	}
+	var coutputProfile *C.char
+	if outputProfile != "" {
+		coutputProfile = C.CString(outputProfile)
+		defer freeCString(coutputProfile)
+	}
 	if err := C.vipsgen_thumbnail_image_with_options(in, &out, C.gint(width), C.gint(height), C.VipsSize(size), C.int(boolToInt(noRotate)), C.VipsInteresting(crop), C.gint(interestingX), C.gint(interestingY), C.int(boolToInt(linear)), cinputProfile, coutputProfile, C.VipsIntent(cintent), intentSet, C.VipsFailOn(failOn)); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -6105,12 +6345,21 @@ func vipsgenThumbnailSource(source *C.VipsSourceCustom, width int) (*C.VipsImage
 func vipsgenThumbnailSourceWithOptions(source *C.VipsSourceCustom, width int, optionString string, height int, size Size, noRotate bool, crop Interesting, interestingX int, interestingY int, linear bool, inputProfile string, outputProfile string, intent *Intent, failOn FailOn) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	cintent, intentSet := optionInt(intent)
-	coptionString := C.CString(optionString)
-	defer freeCString(coptionString)
-	cinputProfile := C.CString(inputProfile)
-	defer freeCString(cinputProfile)
-	coutputProfile := C.CString(outputProfile)
-	defer freeCString(coutputProfile)
+	var coptionString *C.char
+	if optionString != "" {
+		coptionString = C.CString(optionString)
+		defer freeCString(coptionString)
+	}
+	var cinputProfile *C.char
+	if inputProfile != "" {
+		cinputProfile = C.CString(inputProfile)
+		defer freeCString(cinputProfile)
+	}
+	var coutputProfile *C.char
+	if outputProfile != "" {
+		coutputProfile = C.CString(outputProfile)
+		defer freeCString(coutputProfile)
+	}
 	if err := C.vipsgen_thumbnail_source_with_options(source, &out, C.gint(width), coptionString, C.gint(height), C.VipsSize(size), C.int(boolToInt(noRotate)), C.VipsInteresting(crop), C.gint(interestingX), C.gint(interestingY), C.int(boolToInt(linear)), cinputProfile, coutputProfile, C.VipsIntent(cintent), intentSet, C.VipsFailOn(failOn)); err != 0 {
 		return nil, handleImageError(out)
 	}
@@ -6204,8 +6453,11 @@ func vipsgenTiffsaveWithOptions(in *C.VipsImage, filename string, compression Ti
 	}
 	cdepth, depthSet := optionInt(depth)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_tiffsave_with_options(in, cfilename, C.VipsForeignTiffCompression(compression), C.gint(q), C.VipsForeignTiffPredictor(predictor), C.int(boolToInt(tile)), C.gint(tileWidth), C.gint(tileHeight), C.int(boolToInt(pyramid)), C.int(boolToInt(miniswhite)), C.gint(bitdepth), C.VipsForeignTiffResunit(resunit), C.double(xres), C.double(yres), C.int(boolToInt(bigtiff)), C.int(boolToInt(properties)), C.VipsRegionShrink(regionShrink), C.gint(level), C.int(boolToInt(lossless)), C.VipsForeignDzDepth(cdepth), depthSet, C.int(boolToInt(subifd)), C.int(boolToInt(premultiply)), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -6235,8 +6487,11 @@ func vipsgenTiffsaveBufferWithOptions(in *C.VipsImage, compression TiffCompressi
 	}
 	cdepth, depthSet := optionInt(depth)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_tiffsave_buffer_with_options(in, &buf, &length, C.VipsForeignTiffCompression(compression), C.gint(q), C.VipsForeignTiffPredictor(predictor), C.int(boolToInt(tile)), C.gint(tileWidth), C.gint(tileHeight), C.int(boolToInt(pyramid)), C.int(boolToInt(miniswhite)), C.gint(bitdepth), C.VipsForeignTiffResunit(resunit), C.double(xres), C.double(yres), C.int(boolToInt(bigtiff)), C.int(boolToInt(properties)), C.VipsRegionShrink(regionShrink), C.gint(level), C.int(boolToInt(lossless)), C.VipsForeignDzDepth(cdepth), depthSet, C.int(boolToInt(subifd)), C.int(boolToInt(premultiply)), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -6263,8 +6518,11 @@ func vipsgenTiffsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCusto
 	}
 	cdepth, depthSet := optionInt(depth)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_tiffsave_target_with_options(in, target, C.VipsForeignTiffCompression(compression), C.gint(q), C.VipsForeignTiffPredictor(predictor), C.int(boolToInt(tile)), C.gint(tileWidth), C.gint(tileHeight), C.int(boolToInt(pyramid)), C.int(boolToInt(miniswhite)), C.gint(bitdepth), C.VipsForeignTiffResunit(resunit), C.double(xres), C.double(yres), C.int(boolToInt(bigtiff)), C.int(boolToInt(properties)), C.VipsRegionShrink(regionShrink), C.gint(level), C.int(boolToInt(lossless)), C.VipsForeignDzDepth(cdepth), depthSet, C.int(boolToInt(subifd)), C.int(boolToInt(premultiply)), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -6418,8 +6676,11 @@ func vipsgenUhdrsaveWithOptions(in *C.VipsImage, filename string, q int, gainmap
 	cpeakBrightness, peakBrightnessSet := optionFloat(peakBrightness)
 	cmaxContentBoost, maxContentBoostSet := optionFloat(maxContentBoost)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_uhdrsave_with_options(in, cfilename, C.gint(q), C.gint(gainmapScaleFactor), C.double(cpeakBrightness), peakBrightnessSet, C.double(cmaxContentBoost), maxContentBoostSet, C.int(boolToInt(optimizeCoding)), C.int(boolToInt(interlace)), C.VipsForeignSubsample(subsampleMode), C.int(boolToInt(trellisQuant)), C.int(boolToInt(overshootDeringing)), C.int(boolToInt(optimizeScans)), C.gint(quantTable), C.gint(restartInterval), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -6450,8 +6711,11 @@ func vipsgenUhdrsaveBufferWithOptions(in *C.VipsImage, q int, gainmapScaleFactor
 	cpeakBrightness, peakBrightnessSet := optionFloat(peakBrightness)
 	cmaxContentBoost, maxContentBoostSet := optionFloat(maxContentBoost)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_uhdrsave_buffer_with_options(in, &buf, &length, C.gint(q), C.gint(gainmapScaleFactor), C.double(cpeakBrightness), peakBrightnessSet, C.double(cmaxContentBoost), maxContentBoostSet, C.int(boolToInt(optimizeCoding)), C.int(boolToInt(interlace)), C.VipsForeignSubsample(subsampleMode), C.int(boolToInt(trellisQuant)), C.int(boolToInt(overshootDeringing)), C.int(boolToInt(optimizeScans)), C.gint(quantTable), C.gint(restartInterval), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -6479,8 +6743,11 @@ func vipsgenUhdrsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCusto
 	cpeakBrightness, peakBrightnessSet := optionFloat(peakBrightness)
 	cmaxContentBoost, maxContentBoostSet := optionFloat(maxContentBoost)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_uhdrsave_target_with_options(in, target, C.gint(q), C.gint(gainmapScaleFactor), C.double(cpeakBrightness), peakBrightnessSet, C.double(cmaxContentBoost), maxContentBoostSet, C.int(boolToInt(optimizeCoding)), C.int(boolToInt(interlace)), C.VipsForeignSubsample(subsampleMode), C.int(boolToInt(trellisQuant)), C.int(boolToInt(overshootDeringing)), C.int(boolToInt(optimizeScans)), C.gint(quantTable), C.gint(restartInterval), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -6569,8 +6836,11 @@ func vipsgenVipssaveWithOptions(in *C.VipsImage, filename string, keep *Keep, ba
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_vipssave_with_options(in, cfilename, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -6596,8 +6866,11 @@ func vipsgenVipssaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCusto
 		defer freeDoubleArray(cbackground)
 	}
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_vipssave_target_with_options(in, target, C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -6695,8 +6968,11 @@ func vipsgenWebpsaveWithOptions(in *C.VipsImage, filename string, q *int, lossle
 	ckmax, kmaxSet := optionInt(kmax)
 	ceffort, effortSet := optionInt(effort)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_webpsave_with_options(in, cfilename, C.gint(cq), qSet, C.int(boolToInt(lossless)), C.int(boolToInt(exact)), C.VipsForeignWebpPreset(preset), C.int(boolToInt(smartSubsample)), C.int(boolToInt(nearLossless)), C.gint(calphaQ), alphaQSet, C.int(boolToInt(minSize)), C.gint(ckmin), kminSet, C.gint(ckmax), kmaxSet, C.gint(ceffort), effortSet, C.gint(targetSize), C.int(boolToInt(mixed)), C.int(boolToInt(smartDeblock)), C.gint(passes), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
@@ -6730,8 +7006,11 @@ func vipsgenWebpsaveBufferWithOptions(in *C.VipsImage, q *int, lossless bool, ex
 	ckmax, kmaxSet := optionInt(kmax)
 	ceffort, effortSet := optionInt(effort)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_webpsave_buffer_with_options(in, &buf, &length, C.gint(cq), qSet, C.int(boolToInt(lossless)), C.int(boolToInt(exact)), C.VipsForeignWebpPreset(preset), C.int(boolToInt(smartSubsample)), C.int(boolToInt(nearLossless)), C.gint(calphaQ), alphaQSet, C.int(boolToInt(minSize)), C.gint(ckmin), kminSet, C.gint(ckmax), kmaxSet, C.gint(ceffort), effortSet, C.gint(targetSize), C.int(boolToInt(mixed)), C.int(boolToInt(smartDeblock)), C.gint(passes), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return nil, handleVipsError()
 	}
@@ -6762,8 +7041,11 @@ func vipsgenWebpsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCusto
 	ckmax, kmaxSet := optionInt(kmax)
 	ceffort, effortSet := optionInt(effort)
 	ckeep, keepSet := optionInt(keep)
-	cprofile := C.CString(profile)
-	defer freeCString(cprofile)
+	var cprofile *C.char
+	if profile != "" {
+		cprofile = C.CString(profile)
+		defer freeCString(cprofile)
+	}
 	if err := C.vipsgen_webpsave_target_with_options(in, target, C.gint(cq), qSet, C.int(boolToInt(lossless)), C.int(boolToInt(exact)), C.VipsForeignWebpPreset(preset), C.int(boolToInt(smartSubsample)), C.int(boolToInt(nearLossless)), C.gint(calphaQ), alphaQSet, C.int(boolToInt(minSize)), C.gint(ckmin), kminSet, C.gint(ckmax), kmaxSet, C.gint(ceffort), effortSet, C.gint(targetSize), C.int(boolToInt(mixed)), C.int(boolToInt(smartDeblock)), C.gint(passes), C.VipsForeignKeep(ckeep), keepSet, cbackground, cbackgroundLength, C.gint(pageHeight), cprofile); err != 0 {
 		return handleVipsError()
 	}
