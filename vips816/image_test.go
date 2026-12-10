@@ -3757,6 +3757,50 @@ func TestTarget(t *testing.T) {
 	assert.Equal(t, "WEBP", string(data[8:12]), "Should contain WEBP signature")
 }
 
+// seekCounter is a seekable ReadCloser that counts the seeks libvips makes.
+type seekCounter struct {
+	*bytes.Reader
+	seeks int
+}
+
+func (r *seekCounter) Seek(offset int64, whence int) (int64, error) {
+	r.seeks++
+	return r.Reader.Seek(offset, whence)
+}
+
+func (r *seekCounter) Close() error { return nil }
+
+func TestSourceSeekable(t *testing.T) {
+	// TIFF decoding seeks, so it shows whether seeks reach the reader.
+	white, err := createWhiteImage(512, 512)
+	require.NoError(t, err)
+	tiff, err := white.TiffsaveBuffer(nil)
+	white.Close()
+	require.NoError(t, err)
+
+	load := func(t *testing.T, reader io.ReadCloser) {
+		t.Helper()
+		source := NewSource(reader)
+		defer source.Close()
+		img, err := NewImageFromSource(source, nil)
+		require.NoError(t, err)
+		defer img.Close()
+		avg, err := img.Avg()
+		require.NoError(t, err)
+		assert.Equal(t, 255.0, avg)
+	}
+
+	t.Run("seekable", func(t *testing.T) {
+		reader := &seekCounter{Reader: bytes.NewReader(tiff)}
+		load(t, reader)
+		assert.Positive(t, reader.seeks)
+	})
+	// io.NopCloser hides Seek, so libvips reads the source as a stream.
+	t.Run("unseekable", func(t *testing.T) {
+		load(t, io.NopCloser(bytes.NewReader(tiff)))
+	})
+}
+
 func TestTargetLifecycle(t *testing.T) {
 	// Test target lifecycle management
 
