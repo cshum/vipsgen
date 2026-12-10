@@ -959,7 +959,7 @@ func vipsgenCsvloadWithOptions(filename string, skip int, lines int, whitespace 
 }
 
 // vipsgenCsvloadSource vips_csvload_source load csv
-func vipsgenCsvloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenCsvloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_csvload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -968,7 +968,7 @@ func vipsgenCsvloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenCsvloadSourceWithOptions vips_csvload_source load csv with optional arguments
-func vipsgenCsvloadSourceWithOptions(source *C.VipsSourceCustom, skip int, lines int, whitespace *string, separator *string, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenCsvloadSourceWithOptions(source *C.VipsSource, skip int, lines int, whitespace *string, separator *string, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	cwhitespace, whitespaceSet := optionString(whitespace)
 	defer freeCString(cwhitespace)
@@ -1013,7 +1013,7 @@ func vipsgenCsvsaveWithOptions(in *C.VipsImage, filename string, separator *stri
 }
 
 // vipsgenCsvsaveTarget vips_csvsave_target save image to csv
-func vipsgenCsvsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenCsvsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_csvsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -1022,7 +1022,7 @@ func vipsgenCsvsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenCsvsaveTargetWithOptions vips_csvsave_target save image to csv with optional arguments
-func vipsgenCsvsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, separator *string, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenCsvsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, separator *string, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -1368,7 +1368,7 @@ func vipsgenDzsaveBufferWithOptions(in *C.VipsImage, imagename string, layout Dz
 }
 
 // vipsgenDzsaveTarget vips_dzsave_target save image to deepzoom target
-func vipsgenDzsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenDzsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_dzsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -1377,7 +1377,7 @@ func vipsgenDzsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenDzsaveTargetWithOptions vips_dzsave_target save image to deepzoom target with optional arguments
-func vipsgenDzsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, imagename string, layout DzLayout, suffix string, overlap *int, tileSize int, centre bool, depth DzDepth, angle Angle, container DzContainer, compression int, regionShrink RegionShrink, skipBlanks *int, id *string, q int, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenDzsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, imagename string, layout DzLayout, suffix string, overlap *int, tileSize int, centre bool, depth DzDepth, angle Angle, container DzContainer, compression int, regionShrink RegionShrink, skipBlanks *int, id *string, q int, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -1822,7 +1822,7 @@ func vipsgenGifloadBufferWithOptions(buf []byte, n int, page int, memory bool, a
 }
 
 // vipsgenGifloadSource vips_gifload_source load gif from source
-func vipsgenGifloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenGifloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_gifload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -1831,7 +1831,7 @@ func vipsgenGifloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenGifloadSourceWithOptions vips_gifload_source load gif from source with optional arguments
-func vipsgenGifloadSourceWithOptions(source *C.VipsSourceCustom, n int, page int, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenGifloadSourceWithOptions(source *C.VipsSource, n int, page int, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_gifload_source_with_options(source, &out, C.gint(n), C.gint(page), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -1904,7 +1904,7 @@ func vipsgenGifsaveBufferWithOptions(in *C.VipsImage, dither *float64, effort in
 }
 
 // vipsgenGifsaveTarget vips_gifsave_target save as gif
-func vipsgenGifsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenGifsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_gifsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -1913,7 +1913,7 @@ func vipsgenGifsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenGifsaveTargetWithOptions vips_gifsave_target save as gif with optional arguments
-func vipsgenGifsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, dither *float64, effort int, bitdepth int, interframeMaxerror float64, reuse bool, interpaletteMaxerror *float64, interlace bool, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenGifsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, dither *float64, effort int, bitdepth int, interframeMaxerror float64, reuse bool, interpaletteMaxerror *float64, interlace bool, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -2049,7 +2049,7 @@ func vipsgenHeifloadBufferWithOptions(buf []byte, page int, n int, thumbnail boo
 }
 
 // vipsgenHeifloadSource vips_heifload_source load a HEIF image
-func vipsgenHeifloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenHeifloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_heifload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2058,7 +2058,7 @@ func vipsgenHeifloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenHeifloadSourceWithOptions vips_heifload_source load a HEIF image with optional arguments
-func vipsgenHeifloadSourceWithOptions(source *C.VipsSourceCustom, page int, n int, thumbnail bool, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenHeifloadSourceWithOptions(source *C.VipsSource, page int, n int, thumbnail bool, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_heifload_source_with_options(source, &out, C.gint(page), C.gint(n), C.int(boolToInt(thumbnail)), C.int(boolToInt(unlimited)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -2129,7 +2129,7 @@ func vipsgenHeifsaveBufferWithOptions(in *C.VipsImage, q int, bitdepth int, loss
 }
 
 // vipsgenHeifsaveTarget vips_heifsave_target save image in HEIF format
-func vipsgenHeifsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenHeifsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_heifsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -2138,7 +2138,7 @@ func vipsgenHeifsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenHeifsaveTargetWithOptions vips_heifsave_target save image in HEIF format with optional arguments
-func vipsgenHeifsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, q int, bitdepth int, lossless bool, compression HeifCompression, effort *int, subsampleMode Subsample, encoder HeifEncoder, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenHeifsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, q int, bitdepth int, lossless bool, compression HeifCompression, effort *int, subsampleMode Subsample, encoder HeifEncoder, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -2588,7 +2588,7 @@ func vipsgenJp2kloadBufferWithOptions(buf []byte, page int, memory bool, access 
 }
 
 // vipsgenJp2kloadSource vips_jp2kload_source load JPEG2000 image
-func vipsgenJp2kloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenJp2kloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_jp2kload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2597,7 +2597,7 @@ func vipsgenJp2kloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenJp2kloadSourceWithOptions vips_jp2kload_source load JPEG2000 image with optional arguments
-func vipsgenJp2kloadSourceWithOptions(source *C.VipsSourceCustom, page int, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenJp2kloadSourceWithOptions(source *C.VipsSource, page int, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_jp2kload_source_with_options(source, &out, C.gint(page), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -2668,7 +2668,7 @@ func vipsgenJp2ksaveBufferWithOptions(in *C.VipsImage, tileWidth int, tileHeight
 }
 
 // vipsgenJp2ksaveTarget vips_jp2ksave_target save image in JPEG2000 format
-func vipsgenJp2ksaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenJp2ksaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_jp2ksave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -2677,7 +2677,7 @@ func vipsgenJp2ksaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenJp2ksaveTargetWithOptions vips_jp2ksave_target save image in JPEG2000 format with optional arguments
-func vipsgenJp2ksaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, tileWidth int, tileHeight int, lossless bool, q int, subsampleMode *Subsample, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenJp2ksaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, tileWidth int, tileHeight int, lossless bool, q int, subsampleMode *Subsample, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -2742,7 +2742,7 @@ func vipsgenJpegloadBufferWithOptions(buf []byte, shrink int, autorotate bool, u
 }
 
 // vipsgenJpegloadSource vips_jpegload_source load image from jpeg source
-func vipsgenJpegloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenJpegloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_jpegload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2751,7 +2751,7 @@ func vipsgenJpegloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenJpegloadSourceWithOptions vips_jpegload_source load image from jpeg source with optional arguments
-func vipsgenJpegloadSourceWithOptions(source *C.VipsSourceCustom, shrink int, autorotate bool, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenJpegloadSourceWithOptions(source *C.VipsSource, shrink int, autorotate bool, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_jpegload_source_with_options(source, &out, C.gint(shrink), C.int(boolToInt(autorotate)), C.int(boolToInt(unlimited)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -2820,7 +2820,7 @@ func vipsgenJpegsaveBufferWithOptions(in *C.VipsImage, q int, optimizeCoding boo
 }
 
 // vipsgenJpegsaveTarget vips_jpegsave_target save image to jpeg target
-func vipsgenJpegsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenJpegsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_jpegsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -2829,7 +2829,7 @@ func vipsgenJpegsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenJpegsaveTargetWithOptions vips_jpegsave_target save image to jpeg target with optional arguments
-func vipsgenJpegsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, q int, optimizeCoding bool, interlace bool, trellisQuant bool, overshootDeringing bool, optimizeScans bool, quantTable int, subsampleMode Subsample, restartInterval int, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenJpegsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, q int, optimizeCoding bool, interlace bool, trellisQuant bool, overshootDeringing bool, optimizeScans bool, quantTable int, subsampleMode Subsample, restartInterval int, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -2893,7 +2893,7 @@ func vipsgenJxlloadBufferWithOptions(buf []byte, page int, n int, memory bool, a
 }
 
 // vipsgenJxlloadSource vips_jxlload_source load JPEG-XL image
-func vipsgenJxlloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenJxlloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_jxlload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -2902,7 +2902,7 @@ func vipsgenJxlloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenJxlloadSourceWithOptions vips_jxlload_source load JPEG-XL image with optional arguments
-func vipsgenJxlloadSourceWithOptions(source *C.VipsSourceCustom, page int, n int, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenJxlloadSourceWithOptions(source *C.VipsSource, page int, n int, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_jxlload_source_with_options(source, &out, C.gint(page), C.gint(n), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -2975,7 +2975,7 @@ func vipsgenJxlsaveBufferWithOptions(in *C.VipsImage, tier int, distance *float6
 }
 
 // vipsgenJxlsaveTarget vips_jxlsave_target save image in JPEG-XL format
-func vipsgenJxlsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenJxlsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_jxlsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -2984,7 +2984,7 @@ func vipsgenJxlsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenJxlsaveTargetWithOptions vips_jxlsave_target save image in JPEG-XL format with optional arguments
-func vipsgenJxlsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, tier int, distance *float64, effort int, lossless bool, q *int, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenJxlsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, tier int, distance *float64, effort int, lossless bool, q *int, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -3573,7 +3573,7 @@ func vipsgenMatrixloadWithOptions(filename string, memory bool, access Access, f
 }
 
 // vipsgenMatrixloadSource vips_matrixload_source load matrix
-func vipsgenMatrixloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenMatrixloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_matrixload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -3582,7 +3582,7 @@ func vipsgenMatrixloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenMatrixloadSourceWithOptions vips_matrixload_source load matrix with optional arguments
-func vipsgenMatrixloadSourceWithOptions(source *C.VipsSourceCustom, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenMatrixloadSourceWithOptions(source *C.VipsSource, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_matrixload_source_with_options(source, &out, C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -3648,7 +3648,7 @@ func vipsgenMatrixsaveWithOptions(in *C.VipsImage, filename string, keep *Keep, 
 }
 
 // vipsgenMatrixsaveTarget vips_matrixsave_target save image to matrix
-func vipsgenMatrixsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenMatrixsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_matrixsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -3657,7 +3657,7 @@ func vipsgenMatrixsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error 
 }
 
 // vipsgenMatrixsaveTargetWithOptions vips_matrixsave_target save image to matrix with optional arguments
-func vipsgenMatrixsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenMatrixsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -3954,7 +3954,7 @@ func vipsgenNiftiloadWithOptions(filename string, memory bool, access Access, fa
 }
 
 // vipsgenNiftiloadSource vips_niftiload_source load NIfTI volumes
-func vipsgenNiftiloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenNiftiloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_niftiload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -3963,7 +3963,7 @@ func vipsgenNiftiloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenNiftiloadSourceWithOptions vips_niftiload_source load NIfTI volumes with optional arguments
-func vipsgenNiftiloadSourceWithOptions(source *C.VipsSourceCustom, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenNiftiloadSourceWithOptions(source *C.VipsSource, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_niftiload_source_with_options(source, &out, C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -4048,7 +4048,7 @@ func vipsgenOpenslideloadWithOptions(filename string, level int, autocrop bool, 
 }
 
 // vipsgenOpenslideloadSource vips_openslideload_source load source with OpenSlide
-func vipsgenOpenslideloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenOpenslideloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_openslideload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -4057,7 +4057,7 @@ func vipsgenOpenslideloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error
 }
 
 // vipsgenOpenslideloadSourceWithOptions vips_openslideload_source load source with OpenSlide with optional arguments
-func vipsgenOpenslideloadSourceWithOptions(source *C.VipsSourceCustom, level int, autocrop bool, associated string, attachAssociated bool, rgb bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenOpenslideloadSourceWithOptions(source *C.VipsSource, level int, autocrop bool, associated string, attachAssociated bool, rgb bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	cassociated := C.CString(associated)
 	defer freeCString(cassociated)
@@ -4134,7 +4134,7 @@ func vipsgenPdfloadBufferWithOptions(buf []byte, page int, n int, dpi float64, s
 }
 
 // vipsgenPdfloadSource vips_pdfload_source load PDF from source
-func vipsgenPdfloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenPdfloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_pdfload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -4143,7 +4143,7 @@ func vipsgenPdfloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenPdfloadSourceWithOptions vips_pdfload_source load PDF from source with optional arguments
-func vipsgenPdfloadSourceWithOptions(source *C.VipsSourceCustom, page int, n int, dpi float64, scale *float64, background []float64, password string, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenPdfloadSourceWithOptions(source *C.VipsSource, page int, n int, dpi float64, scale *float64, background []float64, password string, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
@@ -4246,7 +4246,7 @@ func vipsgenPngloadBufferWithOptions(buf []byte, unlimited bool, memory bool, ac
 }
 
 // vipsgenPngloadSource vips_pngload_source load png from source
-func vipsgenPngloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenPngloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_pngload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -4255,7 +4255,7 @@ func vipsgenPngloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenPngloadSourceWithOptions vips_pngload_source load png from source with optional arguments
-func vipsgenPngloadSourceWithOptions(source *C.VipsSourceCustom, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenPngloadSourceWithOptions(source *C.VipsSource, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_pngload_source_with_options(source, &out, C.int(boolToInt(unlimited)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -4330,7 +4330,7 @@ func vipsgenPngsaveBufferWithOptions(in *C.VipsImage, compression *int, interlac
 }
 
 // vipsgenPngsaveTarget vips_pngsave_target save image to target as PNG
-func vipsgenPngsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenPngsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_pngsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -4339,7 +4339,7 @@ func vipsgenPngsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenPngsaveTargetWithOptions vips_pngsave_target save image to target as PNG with optional arguments
-func vipsgenPngsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, compression *int, interlace bool, filter PngFilter, palette bool, q *int, dither *float64, bitdepth int, effort int, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenPngsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, compression *int, interlace bool, filter PngFilter, palette bool, q *int, dither *float64, bitdepth int, effort int, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -4382,7 +4382,7 @@ func vipsgenPpmloadWithOptions(filename string, memory bool, access Access, fail
 }
 
 // vipsgenPpmloadSource vips_ppmload_source load ppm base class
-func vipsgenPpmloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenPpmloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_ppmload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -4391,7 +4391,7 @@ func vipsgenPpmloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenPpmloadSourceWithOptions vips_ppmload_source load ppm base class with optional arguments
-func vipsgenPpmloadSourceWithOptions(source *C.VipsSourceCustom, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenPpmloadSourceWithOptions(source *C.VipsSource, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_ppmload_source_with_options(source, &out, C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -4431,7 +4431,7 @@ func vipsgenPpmsaveWithOptions(in *C.VipsImage, filename string, format *PpmForm
 }
 
 // vipsgenPpmsaveTarget vips_ppmsave_target save to ppm
-func vipsgenPpmsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenPpmsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_ppmsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -4440,7 +4440,7 @@ func vipsgenPpmsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenPpmsaveTargetWithOptions vips_ppmsave_target save to ppm with optional arguments
-func vipsgenPpmsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, format *PpmFormat, ascii bool, bitdepth int, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenPpmsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, format *PpmFormat, ascii bool, bitdepth int, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -4591,7 +4591,7 @@ func vipsgenRadloadBufferWithOptions(buf []byte, memory bool, access Access, fai
 }
 
 // vipsgenRadloadSource vips_radload_source load rad from source
-func vipsgenRadloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenRadloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_radload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -4600,7 +4600,7 @@ func vipsgenRadloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenRadloadSourceWithOptions vips_radload_source load rad from source with optional arguments
-func vipsgenRadloadSourceWithOptions(source *C.VipsSourceCustom, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenRadloadSourceWithOptions(source *C.VipsSource, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_radload_source_with_options(source, &out, C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -4669,7 +4669,7 @@ func vipsgenRadsaveBufferWithOptions(in *C.VipsImage, keep *Keep, background []f
 }
 
 // vipsgenRadsaveTarget vips_radsave_target save image to Radiance target
-func vipsgenRadsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenRadsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_radsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -4678,7 +4678,7 @@ func vipsgenRadsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenRadsaveTargetWithOptions vips_radsave_target save image to Radiance target with optional arguments
-func vipsgenRadsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenRadsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -4787,7 +4787,7 @@ func vipsgenRawsaveBufferWithOptions(in *C.VipsImage, keep *Keep, background []f
 }
 
 // vipsgenRawsaveTarget vips_rawsave_target write raw image to target
-func vipsgenRawsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenRawsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_rawsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -4796,7 +4796,7 @@ func vipsgenRawsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenRawsaveTargetWithOptions vips_rawsave_target write raw image to target with optional arguments
-func vipsgenRawsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenRawsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -5490,7 +5490,7 @@ func vipsgenSvgloadBufferWithOptions(buf []byte, dpi float64, scale float64, unl
 }
 
 // vipsgenSvgloadSource vips_svgload_source load svg from source
-func vipsgenSvgloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenSvgloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_svgload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5499,7 +5499,7 @@ func vipsgenSvgloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenSvgloadSourceWithOptions vips_svgload_source load svg from source with optional arguments
-func vipsgenSvgloadSourceWithOptions(source *C.VipsSourceCustom, dpi float64, scale float64, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenSvgloadSourceWithOptions(source *C.VipsSource, dpi float64, scale float64, unlimited bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_svgload_source_with_options(source, &out, C.double(dpi), C.double(scale), C.int(boolToInt(unlimited)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -5675,7 +5675,7 @@ func vipsgenThumbnailImageWithOptions(in *C.VipsImage, width int, height int, si
 }
 
 // vipsgenThumbnailSource vips_thumbnail_source generate thumbnail from source
-func vipsgenThumbnailSource(source *C.VipsSourceCustom, width int) (*C.VipsImage, error) {
+func vipsgenThumbnailSource(source *C.VipsSource, width int) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_thumbnail_source(source, &out, C.gint(width)); err != 0 {
 		return nil, handleImageError(out)
@@ -5684,7 +5684,7 @@ func vipsgenThumbnailSource(source *C.VipsSourceCustom, width int) (*C.VipsImage
 }
 
 // vipsgenThumbnailSourceWithOptions vips_thumbnail_source generate thumbnail from source with optional arguments
-func vipsgenThumbnailSourceWithOptions(source *C.VipsSourceCustom, width int, optionString string, height int, size Size, noRotate bool, crop Interesting, linear bool, importProfile string, exportProfile string, intent *Intent, failOn FailOn) (*C.VipsImage, error) {
+func vipsgenThumbnailSourceWithOptions(source *C.VipsSource, width int, optionString string, height int, size Size, noRotate bool, crop Interesting, linear bool, importProfile string, exportProfile string, intent *Intent, failOn FailOn) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	cintent, intentSet := optionInt(intent)
 	coptionString := C.CString(optionString)
@@ -5746,7 +5746,7 @@ func vipsgenTiffloadBufferWithOptions(buf []byte, page int, subifd int, n int, a
 }
 
 // vipsgenTiffloadSource vips_tiffload_source load tiff from source
-func vipsgenTiffloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenTiffloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_tiffload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5755,7 +5755,7 @@ func vipsgenTiffloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenTiffloadSourceWithOptions vips_tiffload_source load tiff from source with optional arguments
-func vipsgenTiffloadSourceWithOptions(source *C.VipsSourceCustom, page int, subifd int, n int, autorotate bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenTiffloadSourceWithOptions(source *C.VipsSource, page int, subifd int, n int, autorotate bool, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_tiffload_source_with_options(source, &out, C.gint(page), C.gint(subifd), C.gint(n), C.int(boolToInt(autorotate)), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -5826,7 +5826,7 @@ func vipsgenTiffsaveBufferWithOptions(in *C.VipsImage, compression TiffCompressi
 }
 
 // vipsgenTiffsaveTarget vips_tiffsave_target save image to tiff target
-func vipsgenTiffsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenTiffsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_tiffsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -5835,7 +5835,7 @@ func vipsgenTiffsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenTiffsaveTargetWithOptions vips_tiffsave_target save image to tiff target with optional arguments
-func vipsgenTiffsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, compression TiffCompression, q int, predictor TiffPredictor, tile bool, tileWidth int, tileHeight int, pyramid bool, miniswhite bool, bitdepth int, resunit TiffResunit, xres float64, yres float64, bigtiff bool, properties bool, regionShrink RegionShrink, level int, lossless bool, depth *DzDepth, subifd bool, premultiply bool, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenTiffsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, compression TiffCompression, q int, predictor TiffPredictor, tile bool, tileWidth int, tileHeight int, pyramid bool, miniswhite bool, bitdepth int, resunit TiffResunit, xres float64, yres float64, bigtiff bool, properties bool, regionShrink RegionShrink, level int, lossless bool, depth *DzDepth, subifd bool, premultiply bool, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -5955,7 +5955,7 @@ func vipsgenVipsloadWithOptions(filename string, memory bool, access Access, fai
 }
 
 // vipsgenVipsloadSource vips_vipsload_source load vips from source
-func vipsgenVipsloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenVipsloadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_vipsload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -5964,7 +5964,7 @@ func vipsgenVipsloadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenVipsloadSourceWithOptions vips_vipsload_source load vips from source with optional arguments
-func vipsgenVipsloadSourceWithOptions(source *C.VipsSourceCustom, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenVipsloadSourceWithOptions(source *C.VipsSource, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_vipsload_source_with_options(source, &out, C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -6003,7 +6003,7 @@ func vipsgenVipssaveWithOptions(in *C.VipsImage, filename string, keep *Keep, ba
 }
 
 // vipsgenVipssaveTarget vips_vipssave_target save image to target in vips format
-func vipsgenVipssaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenVipssaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_vipssave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -6012,7 +6012,7 @@ func vipsgenVipssaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenVipssaveTargetWithOptions vips_vipssave_target save image to target in vips format with optional arguments
-func vipsgenVipssaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenVipssaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -6076,7 +6076,7 @@ func vipsgenWebploadBufferWithOptions(buf []byte, page int, n int, scale float64
 }
 
 // vipsgenWebploadSource vips_webpload_source load webp from source
-func vipsgenWebploadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
+func vipsgenWebploadSource(source *C.VipsSource) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_webpload_source(source, &out); err != 0 {
 		return nil, handleImageError(out)
@@ -6085,7 +6085,7 @@ func vipsgenWebploadSource(source *C.VipsSourceCustom) (*C.VipsImage, error) {
 }
 
 // vipsgenWebploadSourceWithOptions vips_webpload_source load webp from source with optional arguments
-func vipsgenWebploadSourceWithOptions(source *C.VipsSourceCustom, page int, n int, scale float64, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
+func vipsgenWebploadSourceWithOptions(source *C.VipsSource, page int, n int, scale float64, memory bool, access Access, failOn FailOn, revalidate bool) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	if err := C.vipsgen_webpload_source_with_options(source, &out, C.gint(page), C.gint(n), C.double(scale), C.int(boolToInt(memory)), C.VipsAccess(access), C.VipsFailOn(failOn), C.int(boolToInt(revalidate))); err != 0 {
 		return nil, handleImageError(out)
@@ -6164,7 +6164,7 @@ func vipsgenWebpsaveBufferWithOptions(in *C.VipsImage, q *int, lossless bool, pr
 }
 
 // vipsgenWebpsaveTarget vips_webpsave_target save as WebP
-func vipsgenWebpsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
+func vipsgenWebpsaveTarget(in *C.VipsImage, target *C.VipsTarget) error {
 
 	if err := C.vipsgen_webpsave_target(in, target); err != 0 {
 		return handleVipsError()
@@ -6173,7 +6173,7 @@ func vipsgenWebpsaveTarget(in *C.VipsImage, target *C.VipsTargetCustom) error {
 }
 
 // vipsgenWebpsaveTargetWithOptions vips_webpsave_target save as WebP with optional arguments
-func vipsgenWebpsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTargetCustom, q *int, lossless bool, preset WebpPreset, smartSubsample bool, nearLossless bool, alphaQ *int, minSize bool, kmin *int, kmax *int, effort *int, targetSize int, mixed bool, smartDeblock bool, passes int, keep *Keep, background []float64, pageHeight int, profile string) error {
+func vipsgenWebpsaveTargetWithOptions(in *C.VipsImage, target *C.VipsTarget, q *int, lossless bool, preset WebpPreset, smartSubsample bool, nearLossless bool, alphaQ *int, minSize bool, kmin *int, kmax *int, effort *int, targetSize int, mixed bool, smartDeblock bool, passes int, keep *Keep, background []float64, pageHeight int, profile string) error {
 	cbackground, cbackgroundLength, err := convertToDoubleArray(background)
 	if err != nil {
 		return err
@@ -6282,7 +6282,7 @@ func clearImage(img *C.VipsImage) {
 }
 
 // vipsgenImageFromSource vips_image_new_from_source
-func vipsgenImageFromSource(src *C.VipsSourceCustom, params *LoadOptions) (*C.VipsImage, error) {
+func vipsgenImageFromSource(src *C.VipsSource, params *LoadOptions) (*C.VipsImage, error) {
 	var out *C.VipsImage
 	var code C.int
 	var optionString string

@@ -784,15 +784,15 @@ int vipsgen_csvload_with_options(const char* filename, VipsImage** out, gint ski
     return result;
 }
 
-int vipsgen_csvload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_csvload_source((VipsSource*) source, out, NULL);
+int vipsgen_csvload_source(VipsSource* source, VipsImage** out) {
+    return vips_csvload_source(source, out, NULL);
 }
 
-int vipsgen_csvload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint skip, gint lines, const char* whitespace, int whitespace_set, const char* separator, int separator_set, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_csvload_source_with_options(VipsSource* source, VipsImage** out, gint skip, gint lines, const char* whitespace, int whitespace_set, const char* separator, int separator_set, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("csvload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_int(operation, "skip", skip) ||
         vipsgen_set_int(operation, "lines", lines) ||
         (whitespace_set && vips_object_set(VIPS_OBJECT(operation), "whitespace", whitespace, NULL)) ||
@@ -836,18 +836,18 @@ int vipsgen_csvsave_with_options(VipsImage* in, const char* filename, const char
     return result;
 }
 
-int vipsgen_csvsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_csvsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_csvsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_csvsave_target(in, target, NULL);
 }
 
-int vipsgen_csvsave_target_with_options(VipsImage* in, VipsTargetCustom* target, const char* separator, int separator_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_csvsave_target_with_options(VipsImage* in, VipsTarget* target, const char* separator, int separator_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("csvsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         (separator_set && vips_object_set(VIPS_OBJECT(operation), "separator", separator, NULL)) ||
         (keep_set && vips_object_set(VIPS_OBJECT(operation), "keep", keep, NULL)) ||
         vipsgen_set_array_double(operation, "background", background_array) ||
@@ -1075,18 +1075,18 @@ int vipsgen_dzsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, c
     return result;
 }
 
-int vipsgen_dzsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_dzsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_dzsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_dzsave_target(in, target, NULL);
 }
 
-int vipsgen_dzsave_target_with_options(VipsImage* in, VipsTargetCustom* target, const char* imagename, VipsForeignDzLayout layout, const char* suffix, gint overlap, int overlap_set, gint tile_size, gboolean centre, VipsForeignDzDepth depth, VipsAngle angle, VipsForeignDzContainer container, gint compression, VipsRegionShrink region_shrink, gint skip_blanks, int skip_blanks_set, const char* id, int id_set, gint Q, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_dzsave_target_with_options(VipsImage* in, VipsTarget* target, const char* imagename, VipsForeignDzLayout layout, const char* suffix, gint overlap, int overlap_set, gint tile_size, gboolean centre, VipsForeignDzDepth depth, VipsAngle angle, VipsForeignDzContainer container, gint compression, VipsRegionShrink region_shrink, gint skip_blanks, int skip_blanks_set, const char* id, int id_set, gint Q, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("dzsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         vipsgen_set_string(operation, "imagename", imagename) ||
         vipsgen_set_int(operation, "layout", layout) ||
         vipsgen_set_string(operation, "suffix", suffix) ||
@@ -1471,15 +1471,15 @@ int vipsgen_gifload_buffer_with_options(void* buf, size_t len, VipsImage** out, 
     return result;
 }
 
-int vipsgen_gifload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_gifload_source((VipsSource*) source, out, NULL);
+int vipsgen_gifload_source(VipsSource* source, VipsImage** out) {
+    return vips_gifload_source(source, out, NULL);
 }
 
-int vipsgen_gifload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint n, gint page, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_gifload_source_with_options(VipsSource* source, VipsImage** out, gint n, gint page, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("gifload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_int(operation, "n", n) ||
         vipsgen_set_int(operation, "page", page) ||
         vipsgen_set_bool(operation, "memory", memory) ||
@@ -1561,18 +1561,18 @@ int vipsgen_gifsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, 
     return result;
 }
 
-int vipsgen_gifsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_gifsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_gifsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_gifsave_target(in, target, NULL);
 }
 
-int vipsgen_gifsave_target_with_options(VipsImage* in, VipsTargetCustom* target, double dither, int dither_set, gint effort, gint bitdepth, double interframe_maxerror, gboolean reuse, double interpalette_maxerror, int interpalette_maxerror_set, gboolean interlace, gboolean keep_duplicate_frames, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_gifsave_target_with_options(VipsImage* in, VipsTarget* target, double dither, int dither_set, gint effort, gint bitdepth, double interframe_maxerror, gboolean reuse, double interpalette_maxerror, int interpalette_maxerror_set, gboolean interlace, gboolean keep_duplicate_frames, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("gifsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         (dither_set && vips_object_set(VIPS_OBJECT(operation), "dither", dither, NULL)) ||
         vipsgen_set_int(operation, "effort", effort) ||
         vipsgen_set_int(operation, "bitdepth", bitdepth) ||
@@ -1719,15 +1719,15 @@ int vipsgen_heifload_buffer_with_options(void* buf, size_t len, VipsImage** out,
     return result;
 }
 
-int vipsgen_heifload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_heifload_source((VipsSource*) source, out, NULL);
+int vipsgen_heifload_source(VipsSource* source, VipsImage** out) {
+    return vips_heifload_source(source, out, NULL);
 }
 
-int vipsgen_heifload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gint n, gboolean thumbnail, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_heifload_source_with_options(VipsSource* source, VipsImage** out, gint page, gint n, gboolean thumbnail, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("heifload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_int(operation, "page", page) ||
         vipsgen_set_int(operation, "n", n) ||
         vipsgen_set_bool(operation, "thumbnail", thumbnail) ||
@@ -1809,18 +1809,18 @@ int vipsgen_heifsave_buffer_with_options(VipsImage* in, void** buf, size_t* len,
     return result;
 }
 
-int vipsgen_heifsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_heifsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_heifsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_heifsave_target(in, target, NULL);
 }
 
-int vipsgen_heifsave_target_with_options(VipsImage* in, VipsTargetCustom* target, gint Q, gint bitdepth, gboolean lossless, VipsForeignHeifCompression compression, gint effort, int effort_set, VipsForeignSubsample subsample_mode, VipsForeignHeifEncoder encoder, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_heifsave_target_with_options(VipsImage* in, VipsTarget* target, gint Q, gint bitdepth, gboolean lossless, VipsForeignHeifCompression compression, gint effort, int effort_set, VipsForeignSubsample subsample_mode, VipsForeignHeifEncoder encoder, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("heifsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         vipsgen_set_int(operation, "Q", Q) ||
         vipsgen_set_int(operation, "bitdepth", bitdepth) ||
         vipsgen_set_bool(operation, "lossless", lossless) ||
@@ -2250,15 +2250,15 @@ int vipsgen_jp2kload_buffer_with_options(void* buf, size_t len, VipsImage** out,
     return result;
 }
 
-int vipsgen_jp2kload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_jp2kload_source((VipsSource*) source, out, NULL);
+int vipsgen_jp2kload_source(VipsSource* source, VipsImage** out) {
+    return vips_jp2kload_source(source, out, NULL);
 }
 
-int vipsgen_jp2kload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gboolean oneshot, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_jp2kload_source_with_options(VipsSource* source, VipsImage** out, gint page, gboolean oneshot, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("jp2kload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_int(operation, "page", page) ||
         vipsgen_set_bool(operation, "oneshot", oneshot) ||
         vipsgen_set_bool(operation, "memory", memory) ||
@@ -2334,18 +2334,18 @@ int vipsgen_jp2ksave_buffer_with_options(VipsImage* in, void** buf, size_t* len,
     return result;
 }
 
-int vipsgen_jp2ksave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_jp2ksave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_jp2ksave_target(VipsImage* in, VipsTarget* target) {
+    return vips_jp2ksave_target(in, target, NULL);
 }
 
-int vipsgen_jp2ksave_target_with_options(VipsImage* in, VipsTargetCustom* target, gint tile_width, gint tile_height, gboolean lossless, gint Q, VipsForeignSubsample subsample_mode, int subsample_mode_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_jp2ksave_target_with_options(VipsImage* in, VipsTarget* target, gint tile_width, gint tile_height, gboolean lossless, gint Q, VipsForeignSubsample subsample_mode, int subsample_mode_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("jp2ksave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         vipsgen_set_int(operation, "tile_width", tile_width) ||
         vipsgen_set_int(operation, "tile_height", tile_height) ||
         vipsgen_set_bool(operation, "lossless", lossless) ||
@@ -2419,15 +2419,15 @@ int vipsgen_jpegload_buffer_with_options(void* buf, size_t len, VipsImage** out,
     return result;
 }
 
-int vipsgen_jpegload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_jpegload_source((VipsSource*) source, out, NULL);
+int vipsgen_jpegload_source(VipsSource* source, VipsImage** out) {
+    return vips_jpegload_source(source, out, NULL);
 }
 
-int vipsgen_jpegload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint shrink, gboolean autorotate, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_jpegload_source_with_options(VipsSource* source, VipsImage** out, gint shrink, gboolean autorotate, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("jpegload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_int(operation, "shrink", shrink) ||
         vipsgen_set_bool(operation, "autorotate", autorotate) ||
         vipsgen_set_bool(operation, "unlimited", unlimited) ||
@@ -2512,18 +2512,18 @@ int vipsgen_jpegsave_buffer_with_options(VipsImage* in, void** buf, size_t* len,
     return result;
 }
 
-int vipsgen_jpegsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_jpegsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_jpegsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_jpegsave_target(in, target, NULL);
 }
 
-int vipsgen_jpegsave_target_with_options(VipsImage* in, VipsTargetCustom* target, gint Q, gboolean optimize_coding, gboolean interlace, gboolean trellis_quant, gboolean overshoot_deringing, gboolean optimize_scans, gint quant_table, VipsForeignSubsample subsample_mode, gint restart_interval, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_jpegsave_target_with_options(VipsImage* in, VipsTarget* target, gint Q, gboolean optimize_coding, gboolean interlace, gboolean trellis_quant, gboolean overshoot_deringing, gboolean optimize_scans, gint quant_table, VipsForeignSubsample subsample_mode, gint restart_interval, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("jpegsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         vipsgen_set_int(operation, "Q", Q) ||
         vipsgen_set_bool(operation, "optimize_coding", optimize_coding) ||
         vipsgen_set_bool(operation, "interlace", interlace) ||
@@ -2599,15 +2599,15 @@ int vipsgen_jxlload_buffer_with_options(void* buf, size_t len, VipsImage** out, 
     return result;
 }
 
-int vipsgen_jxlload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_jxlload_source((VipsSource*) source, out, NULL);
+int vipsgen_jxlload_source(VipsSource* source, VipsImage** out) {
+    return vips_jxlload_source(source, out, NULL);
 }
 
-int vipsgen_jxlload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gint n, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_jxlload_source_with_options(VipsSource* source, VipsImage** out, gint page, gint n, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("jxlload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_int(operation, "page", page) ||
         vipsgen_set_int(operation, "n", n) ||
         vipsgen_set_bool(operation, "memory", memory) ||
@@ -2683,18 +2683,18 @@ int vipsgen_jxlsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, 
     return result;
 }
 
-int vipsgen_jxlsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_jxlsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_jxlsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_jxlsave_target(in, target, NULL);
 }
 
-int vipsgen_jxlsave_target_with_options(VipsImage* in, VipsTargetCustom* target, gint tier, double distance, int distance_set, gint effort, gboolean lossless, gint Q, int Q_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_jxlsave_target_with_options(VipsImage* in, VipsTarget* target, gint tier, double distance, int distance_set, gint effort, gboolean lossless, gint Q, int Q_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("jxlsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         vipsgen_set_int(operation, "tier", tier) ||
         (distance_set && vips_object_set(VIPS_OBJECT(operation), "distance", distance, NULL)) ||
         vipsgen_set_int(operation, "effort", effort) ||
@@ -3296,15 +3296,15 @@ int vipsgen_matrixload_with_options(const char* filename, VipsImage** out, gbool
     return result;
 }
 
-int vipsgen_matrixload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_matrixload_source((VipsSource*) source, out, NULL);
+int vipsgen_matrixload_source(VipsSource* source, VipsImage** out) {
+    return vips_matrixload_source(source, out, NULL);
 }
 
-int vipsgen_matrixload_source_with_options(VipsSourceCustom* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_matrixload_source_with_options(VipsSource* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("matrixload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_bool(operation, "memory", memory) ||
         vipsgen_set_int(operation, "access", access) ||
         vipsgen_set_int(operation, "fail_on", fail_on) ||
@@ -3372,18 +3372,18 @@ int vipsgen_matrixsave_with_options(VipsImage* in, const char* filename, VipsFor
     return result;
 }
 
-int vipsgen_matrixsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_matrixsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_matrixsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_matrixsave_target(in, target, NULL);
 }
 
-int vipsgen_matrixsave_target_with_options(VipsImage* in, VipsTargetCustom* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_matrixsave_target_with_options(VipsImage* in, VipsTarget* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("matrixsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         (keep_set && vips_object_set(VIPS_OBJECT(operation), "keep", keep, NULL)) ||
         vipsgen_set_array_double(operation, "background", background_array) ||
         vipsgen_set_int(operation, "page_height", page_height) ||
@@ -3593,15 +3593,15 @@ int vipsgen_niftiload_with_options(const char* filename, VipsImage** out, gboole
     return result;
 }
 
-int vipsgen_niftiload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_niftiload_source((VipsSource*) source, out, NULL);
+int vipsgen_niftiload_source(VipsSource* source, VipsImage** out) {
+    return vips_niftiload_source(source, out, NULL);
 }
 
-int vipsgen_niftiload_source_with_options(VipsSourceCustom* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_niftiload_source_with_options(VipsSource* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("niftiload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_bool(operation, "memory", memory) ||
         vipsgen_set_int(operation, "access", access) ||
         vipsgen_set_int(operation, "fail_on", fail_on) ||
@@ -3687,15 +3687,15 @@ int vipsgen_openslideload_with_options(const char* filename, VipsImage** out, gi
     return result;
 }
 
-int vipsgen_openslideload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_openslideload_source((VipsSource*) source, out, NULL);
+int vipsgen_openslideload_source(VipsSource* source, VipsImage** out) {
+    return vips_openslideload_source(source, out, NULL);
 }
 
-int vipsgen_openslideload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint level, gboolean autocrop, const char* associated, gboolean attach_associated, gboolean rgb, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_openslideload_source_with_options(VipsSource* source, VipsImage** out, gint level, gboolean autocrop, const char* associated, gboolean attach_associated, gboolean rgb, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("openslideload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_int(operation, "level", level) ||
         vipsgen_set_bool(operation, "autocrop", autocrop) ||
         vipsgen_set_string(operation, "associated", associated) ||
@@ -3781,17 +3781,17 @@ int vipsgen_pdfload_buffer_with_options(void* buf, size_t len, VipsImage** out, 
     return result;
 }
 
-int vipsgen_pdfload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_pdfload_source((VipsSource*) source, out, NULL);
+int vipsgen_pdfload_source(VipsSource* source, VipsImage** out) {
+    return vips_pdfload_source(source, out, NULL);
 }
 
-int vipsgen_pdfload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gint n, double dpi, double scale, int scale_set, double* background, int background_n, const char* password, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_pdfload_source_with_options(VipsSource* source, VipsImage** out, gint page, gint n, double dpi, double scale, int scale_set, double* background, int background_n, const char* password, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("pdfload_source");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_int(operation, "page", page) ||
         vipsgen_set_int(operation, "n", n) ||
         vipsgen_set_double(operation, "dpi", dpi) ||
@@ -3891,15 +3891,15 @@ int vipsgen_pngload_buffer_with_options(void* buf, size_t len, VipsImage** out, 
     return result;
 }
 
-int vipsgen_pngload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_pngload_source((VipsSource*) source, out, NULL);
+int vipsgen_pngload_source(VipsSource* source, VipsImage** out) {
+    return vips_pngload_source(source, out, NULL);
 }
 
-int vipsgen_pngload_source_with_options(VipsSourceCustom* source, VipsImage** out, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_pngload_source_with_options(VipsSource* source, VipsImage** out, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("pngload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_bool(operation, "unlimited", unlimited) ||
         vipsgen_set_bool(operation, "memory", memory) ||
         vipsgen_set_int(operation, "access", access) ||
@@ -3980,18 +3980,18 @@ int vipsgen_pngsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, 
     return result;
 }
 
-int vipsgen_pngsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_pngsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_pngsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_pngsave_target(in, target, NULL);
 }
 
-int vipsgen_pngsave_target_with_options(VipsImage* in, VipsTargetCustom* target, gint compression, int compression_set, gboolean interlace, VipsForeignPngFilter filter, gboolean palette, gint Q, int Q_set, double dither, int dither_set, gint bitdepth, gint effort, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_pngsave_target_with_options(VipsImage* in, VipsTarget* target, gint compression, int compression_set, gboolean interlace, VipsForeignPngFilter filter, gboolean palette, gint Q, int Q_set, double dither, int dither_set, gint bitdepth, gint effort, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("pngsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         (compression_set && vips_object_set(VIPS_OBJECT(operation), "compression", compression, NULL)) ||
         vipsgen_set_bool(operation, "interlace", interlace) ||
         vipsgen_set_int(operation, "filter", filter) ||
@@ -4062,15 +4062,15 @@ int vipsgen_ppmload_buffer_with_options(void* buf, size_t len, VipsImage** out, 
     return result;
 }
 
-int vipsgen_ppmload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_ppmload_source((VipsSource*) source, out, NULL);
+int vipsgen_ppmload_source(VipsSource* source, VipsImage** out) {
+    return vips_ppmload_source(source, out, NULL);
 }
 
-int vipsgen_ppmload_source_with_options(VipsSourceCustom* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_ppmload_source_with_options(VipsSource* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("ppmload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_bool(operation, "memory", memory) ||
         vipsgen_set_int(operation, "access", access) ||
         vipsgen_set_int(operation, "fail_on", fail_on) ||
@@ -4112,18 +4112,18 @@ int vipsgen_ppmsave_with_options(VipsImage* in, const char* filename, VipsForeig
     return result;
 }
 
-int vipsgen_ppmsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_ppmsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_ppmsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_ppmsave_target(in, target, NULL);
 }
 
-int vipsgen_ppmsave_target_with_options(VipsImage* in, VipsTargetCustom* target, VipsForeignPpmFormat format, int format_set, gboolean ascii, gint bitdepth, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_ppmsave_target_with_options(VipsImage* in, VipsTarget* target, VipsForeignPpmFormat format, int format_set, gboolean ascii, gint bitdepth, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("ppmsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         (format_set && vips_object_set(VIPS_OBJECT(operation), "format", format, NULL)) ||
         vipsgen_set_bool(operation, "ascii", ascii) ||
         vipsgen_set_int(operation, "bitdepth", bitdepth) ||
@@ -4246,15 +4246,15 @@ int vipsgen_radload_buffer_with_options(void* buf, size_t len, VipsImage** out, 
     return result;
 }
 
-int vipsgen_radload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_radload_source((VipsSource*) source, out, NULL);
+int vipsgen_radload_source(VipsSource* source, VipsImage** out) {
+    return vips_radload_source(source, out, NULL);
 }
 
-int vipsgen_radload_source_with_options(VipsSourceCustom* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_radload_source_with_options(VipsSource* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("radload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_bool(operation, "memory", memory) ||
         vipsgen_set_int(operation, "access", access) ||
         vipsgen_set_int(operation, "fail_on", fail_on) ||
@@ -4318,18 +4318,18 @@ int vipsgen_radsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, 
     return result;
 }
 
-int vipsgen_radsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_radsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_radsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_radsave_target(in, target, NULL);
 }
 
-int vipsgen_radsave_target_with_options(VipsImage* in, VipsTargetCustom* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_radsave_target_with_options(VipsImage* in, VipsTarget* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("radsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         (keep_set && vips_object_set(VIPS_OBJECT(operation), "keep", keep, NULL)) ||
         vipsgen_set_array_double(operation, "background", background_array) ||
         vipsgen_set_int(operation, "page_height", page_height) ||
@@ -4426,18 +4426,18 @@ int vipsgen_rawsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, 
     return result;
 }
 
-int vipsgen_rawsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_rawsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_rawsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_rawsave_target(in, target, NULL);
 }
 
-int vipsgen_rawsave_target_with_options(VipsImage* in, VipsTargetCustom* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_rawsave_target_with_options(VipsImage* in, VipsTarget* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("rawsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         (keep_set && vips_object_set(VIPS_OBJECT(operation), "keep", keep, NULL)) ||
         vipsgen_set_array_double(operation, "background", background_array) ||
         vipsgen_set_int(operation, "page_height", page_height) ||
@@ -5021,15 +5021,15 @@ int vipsgen_svgload_buffer_with_options(void* buf, size_t len, VipsImage** out, 
     return result;
 }
 
-int vipsgen_svgload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_svgload_source((VipsSource*) source, out, NULL);
+int vipsgen_svgload_source(VipsSource* source, VipsImage** out) {
+    return vips_svgload_source(source, out, NULL);
 }
 
-int vipsgen_svgload_source_with_options(VipsSourceCustom* source, VipsImage** out, double dpi, double scale, gboolean unlimited, const char* stylesheet, gboolean high_bitdepth, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_svgload_source_with_options(VipsSource* source, VipsImage** out, double dpi, double scale, gboolean unlimited, const char* stylesheet, gboolean high_bitdepth, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("svgload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_double(operation, "dpi", dpi) ||
         vipsgen_set_double(operation, "scale", scale) ||
         vipsgen_set_bool(operation, "unlimited", unlimited) ||
@@ -5190,15 +5190,15 @@ int vipsgen_thumbnail_image_with_options(VipsImage* in, VipsImage** out, gint wi
     return result;
 }
 
-int vipsgen_thumbnail_source(VipsSourceCustom* source, VipsImage** out, gint width) {
-    return vips_thumbnail_source((VipsSource*) source, out, width, NULL);
+int vipsgen_thumbnail_source(VipsSource* source, VipsImage** out, gint width) {
+    return vips_thumbnail_source(source, out, width, NULL);
 }
 
-int vipsgen_thumbnail_source_with_options(VipsSourceCustom* source, VipsImage** out, gint width, const char* option_string, gint height, VipsSize size, gboolean no_rotate, VipsInteresting crop, gboolean linear, const char* input_profile, const char* output_profile, VipsIntent intent, int intent_set, VipsFailOn fail_on) {
+int vipsgen_thumbnail_source_with_options(VipsSource* source, VipsImage** out, gint width, const char* option_string, gint height, VipsSize size, gboolean no_rotate, VipsInteresting crop, gboolean linear, const char* input_profile, const char* output_profile, VipsIntent intent, int intent_set, VipsFailOn fail_on) {
     VipsOperation *operation = vips_operation_new("thumbnail_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vips_object_set(VIPS_OBJECT(operation), "width", width, NULL) ||
         vipsgen_set_string(operation, "option_string", option_string) ||
         vipsgen_set_int(operation, "height", height) ||
@@ -5276,15 +5276,15 @@ int vipsgen_tiffload_buffer_with_options(void* buf, size_t len, VipsImage** out,
     return result;
 }
 
-int vipsgen_tiffload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_tiffload_source((VipsSource*) source, out, NULL);
+int vipsgen_tiffload_source(VipsSource* source, VipsImage** out) {
+    return vips_tiffload_source(source, out, NULL);
 }
 
-int vipsgen_tiffload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gint n, gboolean autorotate, gint subifd, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_tiffload_source_with_options(VipsSource* source, VipsImage** out, gint page, gint n, gboolean autorotate, gint subifd, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("tiffload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_int(operation, "page", page) ||
         vipsgen_set_int(operation, "n", n) ||
         vipsgen_set_bool(operation, "autorotate", autorotate) ||
@@ -5393,18 +5393,18 @@ int vipsgen_tiffsave_buffer_with_options(VipsImage* in, void** buf, size_t* len,
     return result;
 }
 
-int vipsgen_tiffsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_tiffsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_tiffsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_tiffsave_target(in, target, NULL);
 }
 
-int vipsgen_tiffsave_target_with_options(VipsImage* in, VipsTargetCustom* target, VipsForeignTiffCompression compression, gint Q, VipsForeignTiffPredictor predictor, gboolean tile, gint tile_width, gint tile_height, gboolean pyramid, gboolean miniswhite, gint bitdepth, VipsForeignTiffResunit resunit, double xres, double yres, gboolean bigtiff, gboolean properties, VipsRegionShrink region_shrink, gint level, gboolean lossless, VipsForeignDzDepth depth, int depth_set, gboolean subifd, gboolean premultiply, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_tiffsave_target_with_options(VipsImage* in, VipsTarget* target, VipsForeignTiffCompression compression, gint Q, VipsForeignTiffPredictor predictor, gboolean tile, gint tile_width, gint tile_height, gboolean pyramid, gboolean miniswhite, gint bitdepth, VipsForeignTiffResunit resunit, double xres, double yres, gboolean bigtiff, gboolean properties, VipsRegionShrink region_shrink, gint level, gboolean lossless, VipsForeignDzDepth depth, int depth_set, gboolean subifd, gboolean premultiply, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("tiffsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         vipsgen_set_int(operation, "compression", compression) ||
         vipsgen_set_int(operation, "Q", Q) ||
         vipsgen_set_int(operation, "predictor", predictor) ||
@@ -5546,15 +5546,15 @@ int vipsgen_vipsload_with_options(const char* filename, VipsImage** out, gboolea
     return result;
 }
 
-int vipsgen_vipsload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_vipsload_source((VipsSource*) source, out, NULL);
+int vipsgen_vipsload_source(VipsSource* source, VipsImage** out) {
+    return vips_vipsload_source(source, out, NULL);
 }
 
-int vipsgen_vipsload_source_with_options(VipsSourceCustom* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_vipsload_source_with_options(VipsSource* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("vipsload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_bool(operation, "memory", memory) ||
         vipsgen_set_int(operation, "access", access) ||
         vipsgen_set_int(operation, "fail_on", fail_on) ||
@@ -5593,18 +5593,18 @@ int vipsgen_vipssave_with_options(VipsImage* in, const char* filename, VipsForei
     return result;
 }
 
-int vipsgen_vipssave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_vipssave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_vipssave_target(VipsImage* in, VipsTarget* target) {
+    return vips_vipssave_target(in, target, NULL);
 }
 
-int vipsgen_vipssave_target_with_options(VipsImage* in, VipsTargetCustom* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_vipssave_target_with_options(VipsImage* in, VipsTarget* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("vipssave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         (keep_set && vips_object_set(VIPS_OBJECT(operation), "keep", keep, NULL)) ||
         vipsgen_set_array_double(operation, "background", background_array) ||
         vipsgen_set_int(operation, "page_height", page_height) ||
@@ -5673,15 +5673,15 @@ int vipsgen_webpload_buffer_with_options(void* buf, size_t len, VipsImage** out,
     return result;
 }
 
-int vipsgen_webpload_source(VipsSourceCustom* source, VipsImage** out) {
-    return vips_webpload_source((VipsSource*) source, out, NULL);
+int vipsgen_webpload_source(VipsSource* source, VipsImage** out) {
+    return vips_webpload_source(source, out, NULL);
 }
 
-int vipsgen_webpload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gint n, double scale, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
+int vipsgen_webpload_source_with_options(VipsSource* source, VipsImage** out, gint page, gint n, double scale, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate) {
     VipsOperation *operation = vips_operation_new("webpload_source");
     if (!operation) return 1;
     if (
-        vips_object_set(VIPS_OBJECT(operation), "source", (VipsSource*)source, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "source", source, NULL) ||
         vipsgen_set_int(operation, "page", page) ||
         vipsgen_set_int(operation, "n", n) ||
         vipsgen_set_double(operation, "scale", scale) ||
@@ -5776,18 +5776,18 @@ int vipsgen_webpsave_buffer_with_options(VipsImage* in, void** buf, size_t* len,
     return result;
 }
 
-int vipsgen_webpsave_target(VipsImage* in, VipsTargetCustom* target) {
-    return vips_webpsave_target(in, (VipsTarget*) target, NULL);
+int vipsgen_webpsave_target(VipsImage* in, VipsTarget* target) {
+    return vips_webpsave_target(in, target, NULL);
 }
 
-int vipsgen_webpsave_target_with_options(VipsImage* in, VipsTargetCustom* target, gint Q, int Q_set, gboolean lossless, VipsForeignWebpPreset preset, gboolean smart_subsample, gboolean near_lossless, gint alpha_q, int alpha_q_set, gboolean min_size, gint kmin, int kmin_set, gint kmax, int kmax_set, gint effort, int effort_set, gint target_size, gboolean mixed, gboolean smart_deblock, gint passes, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
+int vipsgen_webpsave_target_with_options(VipsImage* in, VipsTarget* target, gint Q, int Q_set, gboolean lossless, VipsForeignWebpPreset preset, gboolean smart_subsample, gboolean near_lossless, gint alpha_q, int alpha_q_set, gboolean min_size, gint kmin, int kmin_set, gint kmax, int kmax_set, gint effort, int effort_set, gint target_size, gboolean mixed, gboolean smart_deblock, gint passes, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile) {
     VipsOperation *operation = vips_operation_new("webpsave_target");
     if (!operation) return 1;
     VipsArrayDouble *background_array = NULL;
     if (background != NULL && background_n > 0) { background_array = vips_array_double_new(background, background_n); }
     if (
         vips_object_set(VIPS_OBJECT(operation), "in", in, NULL) ||
-        vips_object_set(VIPS_OBJECT(operation), "target", (VipsTarget*)target, NULL) ||
+        vips_object_set(VIPS_OBJECT(operation), "target", target, NULL) ||
         (Q_set && vips_object_set(VIPS_OBJECT(operation), "Q", Q, NULL)) ||
         vipsgen_set_bool(operation, "lossless", lossless) ||
         vipsgen_set_int(operation, "preset", preset) ||
@@ -5902,14 +5902,14 @@ int vipsgen_zoom(VipsImage* input, VipsImage** out, gint xfac, gint yfac) {
 
 // Custom operations
 
-int vipsgen_image_new_from_source(VipsSourceCustom *source, VipsImage **out) {
-  *out = vips_image_new_from_source((VipsSource*) source, "", NULL);
+int vipsgen_image_new_from_source(VipsSource *source, VipsImage **out) {
+  *out = vips_image_new_from_source(source, "", NULL);
   if (!*out) return 1;
   return 0;
 }
 
-int vipsgen_image_new_from_source_with_option(VipsSourceCustom *source, VipsImage **out, const char *option_string) {
-  *out = vips_image_new_from_source((VipsSource*) source, option_string, NULL);
+int vipsgen_image_new_from_source_with_option(VipsSource *source, VipsImage **out, const char *option_string) {
+  *out = vips_image_new_from_source(source, option_string, NULL);
   if (!*out) return 1;
   return 0;
 }

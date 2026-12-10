@@ -10,16 +10,14 @@ extern long long goTargetWrite(uintptr_t, void *, long long);
 extern long long goTargetSeek(uintptr_t, long long, int);
 extern void goHandleDelete(uintptr_t);
 
-static gint64 go_read(VipsSourceCustom *source_custom, void *buffer, gint64 length, uintptr_t handle);
-static gint64 go_source_seek(VipsSourceCustom *source_custom, gint64 offset, int whence, uintptr_t handle);
-static gint64 go_write(VipsTargetCustom *target_custom, void *buffer, gint64 length, uintptr_t handle);
-static gint64 go_target_seek(VipsTargetCustom *target_custom, gint64 offset, int whence, uintptr_t handle);
-static void go_handle_weak_notify(gpointer data, GObject *where_the_object_was);
+GType vipsgen_source_get_type(void);
+GType vipsgen_target_get_type(void);
 
-VipsSourceCustom * create_go_custom_source(uintptr_t handle);
-VipsSourceCustom * create_go_custom_source_with_seek(uintptr_t handle);
-VipsTargetCustom * create_go_custom_target(uintptr_t handle);
-VipsTargetCustom * create_go_custom_target_with_seek(uintptr_t handle);
+VipsSource *create_go_source(uintptr_t handle, int has_seek);
+VipsSource *create_file_source(const char *filename);
+VipsTarget *create_go_target(uintptr_t handle, int has_seek);
+VipsTarget *create_memory_target(void);
+int memory_target_bytes(VipsTarget *target, const void **data, size_t *length);
 
-void clear_source(VipsSourceCustom **source_custom);
-void clear_target(VipsTargetCustom **target_custom);
+void clear_source(VipsSource **source);
+void clear_target(VipsTarget **target);

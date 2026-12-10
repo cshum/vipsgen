@@ -2,78 +2,174 @@
 
 #include "connection.h"
 
-static gint64 go_read(VipsSourceCustom *source_custom, void *buffer, gint64 length, uintptr_t handle)
+// VipsgenSource and VipsgenTarget call into Go through a cgo handle, which
+// they delete when finalized.
+
+typedef struct _VipsgenSource {
+  VipsSource parent_instance;
+  uintptr_t handle;
+  gboolean has_seek;
+} VipsgenSource;
+
+typedef struct _VipsgenSourceClass {
+  VipsSourceClass parent_class;
+} VipsgenSourceClass;
+
+G_DEFINE_TYPE(VipsgenSource, vipsgen_source, VIPS_TYPE_SOURCE)
+
+static gint64 vipsgen_source_read(VipsSource *source, void *buffer, size_t length)
 {
-  (void) source_custom;
-  return goSourceRead(handle, buffer, length);
+  VipsgenSource *self = (VipsgenSource *) source;
+  return goSourceRead(self->handle, buffer, (long long) length);
 }
 
-static gint64 go_source_seek(VipsSourceCustom *source_custom, gint64 offset, int whence, uintptr_t handle)
+static gint64 vipsgen_source_seek(VipsSource *source, gint64 offset, int whence)
 {
-  (void) source_custom;
-  return goSourceSeek(handle, offset, whence);
+  VipsgenSource *self = (VipsgenSource *) source;
+  if (!self->has_seek) return -1;
+  return goSourceSeek(self->handle, offset, whence);
 }
 
-static gint64 go_write(VipsTargetCustom *target_custom, void *buffer, gint64 length, uintptr_t handle)
+static void vipsgen_source_finalize(GObject *object)
 {
-  (void) target_custom;
-  return goTargetWrite(handle, buffer, length);
+  VipsgenSource *self = (VipsgenSource *) object;
+  if (self->handle) {
+    uintptr_t h = self->handle;
+    self->handle = 0;
+    goHandleDelete(h);
+  }
+  G_OBJECT_CLASS(vipsgen_source_parent_class)->finalize(object);
 }
 
-static gint64 go_target_seek(VipsTargetCustom *target_custom, gint64 offset, int whence, uintptr_t handle)
+static void vipsgen_source_class_init(VipsgenSourceClass *klass)
 {
-  (void) target_custom;
-  return goTargetSeek(handle, offset, whence);
+  GObjectClass *gobject_class = G_OBJECT_CLASS(klass);
+  VipsObjectClass *object_class = VIPS_OBJECT_CLASS(klass);
+  VipsSourceClass *source_class = VIPS_SOURCE_CLASS(klass);
+
+  gobject_class->finalize = vipsgen_source_finalize;
+  object_class->nickname = "vipsgen_source";
+  object_class->description = "Go source";
+  source_class->read = vipsgen_source_read;
+  source_class->seek = vipsgen_source_seek;
 }
 
-static void go_handle_weak_notify(gpointer data, GObject *where_the_object_was)
+static void vipsgen_source_init(VipsgenSource *self)
 {
-  (void) where_the_object_was;
-  goHandleDelete((uintptr_t) data);
+  (void) self;
 }
 
-VipsSourceCustom * create_go_custom_source(uintptr_t handle)
+typedef struct _VipsgenTarget {
+  VipsTarget parent_instance;
+  uintptr_t handle;
+  gboolean has_seek;
+} VipsgenTarget;
+
+typedef struct _VipsgenTargetClass {
+  VipsTargetClass parent_class;
+} VipsgenTargetClass;
+
+G_DEFINE_TYPE(VipsgenTarget, vipsgen_target, VIPS_TYPE_TARGET)
+
+static gint64 vipsgen_target_write(VipsTarget *target, const void *data, size_t length)
 {
-  VipsSourceCustom * source_custom = vips_source_custom_new();
-  if (source_custom == NULL) return NULL;
-  g_object_weak_ref(G_OBJECT(source_custom), go_handle_weak_notify, (gpointer) handle);
-  g_signal_connect(source_custom, "read", G_CALLBACK(go_read), (gpointer) handle);
-  return source_custom;
+  VipsgenTarget *self = (VipsgenTarget *) target;
+  return goTargetWrite(self->handle, (void *) data, (long long) length);
 }
 
-VipsSourceCustom * create_go_custom_source_with_seek(uintptr_t handle)
+static gint64 vipsgen_target_seek(VipsTarget *target, gint64 offset, int whence)
 {
-  VipsSourceCustom * source_custom = vips_source_custom_new();
-  if (source_custom == NULL) return NULL;
-  g_object_weak_ref(G_OBJECT(source_custom), go_handle_weak_notify, (gpointer) handle);
-  g_signal_connect(source_custom, "read", G_CALLBACK(go_read), (gpointer) handle);
-  g_signal_connect(source_custom, "seek", G_CALLBACK(go_source_seek), (gpointer) handle);
-  return source_custom;
+  VipsgenTarget *self = (VipsgenTarget *) target;
+  if (!self->has_seek) return -1;
+  return goTargetSeek(self->handle, offset, whence);
 }
 
-VipsTargetCustom * create_go_custom_target(uintptr_t handle)
+static int vipsgen_target_end(VipsTarget *target)
 {
-  VipsTargetCustom * target_custom = vips_target_custom_new();
-  if (target_custom == NULL) return NULL;
-  g_object_weak_ref(G_OBJECT(target_custom), go_handle_weak_notify, (gpointer) handle);
-  g_signal_connect(target_custom, "write", G_CALLBACK(go_write), (gpointer) handle);
-  return target_custom;
+  (void) target;
+  return 0;
 }
 
-VipsTargetCustom * create_go_custom_target_with_seek(uintptr_t handle)
+static void vipsgen_target_finalize(GObject *object)
 {
-  VipsTargetCustom * target_custom = vips_target_custom_new();
-  if (target_custom == NULL) return NULL;
-  g_object_weak_ref(G_OBJECT(target_custom), go_handle_weak_notify, (gpointer) handle);
-  g_signal_connect(target_custom, "write", G_CALLBACK(go_write), (gpointer) handle);
-  g_signal_connect(target_custom, "seek", G_CALLBACK(go_target_seek), (gpointer) handle);
-  return target_custom;
+  VipsgenTarget *self = (VipsgenTarget *) object;
+  if (self->handle) {
+    uintptr_t h = self->handle;
+    self->handle = 0;
+    goHandleDelete(h);
+  }
+  G_OBJECT_CLASS(vipsgen_target_parent_class)->finalize(object);
 }
 
-void clear_source(VipsSourceCustom **source_custom) {
-  if (G_IS_OBJECT(*source_custom)) g_clear_object(source_custom);
+static void vipsgen_target_class_init(VipsgenTargetClass *klass)
+{
+  GObjectClass *gobject_class = G_OBJECT_CLASS(klass);
+  VipsObjectClass *object_class = VIPS_OBJECT_CLASS(klass);
+  VipsTargetClass *target_class = VIPS_TARGET_CLASS(klass);
+
+  gobject_class->finalize = vipsgen_target_finalize;
+  object_class->nickname = "vipsgen_target";
+  object_class->description = "Go target";
+  target_class->write = vipsgen_target_write;
+  target_class->seek = vipsgen_target_seek;
+  target_class->end = vipsgen_target_end;
 }
 
-void clear_target(VipsTargetCustom **target_custom) {
-  if (G_IS_OBJECT(*target_custom)) g_clear_object(target_custom);
+static void vipsgen_target_init(VipsgenTarget *self)
+{
+  (void) self;
+}
+
+VipsSource *create_go_source(uintptr_t handle, int has_seek)
+{
+  VipsgenSource *source = g_object_new(vipsgen_source_get_type(), NULL);
+  // Set the handle before build so finalize deletes it on every path.
+  source->handle = handle;
+  source->has_seek = has_seek ? TRUE : FALSE;
+  if (vips_object_build(VIPS_OBJECT(source))) {
+    g_object_unref(source);
+    return NULL;
+  }
+  return VIPS_SOURCE(source);
+}
+
+VipsSource *create_file_source(const char *filename)
+{
+  return vips_source_new_from_file(filename);
+}
+
+VipsTarget *create_go_target(uintptr_t handle, int has_seek)
+{
+  VipsgenTarget *target = g_object_new(vipsgen_target_get_type(), NULL);
+  target->handle = handle;
+  target->has_seek = has_seek ? TRUE : FALSE;
+  if (vips_object_build(VIPS_OBJECT(target))) {
+    g_object_unref(target);
+    return NULL;
+  }
+  return VIPS_TARGET(target);
+}
+
+VipsTarget *create_memory_target(void)
+{
+  return vips_target_new_to_memory();
+}
+
+// Savers end the target, which moves its bytes into target->blob, so
+// vips_target_steal no longer sees them. Ending is a no-op once ended.
+int memory_target_bytes(VipsTarget *target, const void **data, size_t *length)
+{
+  *data = NULL;
+  *length = 0;
+  if (vips_target_end(target)) return -1;
+  if (target->blob) *data = vips_blob_get(target->blob, length);
+  return 0;
+}
+
+void clear_source(VipsSource **source) {
+  if (G_IS_OBJECT(*source)) g_clear_object(source);
+}
+
+void clear_target(VipsTarget **target) {
+  if (G_IS_OBJECT(*target)) g_clear_object(target);
 }

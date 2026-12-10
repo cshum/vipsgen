@@ -11,13 +11,14 @@ import (
 	"runtime/cgo"
 	"sync"
 	"sync/atomic"
+	"unsafe"
 )
 
-// Source contains a libvips VipsSourceCustom and manages its lifecycle.
+// Source contains a libvips VipsSource and manages its lifecycle.
 type Source struct {
 	reader  io.ReadCloser
 	seeker  io.Seeker
-	src     *C.VipsSourceCustom
+	src     *C.VipsSource
 	handle  cgo.Handle
 	deleted atomic.Uint32
 	lock    sync.Mutex
@@ -63,18 +64,30 @@ func NewSource(reader io.ReadCloser) *Source {
 	Startup(nil)
 	s := &Source{reader: reader}
 	s.handle = newSourceHandle(s)
-	seeker, ok := reader.(io.Seeker)
-	if ok {
+	hasSeek := C.int(0)
+	if seeker, ok := reader.(io.Seeker); ok {
 		s.seeker = seeker
-		s.src = C.create_go_custom_source_with_seek(C.uintptr_t(uintptr(s.handle)))
-	} else {
-		s.src = C.create_go_custom_source(C.uintptr_t(uintptr(s.handle)))
+		hasSeek = 1
 	}
+	s.src = C.create_go_source(C.uintptr_t(uintptr(s.handle)), hasSeek)
 	if s.src == nil {
 		s.deleteHandle(s.handle)
 		s.handle = 0
 	}
 	return s
+}
+
+// NewSourceFromFile creates a Source that libvips reads from the named file
+// directly, without calling back into Go.
+func NewSourceFromFile(filename string) (*Source, error) {
+	Startup(nil)
+	cFilename := C.CString(filename)
+	src := C.create_file_source(cFilename)
+	freeCString(cFilename)
+	if src == nil {
+		return nil, handleVipsError()
+	}
+	return &Source{src: src}, nil
 }
 
 // Close source
@@ -117,11 +130,12 @@ func (s *Source) Err() error {
 	return s.err
 }
 
-// Target contains a libvips VipsTargetCustom and manages its lifecycle.
+// Target contains a libvips VipsTarget and manages its lifecycle.
 type Target struct {
 	writer  io.WriteCloser
 	seeker  io.Seeker
-	target  *C.VipsTargetCustom
+	target  *C.VipsTarget
+	memory  bool
 	handle  cgo.Handle
 	deleted atomic.Uint32
 	lock    sync.Mutex
@@ -156,18 +170,76 @@ func NewTarget(writer io.WriteCloser) *Target {
 	Startup(nil)
 	t := &Target{writer: writer}
 	t.handle = newTargetHandle(t)
-	seeker, ok := writer.(io.Seeker)
-	if ok {
+	hasSeek := C.int(0)
+	if seeker, ok := writer.(io.Seeker); ok {
 		t.seeker = seeker
-		t.target = C.create_go_custom_target_with_seek(C.uintptr_t(uintptr(t.handle)))
-	} else {
-		t.target = C.create_go_custom_target(C.uintptr_t(uintptr(t.handle)))
+		hasSeek = 1
 	}
+	t.target = C.create_go_target(C.uintptr_t(uintptr(t.handle)), hasSeek)
 	if t.target == nil {
 		t.deleteHandle(t.handle)
 		t.handle = 0
 	}
 	return t
+}
+
+// NewMemoryTarget creates a Target that libvips writes to memory. Read the
+// result with Bytes or WriteTo after saving.
+func NewMemoryTarget() *Target {
+	Startup(nil)
+	return &Target{target: C.create_memory_target(), memory: true}
+}
+
+// Bytes returns what was saved to a memory target, without copying. The slice
+// is owned by the target and is valid only until Close. Bytes ends the target,
+// so call it after saving. It returns nil for other targets and after Close.
+func (t *Target) Bytes() ([]byte, error) {
+	if t == nil {
+		return nil, nil
+	}
+	t.lock.Lock()
+	defer t.lock.Unlock()
+	return t.memoryBytes()
+}
+
+// WriteTo writes what was saved to a memory target to w. It implements
+// io.WriterTo.
+func (t *Target) WriteTo(w io.Writer) (int64, error) {
+	if t == nil {
+		return 0, nil
+	}
+	t.lock.Lock()
+	defer t.lock.Unlock()
+	// Write under the lock so Close cannot free the bytes mid-write.
+	b, err := t.memoryBytes()
+	if err != nil || len(b) == 0 {
+		return 0, err
+	}
+	n, err := w.Write(b)
+	if err == nil && n < len(b) {
+		err = io.ErrShortWrite
+	}
+	return int64(n), err
+}
+
+// memoryBytes requires t.lock.
+func (t *Target) memoryBytes() ([]byte, error) {
+	if !t.memory || t.target == nil {
+		return nil, nil
+	}
+	var data unsafe.Pointer
+	var length C.size_t
+	if C.memory_target_bytes(t.target, &data, &length) != 0 {
+		return nil, handleVipsError()
+	}
+	n, err := goLength(uint64(length))
+	if err != nil {
+		return nil, err
+	}
+	if n == 0 {
+		return []byte{}, nil
+	}
+	return unsafe.Slice((*byte)(data), n), nil
 }
 
 // Close target

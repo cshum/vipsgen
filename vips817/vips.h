@@ -170,14 +170,14 @@ int vipsgen_countlines(VipsImage* in, double* nolines, VipsDirection direction);
 int vipsgen_csvload(const char* filename, VipsImage** out);
 int vipsgen_csvload_with_options(const char* filename, VipsImage** out, gint skip, gint lines, const char* whitespace, int whitespace_set, const char* separator, int separator_set, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_csvload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_csvload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint skip, gint lines, const char* whitespace, int whitespace_set, const char* separator, int separator_set, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_csvload_source(VipsSource* source, VipsImage** out);
+int vipsgen_csvload_source_with_options(VipsSource* source, VipsImage** out, gint skip, gint lines, const char* whitespace, int whitespace_set, const char* separator, int separator_set, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_csvsave(VipsImage* in, const char* filename);
 int vipsgen_csvsave_with_options(VipsImage* in, const char* filename, const char* separator, int separator_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_csvsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_csvsave_target_with_options(VipsImage* in, VipsTargetCustom* target, const char* separator, int separator_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_csvsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_csvsave_target_with_options(VipsImage* in, VipsTarget* target, const char* separator, int separator_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_dE00(VipsImage* left, VipsImage* right, VipsImage** out);
 
@@ -213,8 +213,8 @@ int vipsgen_dzsave_with_options(VipsImage* in, const char* filename, const char*
 int vipsgen_dzsave_buffer(VipsImage* in, void** buf, size_t* len);
 int vipsgen_dzsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, const char* imagename, VipsForeignDzLayout layout, const char* suffix, gint overlap, int overlap_set, gint tile_size, gboolean centre, VipsForeignDzDepth depth, VipsAngle angle, VipsForeignDzContainer container, gint compression, VipsRegionShrink region_shrink, gint skip_blanks, int skip_blanks_set, const char* id, int id_set, gint Q, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_dzsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_dzsave_target_with_options(VipsImage* in, VipsTargetCustom* target, const char* imagename, VipsForeignDzLayout layout, const char* suffix, gint overlap, int overlap_set, gint tile_size, gboolean centre, VipsForeignDzDepth depth, VipsAngle angle, VipsForeignDzContainer container, gint compression, VipsRegionShrink region_shrink, gint skip_blanks, int skip_blanks_set, const char* id, int id_set, gint Q, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_dzsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_dzsave_target_with_options(VipsImage* in, VipsTarget* target, const char* imagename, VipsForeignDzLayout layout, const char* suffix, gint overlap, int overlap_set, gint tile_size, gboolean centre, VipsForeignDzDepth depth, VipsAngle angle, VipsForeignDzContainer container, gint compression, VipsRegionShrink region_shrink, gint skip_blanks, int skip_blanks_set, const char* id, int id_set, gint Q, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_embed(VipsImage* in, VipsImage** out, gint x, gint y, gint width, gint height);
 int vipsgen_embed_with_options(VipsImage* in, VipsImage** out, gint x, gint y, gint width, gint height, VipsExtend extend, double* background, int background_n);
@@ -276,8 +276,8 @@ int vipsgen_gifload_with_options(const char* filename, VipsImage** out, gint n, 
 int vipsgen_gifload_buffer(void* buf, size_t len, VipsImage** out);
 int vipsgen_gifload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint n, gint page, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_gifload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_gifload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint n, gint page, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_gifload_source(VipsSource* source, VipsImage** out);
+int vipsgen_gifload_source_with_options(VipsSource* source, VipsImage** out, gint n, gint page, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_gifsave(VipsImage* in, const char* filename);
 int vipsgen_gifsave_with_options(VipsImage* in, const char* filename, double dither, int dither_set, gint effort, gint bitdepth, double interframe_maxerror, gboolean reuse, double interpalette_maxerror, int interpalette_maxerror_set, gboolean interlace, gboolean keep_duplicate_frames, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
@@ -285,8 +285,8 @@ int vipsgen_gifsave_with_options(VipsImage* in, const char* filename, double dit
 int vipsgen_gifsave_buffer(VipsImage* in, void** buf, size_t* len);
 int vipsgen_gifsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, double dither, int dither_set, gint effort, gint bitdepth, double interframe_maxerror, gboolean reuse, double interpalette_maxerror, int interpalette_maxerror_set, gboolean interlace, gboolean keep_duplicate_frames, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_gifsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_gifsave_target_with_options(VipsImage* in, VipsTargetCustom* target, double dither, int dither_set, gint effort, gint bitdepth, double interframe_maxerror, gboolean reuse, double interpalette_maxerror, int interpalette_maxerror_set, gboolean interlace, gboolean keep_duplicate_frames, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_gifsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_gifsave_target_with_options(VipsImage* in, VipsTarget* target, double dither, int dither_set, gint effort, gint bitdepth, double interframe_maxerror, gboolean reuse, double interpalette_maxerror, int interpalette_maxerror_set, gboolean interlace, gboolean keep_duplicate_frames, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_globalbalance(VipsImage* in, VipsImage** out);
 int vipsgen_globalbalance_with_options(VipsImage* in, VipsImage** out, double gamma, gboolean int_output);
@@ -305,8 +305,8 @@ int vipsgen_heifload_with_options(const char* filename, VipsImage** out, gint pa
 int vipsgen_heifload_buffer(void* buf, size_t len, VipsImage** out);
 int vipsgen_heifload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gint n, gboolean thumbnail, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_heifload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_heifload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gint n, gboolean thumbnail, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_heifload_source(VipsSource* source, VipsImage** out);
+int vipsgen_heifload_source_with_options(VipsSource* source, VipsImage** out, gint page, gint n, gboolean thumbnail, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_heifsave(VipsImage* in, const char* filename);
 int vipsgen_heifsave_with_options(VipsImage* in, const char* filename, gint Q, gint bitdepth, gboolean lossless, VipsForeignHeifCompression compression, gint effort, int effort_set, VipsForeignSubsample subsample_mode, VipsForeignHeifEncoder encoder, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
@@ -314,8 +314,8 @@ int vipsgen_heifsave_with_options(VipsImage* in, const char* filename, gint Q, g
 int vipsgen_heifsave_buffer(VipsImage* in, void** buf, size_t* len);
 int vipsgen_heifsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, gint Q, gint bitdepth, gboolean lossless, VipsForeignHeifCompression compression, gint effort, int effort_set, VipsForeignSubsample subsample_mode, VipsForeignHeifEncoder encoder, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_heifsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_heifsave_target_with_options(VipsImage* in, VipsTargetCustom* target, gint Q, gint bitdepth, gboolean lossless, VipsForeignHeifCompression compression, gint effort, int effort_set, VipsForeignSubsample subsample_mode, VipsForeignHeifEncoder encoder, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_heifsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_heifsave_target_with_options(VipsImage* in, VipsTarget* target, gint Q, gint bitdepth, gboolean lossless, VipsForeignHeifCompression compression, gint effort, int effort_set, VipsForeignSubsample subsample_mode, VipsForeignHeifEncoder encoder, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_hist_cum(VipsImage* in, VipsImage** out);
 
@@ -385,8 +385,8 @@ int vipsgen_jp2kload_with_options(const char* filename, VipsImage** out, gint pa
 int vipsgen_jp2kload_buffer(void* buf, size_t len, VipsImage** out);
 int vipsgen_jp2kload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gboolean oneshot, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_jp2kload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_jp2kload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gboolean oneshot, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_jp2kload_source(VipsSource* source, VipsImage** out);
+int vipsgen_jp2kload_source_with_options(VipsSource* source, VipsImage** out, gint page, gboolean oneshot, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_jp2ksave(VipsImage* in, const char* filename);
 int vipsgen_jp2ksave_with_options(VipsImage* in, const char* filename, gint tile_width, gint tile_height, gboolean lossless, gint Q, VipsForeignSubsample subsample_mode, int subsample_mode_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
@@ -394,8 +394,8 @@ int vipsgen_jp2ksave_with_options(VipsImage* in, const char* filename, gint tile
 int vipsgen_jp2ksave_buffer(VipsImage* in, void** buf, size_t* len);
 int vipsgen_jp2ksave_buffer_with_options(VipsImage* in, void** buf, size_t* len, gint tile_width, gint tile_height, gboolean lossless, gint Q, VipsForeignSubsample subsample_mode, int subsample_mode_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_jp2ksave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_jp2ksave_target_with_options(VipsImage* in, VipsTargetCustom* target, gint tile_width, gint tile_height, gboolean lossless, gint Q, VipsForeignSubsample subsample_mode, int subsample_mode_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_jp2ksave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_jp2ksave_target_with_options(VipsImage* in, VipsTarget* target, gint tile_width, gint tile_height, gboolean lossless, gint Q, VipsForeignSubsample subsample_mode, int subsample_mode_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_jpegload(const char* filename, VipsImage** out);
 int vipsgen_jpegload_with_options(const char* filename, VipsImage** out, gint shrink, gboolean autorotate, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
@@ -403,8 +403,8 @@ int vipsgen_jpegload_with_options(const char* filename, VipsImage** out, gint sh
 int vipsgen_jpegload_buffer(void* buf, size_t len, VipsImage** out);
 int vipsgen_jpegload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint shrink, gboolean autorotate, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_jpegload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_jpegload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint shrink, gboolean autorotate, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_jpegload_source(VipsSource* source, VipsImage** out);
+int vipsgen_jpegload_source_with_options(VipsSource* source, VipsImage** out, gint shrink, gboolean autorotate, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_jpegsave(VipsImage* in, const char* filename);
 int vipsgen_jpegsave_with_options(VipsImage* in, const char* filename, gint Q, gboolean optimize_coding, gboolean interlace, gboolean trellis_quant, gboolean overshoot_deringing, gboolean optimize_scans, gint quant_table, VipsForeignSubsample subsample_mode, gint restart_interval, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
@@ -412,8 +412,8 @@ int vipsgen_jpegsave_with_options(VipsImage* in, const char* filename, gint Q, g
 int vipsgen_jpegsave_buffer(VipsImage* in, void** buf, size_t* len);
 int vipsgen_jpegsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, gint Q, gboolean optimize_coding, gboolean interlace, gboolean trellis_quant, gboolean overshoot_deringing, gboolean optimize_scans, gint quant_table, VipsForeignSubsample subsample_mode, gint restart_interval, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_jpegsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_jpegsave_target_with_options(VipsImage* in, VipsTargetCustom* target, gint Q, gboolean optimize_coding, gboolean interlace, gboolean trellis_quant, gboolean overshoot_deringing, gboolean optimize_scans, gint quant_table, VipsForeignSubsample subsample_mode, gint restart_interval, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_jpegsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_jpegsave_target_with_options(VipsImage* in, VipsTarget* target, gint Q, gboolean optimize_coding, gboolean interlace, gboolean trellis_quant, gboolean overshoot_deringing, gboolean optimize_scans, gint quant_table, VipsForeignSubsample subsample_mode, gint restart_interval, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_jxlload(const char* filename, VipsImage** out);
 int vipsgen_jxlload_with_options(const char* filename, VipsImage** out, gint page, gint n, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
@@ -421,8 +421,8 @@ int vipsgen_jxlload_with_options(const char* filename, VipsImage** out, gint pag
 int vipsgen_jxlload_buffer(void* buf, size_t len, VipsImage** out);
 int vipsgen_jxlload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gint n, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_jxlload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_jxlload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gint n, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_jxlload_source(VipsSource* source, VipsImage** out);
+int vipsgen_jxlload_source_with_options(VipsSource* source, VipsImage** out, gint page, gint n, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_jxlsave(VipsImage* in, const char* filename);
 int vipsgen_jxlsave_with_options(VipsImage* in, const char* filename, gint tier, double distance, int distance_set, gint effort, gboolean lossless, gint Q, int Q_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
@@ -430,8 +430,8 @@ int vipsgen_jxlsave_with_options(VipsImage* in, const char* filename, gint tier,
 int vipsgen_jxlsave_buffer(VipsImage* in, void** buf, size_t* len);
 int vipsgen_jxlsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, gint tier, double distance, int distance_set, gint effort, gboolean lossless, gint Q, int Q_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_jxlsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_jxlsave_target_with_options(VipsImage* in, VipsTargetCustom* target, gint tier, double distance, int distance_set, gint effort, gboolean lossless, gint Q, int Q_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_jxlsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_jxlsave_target_with_options(VipsImage* in, VipsTarget* target, gint tier, double distance, int distance_set, gint effort, gboolean lossless, gint Q, int Q_set, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_labelregions(VipsImage* in, VipsImage** mask);
 int vipsgen_labelregions_with_options(VipsImage* in, VipsImage** mask, gint* segments);
@@ -510,8 +510,8 @@ int vipsgen_matrixinvert(VipsImage* in, VipsImage** out);
 int vipsgen_matrixload(const char* filename, VipsImage** out);
 int vipsgen_matrixload_with_options(const char* filename, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_matrixload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_matrixload_source_with_options(VipsSourceCustom* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_matrixload_source(VipsSource* source, VipsImage** out);
+int vipsgen_matrixload_source_with_options(VipsSource* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_matrixmultiply(VipsImage* left, VipsImage* right, VipsImage** out);
 
@@ -521,8 +521,8 @@ int vipsgen_matrixprint_with_options(VipsImage* in, VipsForeignKeep keep, int ke
 int vipsgen_matrixsave(VipsImage* in, const char* filename);
 int vipsgen_matrixsave_with_options(VipsImage* in, const char* filename, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_matrixsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_matrixsave_target_with_options(VipsImage* in, VipsTargetCustom* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_matrixsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_matrixsave_target_with_options(VipsImage* in, VipsTarget* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_max(VipsImage* in, double* out);
 int vipsgen_max_with_options(VipsImage* in, double* out, gint size, gint* x, gint* y);
@@ -556,8 +556,8 @@ int vipsgen_multiply(VipsImage* left, VipsImage* right, VipsImage** out);
 int vipsgen_niftiload(const char* filename, VipsImage** out);
 int vipsgen_niftiload_with_options(const char* filename, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_niftiload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_niftiload_source_with_options(VipsSourceCustom* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_niftiload_source(VipsSource* source, VipsImage** out);
+int vipsgen_niftiload_source_with_options(VipsSource* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_niftisave(VipsImage* in, const char* filename);
 int vipsgen_niftisave_with_options(VipsImage* in, const char* filename, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
@@ -568,8 +568,8 @@ int vipsgen_openexrload_with_options(const char* filename, VipsImage** out, gboo
 int vipsgen_openslideload(const char* filename, VipsImage** out);
 int vipsgen_openslideload_with_options(const char* filename, VipsImage** out, gint level, gboolean autocrop, const char* associated, gboolean attach_associated, gboolean rgb, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_openslideload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_openslideload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint level, gboolean autocrop, const char* associated, gboolean attach_associated, gboolean rgb, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_openslideload_source(VipsSource* source, VipsImage** out);
+int vipsgen_openslideload_source_with_options(VipsSource* source, VipsImage** out, gint level, gboolean autocrop, const char* associated, gboolean attach_associated, gboolean rgb, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_pdfload(const char* filename, VipsImage** out);
 int vipsgen_pdfload_with_options(const char* filename, VipsImage** out, gint page, gint n, double dpi, double scale, int scale_set, double* background, int background_n, const char* password, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
@@ -577,8 +577,8 @@ int vipsgen_pdfload_with_options(const char* filename, VipsImage** out, gint pag
 int vipsgen_pdfload_buffer(void* buf, size_t len, VipsImage** out);
 int vipsgen_pdfload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gint n, double dpi, double scale, int scale_set, double* background, int background_n, const char* password, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_pdfload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_pdfload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gint n, double dpi, double scale, int scale_set, double* background, int background_n, const char* password, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_pdfload_source(VipsSource* source, VipsImage** out);
+int vipsgen_pdfload_source_with_options(VipsSource* source, VipsImage** out, gint page, gint n, double dpi, double scale, int scale_set, double* background, int background_n, const char* password, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_percent(VipsImage* in, double percent, gint* threshold);
 
@@ -593,8 +593,8 @@ int vipsgen_pngload_with_options(const char* filename, VipsImage** out, gboolean
 int vipsgen_pngload_buffer(void* buf, size_t len, VipsImage** out);
 int vipsgen_pngload_buffer_with_options(void* buf, size_t len, VipsImage** out, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_pngload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_pngload_source_with_options(VipsSourceCustom* source, VipsImage** out, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_pngload_source(VipsSource* source, VipsImage** out);
+int vipsgen_pngload_source_with_options(VipsSource* source, VipsImage** out, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_pngsave(VipsImage* in, const char* filename);
 int vipsgen_pngsave_with_options(VipsImage* in, const char* filename, gint compression, int compression_set, gboolean interlace, VipsForeignPngFilter filter, gboolean palette, gint Q, int Q_set, double dither, int dither_set, gint bitdepth, gint effort, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
@@ -602,8 +602,8 @@ int vipsgen_pngsave_with_options(VipsImage* in, const char* filename, gint compr
 int vipsgen_pngsave_buffer(VipsImage* in, void** buf, size_t* len);
 int vipsgen_pngsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, gint compression, int compression_set, gboolean interlace, VipsForeignPngFilter filter, gboolean palette, gint Q, int Q_set, double dither, int dither_set, gint bitdepth, gint effort, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_pngsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_pngsave_target_with_options(VipsImage* in, VipsTargetCustom* target, gint compression, int compression_set, gboolean interlace, VipsForeignPngFilter filter, gboolean palette, gint Q, int Q_set, double dither, int dither_set, gint bitdepth, gint effort, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_pngsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_pngsave_target_with_options(VipsImage* in, VipsTarget* target, gint compression, int compression_set, gboolean interlace, VipsForeignPngFilter filter, gboolean palette, gint Q, int Q_set, double dither, int dither_set, gint bitdepth, gint effort, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_ppmload(const char* filename, VipsImage** out);
 int vipsgen_ppmload_with_options(const char* filename, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
@@ -611,14 +611,14 @@ int vipsgen_ppmload_with_options(const char* filename, VipsImage** out, gboolean
 int vipsgen_ppmload_buffer(void* buf, size_t len, VipsImage** out);
 int vipsgen_ppmload_buffer_with_options(void* buf, size_t len, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_ppmload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_ppmload_source_with_options(VipsSourceCustom* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_ppmload_source(VipsSource* source, VipsImage** out);
+int vipsgen_ppmload_source_with_options(VipsSource* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_ppmsave(VipsImage* in, const char* filename);
 int vipsgen_ppmsave_with_options(VipsImage* in, const char* filename, VipsForeignPpmFormat format, int format_set, gboolean ascii, gint bitdepth, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_ppmsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_ppmsave_target_with_options(VipsImage* in, VipsTargetCustom* target, VipsForeignPpmFormat format, int format_set, gboolean ascii, gint bitdepth, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_ppmsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_ppmsave_target_with_options(VipsImage* in, VipsTarget* target, VipsForeignPpmFormat format, int format_set, gboolean ascii, gint bitdepth, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_premultiply(VipsImage* in, VipsImage** out);
 int vipsgen_premultiply_with_options(VipsImage* in, VipsImage** out, double max_alpha, int max_alpha_set);
@@ -642,8 +642,8 @@ int vipsgen_radload_with_options(const char* filename, VipsImage** out, gboolean
 int vipsgen_radload_buffer(void* buf, size_t len, VipsImage** out);
 int vipsgen_radload_buffer_with_options(void* buf, size_t len, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_radload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_radload_source_with_options(VipsSourceCustom* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_radload_source(VipsSource* source, VipsImage** out);
+int vipsgen_radload_source_with_options(VipsSource* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_radsave(VipsImage* in, const char* filename);
 int vipsgen_radsave_with_options(VipsImage* in, const char* filename, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
@@ -651,8 +651,8 @@ int vipsgen_radsave_with_options(VipsImage* in, const char* filename, VipsForeig
 int vipsgen_radsave_buffer(VipsImage* in, void** buf, size_t* len);
 int vipsgen_radsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_radsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_radsave_target_with_options(VipsImage* in, VipsTargetCustom* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_radsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_radsave_target_with_options(VipsImage* in, VipsTarget* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_rank(VipsImage* in, VipsImage** out, gint width, gint height, gint index);
 
@@ -665,8 +665,8 @@ int vipsgen_rawsave_with_options(VipsImage* in, const char* filename, VipsForeig
 int vipsgen_rawsave_buffer(VipsImage* in, void** buf, size_t* len);
 int vipsgen_rawsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_rawsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_rawsave_target_with_options(VipsImage* in, VipsTargetCustom* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_rawsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_rawsave_target_with_options(VipsImage* in, VipsTarget* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_recomb(VipsImage* in, VipsImage** out, VipsImage* m);
 
@@ -774,8 +774,8 @@ int vipsgen_svgload_with_options(const char* filename, VipsImage** out, double d
 int vipsgen_svgload_buffer(void* buf, size_t len, VipsImage** out);
 int vipsgen_svgload_buffer_with_options(void* buf, size_t len, VipsImage** out, double dpi, double scale, gboolean unlimited, const char* stylesheet, gboolean high_bitdepth, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_svgload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_svgload_source_with_options(VipsSourceCustom* source, VipsImage** out, double dpi, double scale, gboolean unlimited, const char* stylesheet, gboolean high_bitdepth, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_svgload_source(VipsSource* source, VipsImage** out);
+int vipsgen_svgload_source_with_options(VipsSource* source, VipsImage** out, double dpi, double scale, gboolean unlimited, const char* stylesheet, gboolean high_bitdepth, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_switch(VipsImage** tests, VipsImage** out, int n);
 
@@ -794,8 +794,8 @@ int vipsgen_thumbnail_buffer_with_options(void* buf, size_t len, VipsImage** out
 int vipsgen_thumbnail_image(VipsImage* in, VipsImage** out, gint width);
 int vipsgen_thumbnail_image_with_options(VipsImage* in, VipsImage** out, gint width, gint height, VipsSize size, gboolean no_rotate, VipsInteresting crop, gboolean linear, const char* input_profile, const char* output_profile, VipsIntent intent, int intent_set, VipsFailOn fail_on);
 
-int vipsgen_thumbnail_source(VipsSourceCustom* source, VipsImage** out, gint width);
-int vipsgen_thumbnail_source_with_options(VipsSourceCustom* source, VipsImage** out, gint width, const char* option_string, gint height, VipsSize size, gboolean no_rotate, VipsInteresting crop, gboolean linear, const char* input_profile, const char* output_profile, VipsIntent intent, int intent_set, VipsFailOn fail_on);
+int vipsgen_thumbnail_source(VipsSource* source, VipsImage** out, gint width);
+int vipsgen_thumbnail_source_with_options(VipsSource* source, VipsImage** out, gint width, const char* option_string, gint height, VipsSize size, gboolean no_rotate, VipsInteresting crop, gboolean linear, const char* input_profile, const char* output_profile, VipsIntent intent, int intent_set, VipsFailOn fail_on);
 
 int vipsgen_tiffload(const char* filename, VipsImage** out);
 int vipsgen_tiffload_with_options(const char* filename, VipsImage** out, gint page, gint n, gboolean autorotate, gint subifd, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
@@ -803,8 +803,8 @@ int vipsgen_tiffload_with_options(const char* filename, VipsImage** out, gint pa
 int vipsgen_tiffload_buffer(void* buf, size_t len, VipsImage** out);
 int vipsgen_tiffload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gint n, gboolean autorotate, gint subifd, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_tiffload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_tiffload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gint n, gboolean autorotate, gint subifd, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_tiffload_source(VipsSource* source, VipsImage** out);
+int vipsgen_tiffload_source_with_options(VipsSource* source, VipsImage** out, gint page, gint n, gboolean autorotate, gint subifd, gboolean unlimited, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_tiffsave(VipsImage* in, const char* filename);
 int vipsgen_tiffsave_with_options(VipsImage* in, const char* filename, VipsForeignTiffCompression compression, gint Q, VipsForeignTiffPredictor predictor, gboolean tile, gint tile_width, gint tile_height, gboolean pyramid, gboolean miniswhite, gint bitdepth, VipsForeignTiffResunit resunit, double xres, double yres, gboolean bigtiff, gboolean properties, VipsRegionShrink region_shrink, gint level, gboolean lossless, VipsForeignDzDepth depth, int depth_set, gboolean subifd, gboolean premultiply, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
@@ -812,8 +812,8 @@ int vipsgen_tiffsave_with_options(VipsImage* in, const char* filename, VipsForei
 int vipsgen_tiffsave_buffer(VipsImage* in, void** buf, size_t* len);
 int vipsgen_tiffsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, VipsForeignTiffCompression compression, gint Q, VipsForeignTiffPredictor predictor, gboolean tile, gint tile_width, gint tile_height, gboolean pyramid, gboolean miniswhite, gint bitdepth, VipsForeignTiffResunit resunit, double xres, double yres, gboolean bigtiff, gboolean properties, VipsRegionShrink region_shrink, gint level, gboolean lossless, VipsForeignDzDepth depth, int depth_set, gboolean subifd, gboolean premultiply, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_tiffsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_tiffsave_target_with_options(VipsImage* in, VipsTargetCustom* target, VipsForeignTiffCompression compression, gint Q, VipsForeignTiffPredictor predictor, gboolean tile, gint tile_width, gint tile_height, gboolean pyramid, gboolean miniswhite, gint bitdepth, VipsForeignTiffResunit resunit, double xres, double yres, gboolean bigtiff, gboolean properties, VipsRegionShrink region_shrink, gint level, gboolean lossless, VipsForeignDzDepth depth, int depth_set, gboolean subifd, gboolean premultiply, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_tiffsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_tiffsave_target_with_options(VipsImage* in, VipsTarget* target, VipsForeignTiffCompression compression, gint Q, VipsForeignTiffPredictor predictor, gboolean tile, gint tile_width, gint tile_height, gboolean pyramid, gboolean miniswhite, gint bitdepth, VipsForeignTiffResunit resunit, double xres, double yres, gboolean bigtiff, gboolean properties, VipsRegionShrink region_shrink, gint level, gboolean lossless, VipsForeignDzDepth depth, int depth_set, gboolean subifd, gboolean premultiply, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_tilecache(VipsImage* in, VipsImage** out);
 int vipsgen_tilecache_with_options(VipsImage* in, VipsImage** out, gint tile_width, gint tile_height, gint max_tiles, int max_tiles_set, VipsAccess access, gboolean threaded, gboolean persistent);
@@ -830,14 +830,14 @@ int vipsgen_unpremultiply_with_options(VipsImage* in, VipsImage** out, double ma
 int vipsgen_vipsload(const char* filename, VipsImage** out);
 int vipsgen_vipsload_with_options(const char* filename, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_vipsload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_vipsload_source_with_options(VipsSourceCustom* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_vipsload_source(VipsSource* source, VipsImage** out);
+int vipsgen_vipsload_source_with_options(VipsSource* source, VipsImage** out, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_vipssave(VipsImage* in, const char* filename);
 int vipsgen_vipssave_with_options(VipsImage* in, const char* filename, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_vipssave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_vipssave_target_with_options(VipsImage* in, VipsTargetCustom* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_vipssave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_vipssave_target_with_options(VipsImage* in, VipsTarget* target, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_webpload(const char* filename, VipsImage** out);
 int vipsgen_webpload_with_options(const char* filename, VipsImage** out, gint page, gint n, double scale, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
@@ -845,8 +845,8 @@ int vipsgen_webpload_with_options(const char* filename, VipsImage** out, gint pa
 int vipsgen_webpload_buffer(void* buf, size_t len, VipsImage** out);
 int vipsgen_webpload_buffer_with_options(void* buf, size_t len, VipsImage** out, gint page, gint n, double scale, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
-int vipsgen_webpload_source(VipsSourceCustom* source, VipsImage** out);
-int vipsgen_webpload_source_with_options(VipsSourceCustom* source, VipsImage** out, gint page, gint n, double scale, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
+int vipsgen_webpload_source(VipsSource* source, VipsImage** out);
+int vipsgen_webpload_source_with_options(VipsSource* source, VipsImage** out, gint page, gint n, double scale, gboolean memory, VipsAccess access, VipsFailOn fail_on, gboolean revalidate);
 
 int vipsgen_webpsave(VipsImage* in, const char* filename);
 int vipsgen_webpsave_with_options(VipsImage* in, const char* filename, gint Q, int Q_set, gboolean lossless, VipsForeignWebpPreset preset, gboolean smart_subsample, gboolean near_lossless, gint alpha_q, int alpha_q_set, gboolean min_size, gint kmin, int kmin_set, gint kmax, int kmax_set, gint effort, int effort_set, gint target_size, gboolean mixed, gboolean smart_deblock, gint passes, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
@@ -854,8 +854,8 @@ int vipsgen_webpsave_with_options(VipsImage* in, const char* filename, gint Q, i
 int vipsgen_webpsave_buffer(VipsImage* in, void** buf, size_t* len);
 int vipsgen_webpsave_buffer_with_options(VipsImage* in, void** buf, size_t* len, gint Q, int Q_set, gboolean lossless, VipsForeignWebpPreset preset, gboolean smart_subsample, gboolean near_lossless, gint alpha_q, int alpha_q_set, gboolean min_size, gint kmin, int kmin_set, gint kmax, int kmax_set, gint effort, int effort_set, gint target_size, gboolean mixed, gboolean smart_deblock, gint passes, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
-int vipsgen_webpsave_target(VipsImage* in, VipsTargetCustom* target);
-int vipsgen_webpsave_target_with_options(VipsImage* in, VipsTargetCustom* target, gint Q, int Q_set, gboolean lossless, VipsForeignWebpPreset preset, gboolean smart_subsample, gboolean near_lossless, gint alpha_q, int alpha_q_set, gboolean min_size, gint kmin, int kmin_set, gint kmax, int kmax_set, gint effort, int effort_set, gint target_size, gboolean mixed, gboolean smart_deblock, gint passes, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
+int vipsgen_webpsave_target(VipsImage* in, VipsTarget* target);
+int vipsgen_webpsave_target_with_options(VipsImage* in, VipsTarget* target, gint Q, int Q_set, gboolean lossless, VipsForeignWebpPreset preset, gboolean smart_subsample, gboolean near_lossless, gint alpha_q, int alpha_q_set, gboolean min_size, gint kmin, int kmin_set, gint kmax, int kmax_set, gint effort, int effort_set, gint target_size, gboolean mixed, gboolean smart_deblock, gint passes, VipsForeignKeep keep, int keep_set, double* background, int background_n, gint page_height, const char* profile);
 
 int vipsgen_worley(VipsImage** out, gint width, gint height);
 int vipsgen_worley_with_options(VipsImage** out, gint width, gint height, gint cell_size, gint seed);
@@ -874,8 +874,8 @@ int vipsgen_zoom(VipsImage* input, VipsImage** out, gint xfac, gint yfac);
 
 // Custom operations
 
-int vipsgen_image_new_from_source(VipsSourceCustom *source, VipsImage **out);
-int vipsgen_image_new_from_source_with_option(VipsSourceCustom *source, VipsImage **out, const char *option_string);
+int vipsgen_image_new_from_source(VipsSource *source, VipsImage **out);
+int vipsgen_image_new_from_source_with_option(VipsSource *source, VipsImage **out, const char *option_string);
 int vipsgen_image_new_from_file(const char *name, VipsImage **out);
 int vipsgen_image_new_from_file_with_option(const char *name, VipsImage **out, const char *option_string);
 // Buffer loaders pass libvips a copy, freed when the loaded image closes.
