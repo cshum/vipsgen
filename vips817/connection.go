@@ -102,12 +102,10 @@ func (s *Source) Close() {
 	log("vipsgen", LogLevelDebug, fmt.Sprintf("closing source %p", s))
 }
 
-// Err returns the first error the underlying reader returned, other than io.EOF,
-// or nil if the source was read to its end. A load can succeed despite one: a
-// loader that only warns on a short read - jpegload with the default
-// fail_on=none, for instance - treats the missing data as end of file and
-// renders what it has. Callers that need a complete image have to check this
-// after rendering.
+// Err returns the first non-EOF error from the underlying reader, or nil if no
+// read error occurred. Some loaders, such as jpegload with the default fail_on=none,
+// treat a short read as end of file and still return an image. Check Err after
+// rendering if you need to ensure the full input was read.
 func (s *Source) Err() error {
 	if s == nil {
 		return nil
@@ -195,9 +193,9 @@ func (t *Target) Close() {
 	log("vipsgen", LogLevelDebug, fmt.Sprintf("closing target %p", t))
 }
 
-// Err returns the first error the underlying writer returned, or nil if every
-// write succeeded. A save can return nil after dropping one, so check it when a
-// save succeeds. It survives Close.
+// Err returns the first error from the underlying writer, or nil if all writes
+// succeeded. Generated target-saving methods check Err automatically when libvips
+// reports success, and the recorded error remains available after Close.
 func (t *Target) Err() error {
 	if t == nil {
 		return nil
