@@ -12582,8 +12582,8 @@ func coverageTarget(t *testing.T) (*Target, *coverageBuffer) {
 	return target, buf
 }
 
-// coverageImage returns the same pattern with two constant bands. An odd square
-// satisfies rot45, and three bands is the minimum input for color operations.
+// coverageImage returns coverageMonoImage with two constant bands appended. An odd
+// square satisfies rot45, and three bands is the minimum input for color operations.
 func coverageImage(t *testing.T) *Image {
 	t.Helper()
 	img := coverageMonoImage(t)

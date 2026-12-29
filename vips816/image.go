@@ -10145,8 +10145,8 @@ func NewImageFromFile(file string, options *LoadOptions) (*Image, error) {
 // buf uses the same packed pixel layout as NewImageFromMemoryCopy and must contain
 // at least width*height*bands bytes. libvips reads directly from buf until this
 // image and any images derived from it are closed. Keep buf reachable and unmodified
-// for that entire lifetime, or output may be corrupted and the process may crash. Use
-// NewImageFromMemoryCopy when you cannot guarantee that lifetime.
+// for that entire lifetime. Otherwise, libvips may read corrupted data or crash the
+// process. Use NewImageFromMemoryCopy when you cannot guarantee that lifetime.
 func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
 	if err := checkRawDimensions(len(buf), width, height, bands, false); err != nil {
 		return nil, err
