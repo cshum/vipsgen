@@ -41,13 +41,11 @@ Use the package directly:
 go get -u github.com/cshum/vipsgen/v2/vips
 ```
 
-All operations take their required arguments directly as Go arguments, and their optional arguments through an options struct, maintaining direct equivalence with the [libvips API](https://www.libvips.org/API/current/).
-- A pointer field, such as `*int`, `*string` or `*vips.Kernel`, takes `vips.Ptr(v)`; any other
-  field takes the value itself. Each field comment gives its range and default.
-- An options struct needs only the fields you want to change: a pointer field left `nil` leaves
-  the option to libvips, and `vips.Ptr(v)` passes the value.
-- See [examples](https://github.com/cshum/vipsgen/blob/main/examples/README.md) for usage patterns, and
-  [MIGRATION.md](MIGRATION.md) if you are upgrading from v1.
+All operations take required parameters directly and optional parameters through an options struct, matching the [libvips API](https://www.libvips.org/API/current/).
+
+- Only set the fields you want to change. Unset fields, including `nil` pointer fields, use the libvips default.
+- Pointer fields such as `*int`, `*string`, or `*vips.Kernel` take `vips.Ptr(v)`. Non-pointer fields take values directly. Field doc comments list ranges and non-zero defaults where applicable.
+- See [examples](https://github.com/cshum/vipsgen/blob/main/examples/README.md) for usage patterns and [MIGRATION.md](MIGRATION.md) if you are upgrading from v1.
 
 
 ```go
@@ -113,7 +111,7 @@ func main() {
 
 ## Pre-generated Packages
 
-vipsgen provides pre-generated bindings for the following libvips versions. All packages share the `vips` package name; only the import path differs. Each package follows its own libvips release, so an operation libvips renamed or an argument it added appears only in the package built from that release.
+vipsgen provides pre-generated bindings for the following libvips versions. All packages use the `vips` package name, so only the import path differs.
 
 | Import Path | libvips Version |
 |-------------|----------------|
@@ -140,7 +138,7 @@ import "github.com/cshum/vipsgen/v2/vips817"
 import "github.com/cshum/vipsgen/v2/vips816"
 
 func main() {
-    // Same API, except where libvips changed it
+    // Same API across versions, aside from libvips release differences
     img, err := vips.NewImageFromFile("input.jpg", nil)
     if err != nil {
         log.Fatal(err)
@@ -154,7 +152,7 @@ func main() {
 
 ### Checking operations at runtime
 
-The generated code covers the operations available in your environment, while the pre-generated packages ship with the operations available in the libvips they were built from. However, some of these may not be available at runtime. In this case use [`HasOperation`](https://pkg.go.dev/github.com/cshum/vipsgen/v2/vips#HasOperation) to check at runtime:
+Custom bindings include the operations installed in your environment, while pre-generated packages include the operations from the libvips build they were generated against. If an operation may not be available at runtime, check for it with [`HasOperation`](https://pkg.go.dev/github.com/cshum/vipsgen/v2/vips#HasOperation):
 
 ```go
 if vips.HasOperation("pdfload") {
@@ -224,9 +222,9 @@ err = img.EmbedMultiPage(left, top, newWidth, newHeight, &vips.EmbedMultiPageOpt
 
 These methods automatically fall through to the equivalent single-frame operation when the image has only one page.
 
-vipsgen is a Go binding: each method does what its libvips operation does. On a stacked image, then, `Flip`, `Rot` and `ExtractArea` act across frame boundaries and `Resize` leaves `PageHeight` as it was.
+Because vipsgen wraps libvips directly, standard methods behave like their underlying libvips operations. On a stacked image, `Flip`, `Rot`, and `ExtractArea` act across frame boundaries, and `Resize` leaves `PageHeight` unchanged.
 
-For per-frame work on an operation with no MultiPage helper, [animated_gif example](https://github.com/cshum/vipsgen/blob/main/examples/animated_gif/main.go) shows the pattern: copy the image, cut each page out, transform it, join the frames back, set the page height.
+If you need per-frame processing for an operation without a `MultiPage` helper, see the [animated_gif example](https://github.com/cshum/vipsgen/blob/main/examples/animated_gif/main.go). It shows the general pattern: copy the image, extract each frame, transform it, join the frames back together, and set the new page height.
 
 ## Code Generation
 
@@ -326,9 +324,9 @@ int vipsgen_resize(VipsImage* in, VipsImage** out, double scale) {
     return vips_resize(in, out, scale, NULL);
 }
 
-// With options - uses VipsOperation for optional parameters. An option that libvips
-// could read as zero carries a set flag, so an explicit zero is passed on instead of
-// being mistaken for "not supplied".
+// With options - uses VipsOperation for optional parameters. Options where zero is a
+// valid non-default value carry a _set flag so an explicit zero is distinguished from
+// an omitted option.
 int vipsgen_resize_with_options(VipsImage* in, VipsImage** out, double scale,
                                VipsKernel kernel, int kernel_set, double gap, int gap_set,
                                double vscale) {
@@ -379,7 +377,7 @@ func vipsgenResizeWithOptions(in *C.VipsImage, scale float64, kernel *Kernel, ga
 }
 ```
 
-This layer handles C array conversion, string conversion with cleanup, memory management, error handling, and type conversion between Go and C. `optionInt`, `optionFloat` and `optionString` turn a nil field into "not supplied".
+This layer handles C array conversion, string conversion with cleanup, memory management, error handling, and type conversion between Go and C. `optionInt`, `optionFloat`, and `optionString` unpack pointer fields into a value and a set flag, and treat `nil` fields as unset.
 
 **3. Go Method Layer (image.go)**
 
@@ -402,12 +400,12 @@ type ResizeOptions struct {
 func DefaultResizeOptions() *ResizeOptions {
     return &ResizeOptions{
         Kernel: Ptr(KernelLanczos3),
-        Gap:    Ptr(2),
+        Gap:    Ptr(2.0),
     }
 }
 
 // Resize vips_resize resize an image
-func (r *Image) Resize(scale float64, options *ResizeOptions) (error) {
+func (r *Image) Resize(scale float64, options *ResizeOptions) error {
     if options != nil {
         // Use the WithOptions variant when options are provided
         out, err := vipsgenResizeWithOptions(r.image, scale, options.Kernel, options.Gap, options.Vscale)
