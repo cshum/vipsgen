@@ -10641,10 +10641,9 @@ func DefaultLoadOptions() *LoadOptions {
 	}
 }
 
-// OptionString convert import params to option_string. Only values that differ from
-// libvips' defaults are sent: the string goes to whichever loader the format picks, and
-// a loader that does not know an option rejects the whole load, so a false or a zero is
-// left out here rather than spelled out.
+// OptionString formats the non-zero load options as a libvips option string.
+// Zero-valued fields are omitted because the string is passed to whichever format
+// loader libvips selects, and a loader rejects options it does not recognize.
 func (i *LoadOptions) OptionString() string {
 	var values []string
 	if i.N != 0 {
@@ -10737,13 +10736,13 @@ func NewImageFromFile(file string, options *LoadOptions) (*Image, error) {
 	return newImageRef(vipsImage, vipsDetermineImageType(vipsImage)), nil
 }
 
-// NewImageFromMemory creates an image from raw 8-bit pixels without copying them.
+// NewImageFromMemory creates an image from raw 8-bit pixels without copying buf.
 //
-// buf has the layout NewImageFromMemoryCopy describes, and may be longer than needed.
-// libvips keeps reading buf until this image and every image made from it are closed.
-// Until then, keep a reference to buf and do not change it, or the output can come
-// out corrupted or the program can crash. When that is hard to guarantee, use
-// NewImageFromMemoryCopy.
+// buf uses the same packed pixel layout as NewImageFromMemoryCopy and must contain
+// at least width*height*bands bytes. libvips reads directly from buf until this
+// image and any images derived from it are closed. Keep buf reachable and unmodified
+// for that entire lifetime. Otherwise, libvips may read corrupted data or crash the
+// process. Use NewImageFromMemoryCopy when you cannot guarantee that lifetime.
 func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
 	if err := checkRawDimensions(len(buf), width, height, bands, false); err != nil {
 		return nil, err
@@ -10761,15 +10760,15 @@ func NewImageFromMemory(buf []byte, width, height, bands int) (*Image, error) {
 	return img, nil
 }
 
-// NewImageFromMemoryCopy creates an image from raw 8-bit pixels, copying them. Use it
-// unless the copy is too costly; then see NewImageFromMemory.
+// NewImageFromMemoryCopy creates an image by copying raw 8-bit pixels from buf.
+// Prefer this over NewImageFromMemory unless avoiding the copy matters.
 //
-// buf holds exactly width*height*bands bytes, row by row from the top, with each
-// pixel's bands side by side: RGBRGB... for 3 bands, RGBARGBA... for 4, one byte per
-// pixel for 1. You can reuse or drop buf as soon as this returns.
+// buf must contain exactly width*height*bands bytes in row-major order with
+// interleaved bands, such as RGBRGB for 3 bands, RGBARGBA for 4, or one byte per
+// pixel for 1. You can reuse or discard buf once this function returns.
 //
-// The image is tagged multiband rather than sRGB. To mark it sRGB, call
-// Copy(&CopyOptions{Interpretation: InterpretationSrgb}) on it.
+// libvips tags the image as multiband. To mark it as sRGB, call
+// Copy(&CopyOptions{Interpretation: InterpretationSrgb}).
 func NewImageFromMemoryCopy(buf []byte, width, height, bands int) (*Image, error) {
 	if err := checkRawDimensions(len(buf), width, height, bands, true); err != nil {
 		return nil, err
@@ -10980,8 +10979,8 @@ func (r *Image) RemoveField(name string) {
 	vipsImageRemoveField(r.image, name)
 }
 
-// Gainmap vips_image_get_gainmap returns the gain map image, attached or
-// decoded from "gainmap-data". The caller closes it.
+// Gainmap vips_image_get_gainmap returns the gain map image, either attached
+// directly or decoded from "gainmap-data". The caller must close the returned image.
 func (r *Image) Gainmap() (*Image, bool) {
 	gainmap := vipsImageGetGainmap(r.image)
 	if gainmap == nil {
@@ -10990,8 +10989,8 @@ func (r *Image) Gainmap() (*Image, bool) {
 	return newImageRef(gainmap, ImageTypeJpeg), true
 }
 
-// SetGainmap vips_image_set_image attaches a processed gain map, which
-// uhdrsave prefers over the "gainmap-data" blob.
+// SetGainmap vips_image_set_image attaches a gain map image, which uhdrsave
+// prefers over the "gainmap-data" blob.
 func (r *Image) SetGainmap(gainmap *Image) {
 	r.SetImage("gainmap", gainmap)
 }

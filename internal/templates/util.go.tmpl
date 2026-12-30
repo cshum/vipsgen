@@ -38,8 +38,8 @@ type Config struct {
 	ConcurrencyLevel     int
 	MaxCacheFiles        int
 	MaxCacheMem          int
-	// MaxCacheSize caps the operation cache, off when 0. A cached buffer load keeps its
-	// copy of the input until evicted, outside the MaxCacheMem limit.
+	// MaxCacheSize sets the maximum number of cached operations (0 disables the cache).
+	// Cached buffer loads keep their copied input buffer until evicted, outside MaxCacheMem.
 	MaxCacheSize         int
 	ReportLeaks          bool
 	CacheTrace           bool
@@ -503,9 +503,9 @@ func getImagePointer(img *Image) *C.VipsImage {
 	return img.image
 }
 
-// Ptr returns a pointer to value, for the option fields whose zero value is a
-// value libvips accepts. A nil field means "not supplied", so the operation uses
-// its own default; Ptr(0) means "supplied, and the value is zero".
+// Ptr returns a pointer to value for option fields where zero is a valid
+// non-default setting. Leaving the field nil uses the libvips default, while
+// Ptr(0) passes zero explicitly.
 func Ptr[T any](value T) *T {
 	return &value
 }

@@ -62,9 +62,6 @@ func coverageMonoImage(t *testing.T) *Image {
 	return img
 }
 
-// coverageImage returns the same pattern with two constant bands: an odd square
-// is what rot45 requires, and three bands is the smallest input the colour
-// operations accept.
 // coverageBuffer is an in-memory writer NewTarget can hand libvips. It is
 // seekable because several formats - tiff and jp2k among them - rewrite their
 // header through the target and refuse to write to a stream they cannot seek.
@@ -121,6 +118,8 @@ func coverageTarget(t *testing.T) (*Target, *coverageBuffer) {
 	return target, buf
 }
 
+// coverageImage returns coverageMonoImage with two constant bands appended. An odd
+// square satisfies rot45, and three bands is the minimum input for color operations.
 func coverageImage(t *testing.T) *Image {
 	t.Helper()
 	img := coverageMonoImage(t)
